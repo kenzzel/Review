@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elaina GFX - Edit By Kenzz</title>
+  <!-- Google Fonts untuk tipografi yang presisi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Playfair+Display:ital,wght@0,800;1,700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Library opsional untuk export langsung ke PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --blue-primary: #1a66e5;
+      --blue-bright: #2b7fff;
+      --blue-deep: #0c2d6b;
+      --blue-mid: #1449a8;
+      --blue-soft: #93c5fd;
+      --blue-ice: #dbeafe;
+      --white: #ffffff;
+      --black: #111318;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #132347 0%, #090e1c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px 32px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* =========================================
+       KANVAS UTAMA GFX (RASIO 9:16 - 540x960)
+       ========================================= */
+    .gfx-canvas {
+      position: relative;
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #163d82 0%, #6894d6 35%, #b9c9e3 65%, #9cb2d6 100%);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    /* Responsif otomatis untuk layar HP */
+    @media (max-width: 565px) {
+      .gfx-canvas {
+        transform-origin: top center;
+        transform: scale(calc((100vw - 24px) / 540));
+        margin-bottom: calc((960px * ((100vw - 24px) / 540)) - 960px);
+      }
+    }
+
+    /* =========================================
+       1. BACKGROUND BLUR & LENS FLARE / BOKEH
+       ========================================= */
+    .bg-blur-layer {
+      position: absolute;
+      inset: -35px;
+      z-index: 1;
+      filter: blur(16px) saturate(1.2);
+      transform: scale(1.12);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .bg-blur-layer svg,
+    .bg-blur-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bg-color-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 55% 18%, rgba(26, 102, 229, 0.62) 0%, transparent 52%),
+        linear-gradient(180deg, rgba(16, 65, 163, 0.55) 0%, rgba(169, 191, 226, 0.35) 55%, rgba(130, 152, 189, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    /* Efek Bokeh & Rainbow Flare seperti di foto asli */
+    .bokeh-flare {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      z-index: 16;
+    }
+
+    .flare-1 {
+      width: 90px;
+      height: 90px;
+      top: 105px;
+      left: 255px;
+      background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(96,165,250,0.45) 35%, rgba(192,132,252,0.3) 65%, transparent 75%);
+      filter: blur(4px);
+    }
+
+    .flare-2 {
+      width: 65px;
+      height: 65px;
+      top: 145px;
+      left: 230px;
+      background: radial-gradient(circle, rgba(125,211,252,0.6) 0%, rgba(244,114,182,0.35) 55%, transparent 75%);
+      filter: blur(3px);
+    }
+
+    .flare-3 {
+      width: 75px;
+      height: 75px;
+      bottom: 88px;
+      left: 195px;
+      background: conic-gradient(from 45deg, rgba(56,189,248,0.65), rgba(167,139,250,0.6), rgba(251,191,36,0.5), rgba(52,211,153,0.6), rgba(56,189,248,0.65));
+      mask-image: radial-gradient(circle, black 35%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, black 35%, transparent 72%);
+      filter: blur(4px);
+      opacity: 0.85;
+    }
+
+    .flare-4 {
+      width: 55px;
+      height: 55px;
+      bottom: 92px;
+      left: 55px;
+      background: radial-gradient(circle, rgba(147,197,253,0.75) 0%, rgba(99,102,241,0.45) 55%, transparent 75%);
+      filter: blur(3px);
+    }
+
+    /* =========================================
+       2. TOP NAVBAR SEARCH BAR
+       ========================================= */
+    .top-navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      z-index: 25;
+      background: linear-gradient(180deg, rgba(26, 102, 229, 0.96) 0%, rgba(37, 117, 252, 0.78) 78%, rgba(37, 117, 252, 0) 100%);
+      display: flex;
+      align-items: center;
+      padding: 6px 22px 10px;
+      gap: 14px;
+    }
+
+    .hamburger-btn {
+      width: 30px;
+      height: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 100%;
+      height: 3.6px;
+      background: var(--white);
+      border-radius: 3px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      overflow: hidden;
+      background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-avatar svg,
+    .nav-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .search-pill {
+      flex: 1;
+      height: 36px;
+      background: var(--white);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 0 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .search-pill-text {
+      font-family: 'Fraunces', 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 22px;
+      color: #111111;
+      letter-spacing: 0.4px;
+      line-height: 1;
+      transform: translateY(-1px);
+    }
+
+    .search-pill-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================
+       3. DEKORASI KANAN ATAS (GARIS & LINGKARAN ARSIR)
+       ========================================= */
+    .top-right-bars {
+      position: absolute;
+      top: 52px;
+      right: 68px;
+      z-index: 5;
+      display: flex;
+      gap: 9px;
+      pointer-events: none;
+    }
+
+    .top-right-bars span {
+      width: 6.5px;
+      height: 112px;
+      background: linear-gradient(180deg, rgba(26, 102, 229, 0.92) 0%, rgba(26, 102, 229, 0.45) 60%, rgba(26, 102, 229, 0) 100%);
+      border-radius: 0 0 3px 3px;
+    }
+
+    .striped-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--blue-primary) 0px,
+        var(--blue-primary) 6.5px,
+        transparent 6.5px,
+        transparent 13px
+      );
+    }
+
+    .striped-circle-top-right {
+      width: 98px;
+      height: 98px;
+      top: 66px;
+      right: -36px;
+      z-index: 5;
+      opacity: 0.92;
+    }
+
+    .striped-circle-mid-left {
+      width: 122px;
+      height: 122px;
+      top: 372px;
+      left: -40px;
+      z-index: 6;
+      background: repeating-linear-gradient(
+        -45deg,
+        #2575fc 0px,
+        #2575fc 7px,
+        transparent 7px,
+        transparent 14px
+      );
+      opacity: 0.9;
+    }
+
+    .mid-left-glow {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      top: 358px;
+      left: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(147, 197, 253, 0.75) 0%, rgba(59, 130, 246, 0.25) 55%, transparent 75%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* =========================================
+       4. WIDGET GALERI KIRI ATAS & COLOR SWATCH
+       ========================================= */
+    .left-gallery-card {
+      position: absolute;
+      top: 76px;
+      left: 24px;
+      width: 68px;
+      height: 244px;
+      z-index: 12;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(26, 102, 229, 0.95) 0%, rgba(59, 130, 246, 0.72) 55%, rgba(219, 234, 254, 0.55) 100%);
+      backdrop-filter: blur(6px);
+      padding: 10px 9px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(12, 45, 107, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery-thumb {
+      width: 50px;
+      height: 50px;
+      border: 2.5px solid var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #93c5fd, #2563eb);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+
+    .gallery-thumb svg,
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 3px;
+    }
+
+    .gallery-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .gallery-dots span.active {
+      background: var(--blue-primary);
+    }
+
+    /* 3 Kotak Palet Warna di sebelah Galeri Kiri */
+    .color-swatch-stack {
+      position: absolute;
+      top: 108px;
+      left: 102px;
+      width: 30px;
+      z-index: 12;
+      border: 2.5px solid var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-box-1 {
+      height: 46px;
+      background: var(--blue-primary);
+      border-bottom: 2.5px solid var(--white);
+    }
+
+    .swatch-box-2 {
+      height: 36px;
+      background: var(--white);
+      border-bottom: 2.5px solid var(--white);
+    }
+
+    .swatch-box-3 {
+      height: 36px;
+      background: var(--blue-mid);
+    }
+
+    /* =========================================
+       5. KARTU "ABOUT" KANAN ATAS
+       ========================================= */
+    .about-widget {
+      position: absolute;
+      top: 146px;
+      right: 18px;
+      width: 222px;
+      z-index: 8; /* Di bawah layar karakter utama agar ter-overlap alami seperti foto */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-pill {
+      width: 188px;
+      height: 30px;
+      background: var(--white);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      margin-bottom: 7px;
+    }
+
+    .about-pill span {
+      font-family: 'Fraunces', 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 19px;
+      color: var(--blue-primary);
+      letter-spacing: 0.3px;
+    }
+
+    .about-card {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px 14px 18px;
+      background: linear-gradient(180deg, rgba(26, 102, 229, 0.88) 0%, rgba(59, 130, 246, 0.62) 60%, rgba(147, 197, 253, 0.25) 100%);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 18px rgba(12, 45, 107, 0.2);
+    }
+
+    .about-card p {
+      color: var(--white);
+      font-size: 11.2px;
+      font-weight: 700;
+      line-height: 1.38;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =========================================
+       6. DEKORASI TEKS VERTIKAL OUTLINE, AWAN & SILANG
+       ========================================= */
+    .vertical-outline-text {
+      position: absolute;
+      right: 12px;
+      top: 292px;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.86;
+      pointer-events: none;
+    }
+
+    .vertical-outline-text span {
+      font-family: 'Anton', sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 2.8px rgba(255, 255, 255, 0.92);
+      letter-spacing: 2px;
+    }
+
+    /* Ikon Awan Putih Kecil (Kiri & Kanan) */
+    .mini-cloud {
+      position: absolute;
+      z-index: 14;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
+      pointer-events: none;
+    }
+
+    .cloud-left {
+      top: 416px;
+      left: 72px;
+      width: 34px;
+    }
+
+    .cloud-right {
+      top: 300px;
+      right: 78px;
+      width: 36px;
+    }
+
+    /* Stiker Silang Putih (Cross) di kanan rambut karakter */
+    .cross-sticker {
+      position: absolute;
+      top: 405px;
+      right: 76px;
+      width: 44px;
+      height: 44px;
+      z-index: 14;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+      pointer-events: none;
+    }
+
+    /* =========================================
+       7. KARAKTER UTAMA (ELAINA)
+       ========================================= */
+    .character-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .character-wrapper {
+      position: relative;
+      width: 530px;
+      height: 820px;
+      margin-bottom: 35px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 6px 18px rgba(10, 30, 75, 0.35));
+    }
+
+    .character-wrapper svg#main-elaina-svg,
+    .character-wrapper img#custom-elaina-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    /* =========================================
+       8. JUDUL BLOK 3D "ELAINA" (KIRI BAWAH)
+       ========================================= */
+    .name-3d-container {
+      position: absolute;
+      left: 22px;
+      bottom: 242px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .name-3d-text {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      -webkit-text-stroke: 3px var(--black);
+      paint-order: stroke fill;
+      text-shadow:
+        1px 1px 0 var(--black),
+        2px 2px 0 var(--black),
+        3px 3px 0 var(--black),
+        4px 4px 0 var(--black),
+        5px 5px 0 var(--black),
+        6px 6px 0 var(--black),
+        7px 7px 0 var(--black),
+        8px 8px 12px rgba(0, 0, 0, 0.35);
+      line-height: 1;
+    }
+
+    /* =========================================
+       9. KARTU BIO FROSTED GLASS (KIRI BAWAH)
+       ========================================= */
+    .bottom-bio-card {
+      position: absolute;
+      left: 22px;
+      bottom: 112px;
+      width: 230px;
+      z-index: 15;
+      border-radius: 10px;
+      padding: 14px 14px 16px;
+      background: linear-gradient(145deg, rgba(219, 234, 254, 0.72) 0%, rgba(186, 208, 240, 0.62) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .bottom-bio-card p {
+      color: var(--white);
+      font-size: 11.8px;
+      font-weight: 700;
+      line-height: 1.38;
+      text-shadow: 0 1px 4px rgba(15, 35, 80, 0.55);
+    }
+
+    /* =========================================
+       10. BADGE "CHARACTER" (KANAN BAWAH)
+       ========================================= */
+    .character-badge-box {
+      position: absolute;
+      right: 20px;
+      bottom: 126px;
+      width: 204px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .character-pill {
+      width: 100%;
+      height: 29px;
+      background: var(--white);
+      border: 1.5px solid #93c5fd;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      margin-bottom: 5px;
+    }
+
+    .character-pill span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: 0.8px;
+      color: var(--blue-primary);
+      text-transform: uppercase;
+    }
+
+    .character-subtext {
+      padding-left: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #163775;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* =========================================
+       11. FOOTER WAVE GANDA & "Edit By Kenzz"
+       ========================================= */
+    .bottom-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .credit-footer {
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 28px;
+    }
+
+    .credit-line {
+      height: 1.8px;
+      width: 72px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 2px;
+    }
+
+    .credit-star {
+      color: var(--white);
+      font-size: 18px;
+      line-height: 1;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+    }
+
+    .credit-text {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 23px;
+      color: var(--white);
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      padding: 0 2px;
+    }
+
+    /* =========================================
+       PANEL KONTROL OPSIONAL DI LUAR KANVAS
+       ========================================= */
+    .control-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .btn-tool {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-tool:hover {
+      background: var(--blue-primary);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-tool.primary {
+      background: var(--blue-primary);
+      border-color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       DEFINISI VECTOR ANIME ELAINA (REUSABLE UNTUK SEMUA SLOT)
+       ========================================================= -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Gradien Rambut Ash-Silver / Putih Keunguan Elaina -->
+      <linearGradient id="elaina-hair-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8faff" />
+        <stop offset="45%" stop-color="#e4e8f7" />
+        <stop offset="80%" stop-color="#c6cde8" />
+        <stop offset="100%" stop-color="#a8b3d9" />
+      </linearGradient>
+
+      <linearGradient id="elaina-hair-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#b4bfe3" />
+        <stop offset="60%" stop-color="#8d9bc9" />
+        <stop offset="100%" stop-color="#6d7cb0" />
+      </linearGradient>
+
+      <!-- Gradien Topi Penyihir Navy-Hitam Khas Elaina -->
+      <linearGradient id="witch-hat-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#2c3554" />
+        <stop offset="50%" stop-color="#1a2036" />
+        <stop offset="100%" stop-color="#0f1322" />
+      </linearGradient>
+
+      <linearGradient id="hat-ribbon-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#1d63dc" />
+        <stop offset="50%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#1e40af" />
+      </linearGradient>
+
+      <!-- Gradien Kulit Anime Lembut -->
+      <linearGradient id="anime-skin" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4ee" />
+        <stop offset="70%" stop-color="#ffe5d9" />
+        <stop offset="100%" stop-color="#f7cbb8" />
+      </linearGradient>
+
+      <!-- Gradien Mata Ungu-Biru Safir Elaina -->
+      <linearGradient id="elaina-iris" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1e1b4b" />
+        <stop offset="40%" stop-color="#4338ca" />
+        <stop offset="75%" stop-color="#6366f1" />
+        <stop offset="100%" stop-color="#93c5fd" />
+      </linearGradient>
+
+      <!-- Gradien Jubah & Kerah Putih Penyihir -->
+      <linearGradient id="cloak-white" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="65%" stop-color="#eef4ff" />
+        <stop offset="100%" stop-color="#cbd8f2" />
+      </linearGradient>
+
+      <!-- Artwork Lengkap Elaina (Gaya Pose Menoleh Lembut) -->
+      <g id="elaina-artwork">
+        <!-- Lapisan Rambut Belakang Panjang Melambai -->
+        <path d="M155,215 C105,285 88,430 112,595 C126,670 155,745 190,795 L235,775 C205,695 195,585 205,495 Z" fill="url(#elaina-hair-shadow)" />
+        <path d="M365,205 C425,275 452,420 432,590 C420,665 392,740 355,795 L305,775 C340,695 352,580 342,490 Z" fill="url(#elaina-hair-shadow)" />
+        <path d="M170,200 C125,270 115,415 138,575 C150,645 175,715 210,770 L330,770 C365,715 390,645 402,575 C425,415 415,270 370,200 Z" fill="url(#elaina-hair-base)" />
+
+        <!-- Topi Penyihir Ikonik Elaina (Bagian Belakang & Puncak Runcing) -->
+        <path d="M92,222 C135,172 395,155 445,205 C462,222 425,255 270,262 C115,268 72,244 92,222 Z" fill="#121629" />
+        <path d="M178,192 C192,115 235,52 292,26 C305,20 314,32 304,48 C288,75 318,125 358,182 Z" fill="url(#witch-hat-grad)" />
+        <!-- Pita Biru & Gesper Emas di Topi -->
+        <path d="M180,184 Q268,168 356,178 L361,195 Q268,185 176,201 Z" fill="url(#hat-ribbon-blue)" />
+        <rect x="255" y="171" width="24" height="20" rx="4" fill="none" stroke="#fbbf24" stroke-width="3.5" />
+
+        <!-- Leher & Bahu Terbuka Anggun (Mirip Pose Referensi) -->
+        <path d="M238,342 L238,395 C238,408 292,408 292,395 L292,342 Z" fill="url(#anime-skin)" />
+        <path d="M238,358 Q265,372 292,358 L292,374 Q265,384 238,374 Z" fill="#e5b39f" opacity="0.55" />
+
+        <!-- Badan & Bahu Kiri Menoleh -->
+        <path d="M168,425 C195,392 230,386 268,388 C312,390 355,405 385,442 C412,475 422,565 415,785 L155,785 C150,625 148,455 168,425 Z" fill="url(#anime-skin)" />
+
+        <!-- Busana Putih Penyihir Elaina (Off-Shoulder / Capelet & Bros Biru) -->
+        <path d="M148,468 C195,495 295,495 398,452 C418,525 424,655 418,795 L152,795 C146,660 142,540 148,468 Z" fill="url(#cloak-white)" stroke="#b8c9eb" stroke-width="2" />
+        <!-- Lipatan Kain & Kerah Biru Navy -->
+        <path d="M148,468 C205,498 302,496 398,452 L394,468 C298,512 204,514 149,484 Z" fill="#1e3a8a" />
+        <path d="M150,482 C205,510 298,508 394,466 L392,472 C298,514 205,516 150,488 Z" fill="#60a5fa" />
+        <!-- Lipatan Bayangan Baju -->
+        <path d="M210,510 C225,585 220,685 205,785" fill="none" stroke="#c5d4f0" stroke-width="4" stroke-linecap="round" />
+        <path d="M325,495 C342,580 345,680 335,785" fill="none" stroke="#c5d4f0" stroke-width="4" stroke-linecap="round" />
+        <!-- Pita & Bros Permata Biru di Dada -->
+        <path d="M242,498 L218,536 L236,542 L254,506 Z" fill="#2563eb" />
+        <path d="M266,498 L292,534 L274,542 L256,506 Z" fill="#1d4ed8" />
+        <ellipse cx="255" cy="500" rx="11" ry="13" fill="#38bdf8" stroke="#fbbf24" stroke-width="3" />
+        <circle cx="252" cy="496" r="3" fill="#ffffff" />
+
+        <!-- Kepala & Wajah Anime Halus -->
+        <path d="M196,238 C196,192 334,192 334,238 C334,295 312,338 262,352 C214,338 196,295 196,238 Z" fill="url(#anime-skin)" />
+
+        <!-- Telinga Kanan -->
+        <path d="M331,274 C346,270 350,296 333,306" fill="url(#anime-skin)" stroke="#e2ad98" stroke-width="2" />
+
+        <!-- Rona Pipi Lembut (Blush) -->
+        <ellipse cx="222" cy="304" rx="15" ry="7" fill="#fda4af" opacity="0.52" />
+        <ellipse cx="302" cy="304" rx="15" ry="7" fill="#fda4af" opacity="0.52" />
+
+        <!-- Mata Kiri -->
+        <g transform="translate(212, 266)">
+          <ellipse cx="17" cy="18" rx="15" ry="17" fill="#ffffff" />
+          <ellipse cx="18" cy="19" rx="12.5" ry="15" fill="url(#elaina-iris)" />
+          <circle cx="18" cy="19" r="6" fill="#1e1b4b" />
+          <!-- Kilau Cahaya Mata -->
+          <circle cx="13" cy="12" r="4.5" fill="#ffffff" />
+          <circle cx="23" cy="24" r="2.3" fill="#e0f2fe" />
+          <!-- Bulu Mata Atas & Alis -->
+          <path d="M1,13 Q17,0 33,12" fill="none" stroke="#2e294e" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M3,1 C14,-6 25,-5 32,0" fill="none" stroke="#7c87b5" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- Mata Kanan -->
+        <g transform="translate(278, 266)">
+          <ellipse cx="17" cy="18" rx="15" ry="17" fill="#ffffff" />
+          <ellipse cx="16" cy="19" rx="12.5" ry="15" fill="url(#elaina-iris)" />
+          <circle cx="16" cy="19" r="6" fill="#1e1b4b" />
+          <!-- Kilau Cahaya Mata -->
+          <circle cx="12" cy="12" r="4.5" fill="#ffffff" />
+          <circle cx="21" cy="24" r="2.3" fill="#e0f2fe" />
+          <!-- Bulu Mata Atas & Alis -->
+          <path d="M1,12 Q17,0 33,13" fill="none" stroke="#2e294e" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M2,0 C11,-5 22,-6 31,1" fill="none" stroke="#7c87b5" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+
+        <!-- Hidung Mungil & Senyum Manis Percaya Diri -->
+        <circle cx="258" cy="303" r="1.6" fill="#d99b84" />
+        <path d="M248,321 Q260,330 272,320" fill="none" stroke="#c97a6b" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Poni Depan & Untaian Rambut Samping Khas Elaina -->
+        <path d="M174,216 C168,275 174,355 194,425 C202,360 198,295 206,252 L218,284 C222,256 226,238 234,226 L246,278 C252,252 256,232 264,222 L276,280 C282,252 286,234 294,226 L308,276 C314,252 318,236 322,228 C328,278 326,352 316,422 C345,355 356,272 348,214 C315,186 210,186 174,216 Z" fill="url(#elaina-hair-base)" stroke="#9aa6cf" stroke-width="1.5" />
+
+        <!-- Kilau Highlight Rambut (Anime Halo Shine) -->
+        <path d="M204,235 Q232,226 244,236 M266,236 Q292,226 318,236" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+
+        <!-- Pinggiran Depan Topi Penyihir yang Membingkai Kepala -->
+        <path d="M104,218 C165,184 358,176 428,206 C365,192 172,198 104,218 Z" fill="#2b365e" />
+
+        <!-- Jepit Bintang Khas Elaina di Sisi Rambut -->
+        <polygon points="326,238 330,246 339,247 332,253 334,262 326,257 318,262 320,253 313,247 322,246" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       KANVAS UTAMA GFX
+       ========================================================= -->
+  <div class="gfx-canvas" id="gfx-capture-area">
+
+    <!-- 1. Background Blur Karakter & Color Tint -->
+    <div class="bg-blur-layer" id="bg-blur-slot">
+      <svg viewBox="100 120 340 540" preserveAspectRatio="xMidYMid slice">
+        <use href="#elaina-artwork" />
+      </svg>
+    </div>
+    <div class="bg-color-tint"></div>
+
+    <!-- 2. Top Navbar Search Bar -->
+    <header class="top-navbar">
+      <div class="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="nav-avatar" id="nav-avatar-slot">
+        <svg viewBox="165 180 195 195">
+          <use href="#elaina-artwork" />
+        </svg>
+      </div>
+
+      <div class="search-pill">
+        <span class="search-pill-text">Elaina</span>
+        <div class="search-pill-icons">
+          <!-- Ikon Kaca Pembesar -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.8"></circle>
+            <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
+          </svg>
+          <!-- Logo Google "G" Multicolor -->
+          <svg width="19" height="19" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Dekorasi Kanan Atas (3 Garis Vertikal + Lingkaran Arsir Diagonal) -->
+    <div class="top-right-bars">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="striped-circle striped-circle-top-right"></div>
+
+    <!-- 4. Widget Galeri Kiri Atas (3 Thumbnail Elaina + Dots) -->
+    <aside class="left-gallery-card">
+      <div class="gallery-thumb" id="thumb-1">
+        <svg viewBox="175 190 175 175">
+          <use href="#elaina-artwork" />
+        </svg>
+      </div>
+      <div class="gallery-thumb" id="thumb-2" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a);">
+        <svg viewBox="155 160 215 215">
+          <use href="#elaina-artwork" />
+        </svg>
+      </div>
+      <div class="gallery-thumb" id="thumb-3" style="background: linear-gradient(135deg, #bfdbfe, #60a5fa);">
+        <svg viewBox="145 215 235 235">
+          <use href="#elaina-artwork" />
+        </svg>
+      </div>
+      <div class="gallery-dots">
+        <span></span>
+        <span></span>
+        <span class="active"></span>
+      </div>
+    </aside>
+
+    <!-- 5. Color Swatch 3 Kotak (Biru - Putih - Biru Tua) -->
+    <div class="color-swatch-stack">
+      <div class="swatch-box-1"></div>
+      <div class="swatch-box-2"></div>
+      <div class="swatch-box-3"></div>
+    </div>
+
+    <!-- 6. Kartu "About" Kanan Atas -->
+    <section class="about-widget">
+      <div class="about-pill">
+        <span>About</span>
+      </div>
+      <div class="about-card">
+        <p>Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch</p>
+      </div>
+    </section>
+
+    <!-- 7. Dekorasi Tengah Kiri & Kanan (Lingkaran Arsir, Awan Putih, Teks Vertikal Outline, Silang) -->
+    <div class="mid-left-glow"></div>
+    <div class="striped-circle striped-circle-mid-left"></div>
+
+    <!-- Awan Putih Kecil Kiri -->
+    <svg class="mini-cloud cloud-left" viewBox="0 0 64 40" fill="#ffffff">
+      <path d="M16 36h34a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22.8 10 12 12 0 0 0 16 36z" />
+    </svg>
+
+    <!-- Awan Putih Kecil Kanan -->
+    <svg class="mini-cloud cloud-right" viewBox="0 0 64 40" fill="#ffffff">
+      <path d="M16 36h34a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22.8 10 12 12 0 0 0 16 36z" />
+    </svg>
+
+    <!-- Teks Vertikal Outline "ELAINA" di Sisi Kanan -->
+    <div class="vertical-outline-text" aria-hidden="true">
+      <span>E</span>
+      <span>L</span>
+      <span>A</span>
+      <span>I</span>
+      <span>N</span>
+      <span>A</span>
+    </div>
+
+    <!-- Stiker Silang Putih (+) -->
+    <svg class="cross-sticker" viewBox="0 0 48 48">
+      <path d="M18 4h12v14h14v12H30v14H18V30H4V18h14V4z" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
+    </svg>
+
+    <!-- 8. Karakter Utama (Elaina) -->
+    <main class="character-stage">
+      <div class="character-wrapper" id="main-char-slot">
+        <svg id="main-elaina-svg" viewBox="75 15 390 780">
+          <use href="#elaina-artwork" />
+        </svg>
+      </div>
+    </main>
+
+    <!-- 9. Judul Nama Blok 3D "ELAINA" -->
+    <div class="name-3d-container">
+      <h1 class="name-3d-text">ELAINA</h1>
+    </div>
+
+    <!-- 10. Kartu Bio Frosted Glass Kiri Bawah -->
+    <section class="bottom-bio-card">
+      <p>Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch: The Journey of Elaina</p>
+    </section>
+
+    <!-- 11. Badge "CHARACTER" Kanan Bawah -->
+    <section class="character-badge-box">
+      <div class="character-pill">
+        <span>CHARACTER</span>
+      </div>
+      <p class="character-subtext">
+        The Ashen Witch who travels across the world recording her wondrous journeys
+      </p>
+    </section>
+
+    <!-- 12. Efek Cahaya Bokeh & Rainbow Flare -->
+    <div class="bokeh-flare flare-1"></div>
+    <div class="bokeh-flare flare-2"></div>
+    <div class="bokeh-flare flare-3"></div>
+    <div class="bokeh-flare flare-4"></div>
+
+    <!-- 13. Gelombang Ganda Biru di Bagian Bawah -->
+    <svg class="bottom-waves" viewBox="0 0 540 118" preserveAspectRatio="none">
+      <!-- Gelombang Belakang (Biru Cerah) -->
+      <path d="M0,34 C145,2 340,76 540,38 L540,118 L0,118 Z" fill="#1a66e5" />
+      <!-- Gelombang Depan (Biru Navy Gelap) -->
+      <path d="M0,58 C175,32 355,95 540,66 L540,118 L0,118 Z" fill="#0b2863" />
+    </svg>
+
+    <!-- 14. Credit Bawah "Edit By Kenzz" -->
+    <footer class="credit-footer">
+      <span class="credit-line"></span>
+      <span class="credit-star">✦</span>
+      <span class="credit-text">Edit By Kenzz</span>
+      <span class="credit-star">✦</span>
+      <span class="credit-line"></span>
+    </footer>
+
+  </div>
+
+  <!-- =========================================================
+       TOMBOL BANTUAN OPSIONAL (GANTI RENDER PNG & DOWNLOAD)
+       ========================================================= -->
+  <div class="control-bar">
+    <label class="btn-tool" for="upload-render">
+      🖼️ Ganti Render Elaina (PNG/JPG)
+    </label>
+    <input type="file" id="upload-render" accept="image/*" hidden />
+    <button class="btn-tool primary" id="download-btn" type="button">
+      ⬇️ Download GFX (PNG)
+    </button>
+  </div>
+
+  <script>
+    // Fitur opsional jika ingin mengganti ilustrasi dengan file PNG/JPG render Elaina pribadi
+    const uploadInput = document.getElementById('upload-render');
+    uploadInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const imgSrc = event.target.result;
+        document.getElementById('main-char-slot').innerHTML = `<img id="custom-elaina-img" src="${imgSrc}" alt="Elaina" />`;
+        document.getElementById('bg-blur-slot').innerHTML = `<img src="${imgSrc}" alt="Background" />`;
+        document.getElementById('nav-avatar-slot').innerHTML = `<img src="${imgSrc}" alt="Avatar" />`;
+        ['thumb-1', 'thumb-2', 'thumb-3'].forEach((id) => {
+          document.getElementById(id).innerHTML = `<img src="${imgSrc}" alt="Thumb" />`;
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Fitur Export GFX menjadi gambar PNG resolusi tinggi
+    const downloadBtn = document.getElementById('download-btn');
+    downloadBtn.addEventListener('click', async () => {
+      const target = document.getElementById('gfx-capture-area');
+      const prevTransform = target.style.transform;
+      target.style.transform = 'none';
+
+      downloadBtn.textContent = '⏳ Memproses...';
+      try {
+        if (window.html2canvas) {
+          const canvas = await html2canvas(target, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: null
+          });
+          const link = document.createElement('a');
+          link.download = 'Elaina-GFX-By-Kenzz.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        } else {
+          alert('Gunakan screenshot layar atau simpan halaman untuk mengekspor gambar.');
+        }
+      } finally {
+        target.style.transform = prevTransform;
+        downloadBtn.textContent = '⬇️ Download GFX (PNG)';
+      }
+    });
+  </script>
+</body>
+</html>
