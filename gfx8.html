@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFX Anime Custom Studio — Search Bar & Wave</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg-grad-start: #ffd573;
+            --bg-grad-end: #ff9c38;
+            --card-bg: #26232b;
+            --accent-color: #ff9e44;
+            --text-main: #ffffff;
+            --text-dark: #26232b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #121318;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 1120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: #1e2029;
+            border: 1px solid #2e3240;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1120px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* ================= KANVAS POSTER ================= */
+        .canvas-wrapper {
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            flex-shrink: 0;
+            transform-origin: top center;
+        }
+
+        #poster-canvas {
+            width: 540px;
+            height: 960px;
+            position: relative;
+            background: linear-gradient(180deg, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Dekorasi Latar Belakang */
+        .bg-shape-1 {
+            position: absolute;
+            top: -50px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Search Bar & Tag */
+        .header-bar {
+            position: absolute;
+            top: 40px;
+            left: 35px;
+            right: 35px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .search-bar {
+            flex: 1;
+            height: 46px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            gap: 10px;
+        }
+
+        .search-icon {
+            opacity: 0.7;
+            font-size: 16px;
+        }
+
+        .tag-pill {
+            height: 46px;
+            padding: 0 22px;
+            background: var(--text-main);
+            color: var(--text-dark);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-transform: uppercase;
+        }
+
+        /* Judul Besar 3D */
+        .title-group {
+            position: absolute;
+            top: 105px;
+            left: 35px;
+            z-index: 10;
+        }
+
+        .title-main {
+            font-size: 68px;
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 0.95;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Efek lapisan belakang teks */
+        .title-main::before {
+            content: attr(data-text);
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            color: var(--accent-color);
+            z-index: -1;
+            -webkit-text-stroke: 2px rgba(0,0,0,0.1);
+        }
+
+        .title-main::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            color: var(--card-bg);
+            z-index: -2;
+            opacity: 0.35;
+        }
+
+        .title-sub {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-top: 8px;
+            margin-left: 4px;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+
+        /* Kartu Galeri Foto Kiri Atas */
+        .gallery-stack {
+            position: absolute;
+            top: 235px;
+            left: 35px;
+            z-index: 8;
+        }
+
+        .gal-card {
+            width: 140px;
+            height: 185px;
+            border-radius: 16px;
+            border: 4px solid #ffffff;
+            background: #333;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            position: absolute;
+            transition: transform 0.3s ease;
+        }
+
+        .gal-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #gal-1 { top: 0; left: 0; transform: rotate(-6deg); z-index: 3; }
+        #gal-2 { top: 25px; left: 55px; transform: rotate(4deg); z-index: 2; }
+        #gal-3 { top: 60px; left: 15px; transform: rotate(-12deg); z-index: 1; }
+
+        /* Karakter Utama (Tengah) */
+        .main-character-wrap {
+            position: absolute;
+            top: 170px;
+            left: 0;
+            width: 100%;
+            height: 750px;
+            z-index: 15;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .main-character-img {
+            max-width: 115%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.35));
+            transform-origin: bottom center;
+        }
+
+        /* Kartu Deskripsi Frosted Glass Bawah */
+        .info-card {
+            position: absolute;
+            bottom: 130px;
+            left: 35px;
+            right: 35px;
+            background: rgba(38, 35, 43, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 20px 22px 20px 105px;
+            z-index: 20;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+            min-height: 115px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Lingkaran Avatar di Kartu */
+        .avatar-circle {
+            position: absolute;
+            left: -15px;
+            top: -20px;
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            background: var(--accent-color);
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-name {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .info-desc {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 12.5px;
+            line-height: 1.45;
+            font-weight: 400;
+        }
+
+        /* Gelombang Bawah (Waves) */
+        .bottom-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 160px;
+            z-index: 12;
+            pointer-events: none;
+        }
+
+        .wave-back {
+            position: absolute;
+            bottom: 0;
+            left: -10%;
+            width: 120%;
+            height: 140px;
+            background: var(--accent-color);
+            border-top-left-radius: 50% 80px;
+            border-top-right-radius: 50% 40px;
+            opacity: 0.7;
+        }
+
+        .wave-front {
+            position: absolute;
+            bottom: -10px;
+            left: -5%;
+            width: 110%;
+            height: 115px;
+            background: var(--card-bg);
+            border-top-left-radius: 40% 50px;
+            border-top-right-radius: 60% 90px;
+        }
+
+        /* ================= PANEL EDITOR ================= */
+        .editor-panel {
+            flex: 1;
+            min-width: 340px;
+            max-width: 500px;
+            background: #1e2029;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border: 1px solid #2e3240;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2e3240;
+        }
+
+        .editor-header h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: #14161d;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: #121318;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .control-group {
+            margin-bottom: 16px;
+            background: #252834;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #323646;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: #14161d;
+            border: 1px solid #323646;
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .file-upload-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            border: 2px dashed #475569;
+            border-radius: 10px;
+            background: #181a22;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-box:hover {
+            border-color: var(--accent-color);
+            background: #1f222d;
+        }
+
+        .file-upload-box input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-box span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .file-upload-box small {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .checkbox-row input {
+            accent-color: var(--accent-color);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .slider-row span {
+            font-size: 11px;
+            color: #94a3b8;
+            width: 65px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #14161d;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #323646;
+        }
+
+        .color-item label {
+            margin: 0;
+            font-size: 12px;
+            text-transform: none;
+        }
+
+        input[type="color"] {
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #323646;
+            background: #14161d;
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent-color);
+            background: #1a1d26;
+        }
+
+        .preset-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .btn-download {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff9e44 0%, #ff6b35 100%);
+            color: #121318;
+            font-weight: 900;
+            font-size: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-download:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <a href="index.html" class="back-link">← Kembali ke gfx design anime</a>
+        <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">Template: gfx8.html (9:16)</span>
+    </div>
+
+    <div class="app-container">
+        <!-- KANVAS POSTER -->
+        <div class="canvas-wrapper" id="canvas-wrapper">
+            <div id="poster-canvas">
+                <div class="bg-shape-1"></div>
+
+                <!-- Header Bar -->
+                <div class="header-bar">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <span class="search-text" id="out-search">Pencarian...</span>
+                    </div>
+                    <div class="tag-pill" id="out-badge">ANIME</div>
+                </div>
+
+                <!-- Judul Besar -->
+                <div class="title-group">
+                    <div class="title-main" id="out-title" data-text="Tatsumaki">Tatsumaki</div>
+                    <div class="title-sub" id="out-sub">Tornado of Terror</div>
+                </div>
+
+                <!-- Tumpukan Galeri Kiri -->
+                <div class="gallery-stack">
+                    <div class="gal-card" id="gal-1">
+                        <img id="img-gal-1" src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=400&q=80" alt="Galeri 1" crossorigin="anonymous">
+                    </div>
+                    <div class="gal-card" id="gal-2">
+                        <img id="img-gal-2" src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=400&q=80" alt="Galeri 2" crossorigin="anonymous">
+                    </div>
+                    <div class="gal-card" id="gal-3">
+                        <img id="img-gal-3" src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=400&q=80" alt="Galeri 3" crossorigin="anonymous">
+                    </div>
+                </div>
+
+                <!-- Karakter Utama -->
+                <div class="main-character-wrap">
+                    <img id="img-main" class="main-character-img" src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=650&q=85" alt="Karakter Utama" crossorigin="anonymous">
+                </div>
+
+                <!-- Kartu Deskripsi Bawah -->
+                <div class="info-card">
+                    <div class="avatar-circle">
+                        <img id="img-avatar" src="https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=300&q=80" alt="Avatar" crossorigin="anonymous">
+                    </div>
+                    <div class="info-content">
+                        <div class="info-name" id="out-card-name">Tatsumaki</div>
+                        <div class="info-desc" id="out-card-desc">Salah satu pahlawan kelas S terkuat dengan kemampuan telekinesis luar biasa yang mampu mengendalikan objek besar dengan mudah.</div>
+                    </div>
+                </div>
+
+                <!-- Gelombang Bawah -->
+                <div class="bottom-waves">
+                    <div class="wave-back"></div>
+                    <div class="wave-front"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL EDITOR -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <h2>🎨 Studio Editor GFX</h2>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('tab-foto', this)">📸 Foto</button>
+                <button class="tab-btn" onclick="switchTab('tab-teks', this)">✏️ Teks</button>
+                <button class="tab-btn" onclick="switchTab('tab-warna', this)">🎨 Warna</button>
+            </div>
+
+            <!-- TAB 1: FOTO & UPLOAD -->
+            <div id="tab-foto" class="tab-content active">
+                <div class="control-group" style="border-color: var(--accent-color);">
+                    <label>⚡ Upload Banyak Foto Sekaligus (Batch)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="batch-upload" accept="image/*" multiple onchange="handleBatchUpload(this)">
+                        <span>Pilih hingga 5 foto sekaligus</span>
+                        <small>Otomatis mengisi Karakter Utama, Avatar, & 3 Galeri</small>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>1. Karakter Utama (Tengah)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="file-main" accept="image/*" onchange="handleSingleUpload(this, 'img-main', 'chk-bg-main')">
+                        <span>Ganti Karakter Utama</span>
+                        <small>Disarankan format PNG transparan atau latar putih</small>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="chk-bg-main" checked>
+                        <span>Hapus latar belakang putih otomatis</span>
+                    </div>
+                    <div class="slider-row">
+                        <span>Zoom</span>
+                        <input type="range" id="zoom-main" min="50" max="200" value="100" oninput="updateMainTransform()">
+                    </div>
+                    <div class="slider-row">
+                        <span>Posisi X</span>
+                        <input type="range" id="pos-x-main" min="-200" max="200" value="0" oninput="updateMainTransform()">
+                    </div>
+                    <div class="slider-row">
+                        <span>Posisi Y</span>
+                        <input type="range" id="pos-y-main" min="-200" max="200" value="0" oninput="updateMainTransform()">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>2. Foto Avatar (Lingkaran Bawah)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="file-avatar" accept="image/*" onchange="handleSingleUpload(this, 'img-avatar', 'chk-bg-avatar')">
+                        <span>Ganti Foto Avatar</span>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="chk-bg-avatar">
+                        <span>Hapus latar belakang putih otomatis</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>3. Kartu Galeri Kiri (1, 2, 3)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="file-gal-1" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-1', 'chk-bg-gal1')">
+                        <span>Ganti Galeri 1 (Depan)</span>
+                    </div>
+                    <div class="checkbox-row" style="margin-bottom: 10px;">
+                        <input type="checkbox" id="chk-bg-gal1">
+                        <span>Hapus latar putih Galeri 1</span>
+                    </div>
+
+                    <div class="file-upload-box">
+                        <input type="file" id="file-gal-2" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-2', 'chk-bg-gal2')">
+                        <span>Ganti Galeri 2 (Kanan)</span>
+                    </div>
+                    <div class="checkbox-row" style="margin-bottom: 10px;">
+                        <input type="checkbox" id="chk-bg-gal2">
+                        <span>Hapus latar putih Galeri 2</span>
+                    </div>
+
+                    <div class="file-upload-box">
+                        <input type="file" id="file-gal-3" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-3', 'chk-bg-gal3')">
+                        <span>Ganti Galeri 3 (Belakang)</span>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="chk-bg-gal3">
+                        <span>Hapus latar putih Galeri 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: TEKS -->
+            <div id="tab-teks" class="tab-content">
+                <div class="control-group">
+                    <label>Judul Utama (Teks 3D Besar)</label>
+                    <input type="text" id="in-title" value="Tatsumaki" oninput="updateText()">
+                </div>
+                <div class="control-group">
+                    <label>Subjudul Karakter</label>
+                    <input type="text" id="in-sub" value="Tornado of Terror" oninput="updateText()">
+                </div>
+                <div class="control-group">
+                    <label>Teks Lencana (Tag Kanan Atas)</label>
+                    <input type="text" id="in-badge" value="ANIME" oninput="updateText()">
+                </div>
+                <div class="control-group">
+                    <label>Teks Bilah Pencarian (Search Bar)</label>
+                    <input type="text" id="in-search" value="Pencarian..." oninput="updateText()">
+                </div>
+                <div class="control-group">
+                    <label>Nama di Kartu Biografi</label>
+                    <input type="text" id="in-card-name" value="Tatsumaki" oninput="updateText()">
+                </div>
+                <div class="control-group">
+                    <label>Deskripsi Karakter</label>
+                    <textarea id="in-card-desc" oninput="updateText()">Salah satu pahlawan kelas S terkuat dengan kemampuan telekinesis luar biasa yang mampu mengendalikan objek besar dengan mudah.</textarea>
+                </div>
+            </div>
+
+            <!-- TAB 3: WARNA -->
+            <div id="tab-warna" class="tab-content">
+                <div class="control-group">
+                    <label>Kustomisasi Warna Tema</label>
+                    <div class="color-grid">
+                        <div class="color-item">
+                            <label>Gradien Atas</label>
+                            <input type="color" id="col-bg1" value="#ffd573" oninput="updateColors()">
+                        </div>
+                        <div class="color-item">
+                            <label>Gradien Bawah</label>
+                            <input type="color" id="col-bg2" value="#ff9c38" oninput="updateColors()">
+                        </div>
+                        <div class="color-item">
+                            <label>Kartu & Wave</label>
+                            <input type="color" id="col-card" value="#26232b" oninput="updateColors()">
+                        </div>
+                        <div class="color-item">
+                            <label>Aksen & 3D</label>
+                            <input type="color" id="col-accent" value="#ff9e44" oninput="updateColors()">
+                        </div>
+                        <div class="color-item">
+                            <label>Teks Utama</label>
+                            <input type="color" id="col-text" value="#ffffff" oninput="updateColors()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Preset Palet Warna Cepat</label>
+                    <div class="preset-grid">
+                        <button type="button" class="preset-btn" onclick="applyPreset('#ffd573', '#ff9c38', '#26232b', '#ff9e44', '#ffffff')">
+                            <span class="preset-dot" style="background: #ff9c38;"></span> Sunset Amber
+                        </button>
+                        <button type="button" class="preset-btn" onclick="applyPreset('#6ee7b7', '#059669', '#064e3b', '#34d399', '#ffffff')">
+                            <span class="preset-dot" style="background: #10b981;"></span> Emerald Esper
+                        </button>
+                        <button type="button" class="preset-btn" onclick="applyPreset('#93c5fd', '#2563eb', '#1e1b4b', '#60a5fa', '#ffffff')">
+                            <span class="preset-dot" style="background: #3b82f6;"></span> Cyber Sky
+                        </button>
+                        <button type="button" class="preset-btn" onclick="applyPreset('#fda4af', '#e11d48', '#2a121f', '#fb7185', '#ffffff')">
+                            <span class="preset-dot" style="background: #f43f5e;"></span> Crimson Sakura
+                        </button>
+                        <button type="button" class="preset-btn" onclick="applyPreset('#d8b4fe', '#7e22ce', '#1e1035', '#c084fc', '#ffffff')">
+                            <span class="preset-dot" style="background: #9333ea;"></span> Royal Violet
+                        </button>
+                        <button type="button" class="preset-btn" onclick="applyPreset('#e2e8f0', '#64748b', '#0f172a', '#94a3b8', '#ffffff')">
+                            <span class="preset-dot" style="background: #64748b;"></span> Monochrome
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-download" id="btn-download" onclick="downloadPoster()">
+                ⬇️ Unduh Poster PNG (HD)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Navigasi Tab
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Update Teks Real-Time
+        function updateText() {
+            const titleVal = document.getElementById('in-title').value || 'Character';
+            const titleEl = document.getElementById('out-title');
+            titleEl.innerText = titleVal;
+            titleEl.setAttribute('data-text', titleVal);
+
+            document.getElementById('out-sub').innerText = document.getElementById('in-sub').value;
+            document.getElementById('out-badge').innerText = document.getElementById('in-badge').value;
+            document.getElementById('out-search').innerText = document.getElementById('in-search').value;
+            document.getElementById('out-card-name').innerText = document.getElementById('in-card-name').value;
+            document.getElementById('out-card-desc').innerText = document.getElementById('in-card-desc').value;
+        }
+
+        // Update Warna & Preset
+        function updateColors() {
+            const root = document.documentElement;
+            root.style.setProperty('--bg-grad-start', document.getElementById('col-bg1').value);
+            root.style.setProperty('--bg-grad-end', document.getElementById('col-bg2').value);
+            root.style.setProperty('--card-bg', document.getElementById('col-card').value);
+            root.style.setProperty('--accent-color', document.getElementById('col-accent').value);
+            root.style.setProperty('--text-main', document.getElementById('col-text').value);
+        }
+
+        function applyPreset(bg1, bg2, card, accent, text) {
+            document.getElementById('col-bg1').value = bg1;
+            document.getElementById('col-bg2').value = bg2;
+            document.getElementById('col-card').value = card;
+            document.getElementById('col-accent').value = accent;
+            document.getElementById('col-text').value = text;
+            updateColors();
+        }
+
+        // Transformasi Karakter Utama (Zoom & Posisi)
+        function updateMainTransform() {
+            const zoom = document.getElementById('zoom-main').value / 100;
+            const posX = document.getElementById('pos-x-main').value;
+            const posY = document.getElementById('pos-y-main').value;
+            const img = document.getElementById('img-main');
+            img.style.transform = `translate(${posX}px, ${posY}px) scale(${zoom})`;
+        }
+
+        // Proses Gambar & Auto Remove Background Putih
+        function processImageFile(file, targetImgId, removeWhiteBg) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const targetImg = document.getElementById(targetImgId);
+                if (!removeWhiteBg) {
+                    targetImg.src = e.target.result;
+                    return;
+                }
+
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+
+                        // Deteksi piksel putih / hampir putih
+                        if (r > 235 && g > 235 && b > 235) {
+                            data[i + 3] = 0;
+                        } else if (r > 215 && g > 215 && b > 215) {
+                            // Haluskan tepi (anti-aliasing)
+                            const avg = (r + g + b) / 3;
+                            const alpha = Math.max(0, Math.min(255, (235 - avg) * 12));
+                            data[i + 3] = Math.min(data[i + 3], alpha);
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    targetImg.src = canvas.toDataURL('image/png');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Upload Tunggal
+        function handleSingleUpload(input, targetImgId, chkId) {
+            const file = input.files[0];
+            const removeBg = document.getElementById(chkId).checked;
+            processImageFile(file, targetImgId, removeBg);
+        }
+
+        // Upload Banyak Foto Sekaligus (Batch)
+        function handleBatchUpload(input) {
+            const files = Array.from(input.files);
+            if (!files.length) return;
+
+            const targets = [
+                { img: 'img-main', chk: 'chk-bg-main' },
+                { img: 'img-avatar', chk: 'chk-bg-avatar' },
+                { img: 'img-gal-1', chk: 'chk-bg-gal1' },
+                { img: 'img-gal-2', chk: 'chk-bg-gal2' },
+                { img: 'img-gal-3', chk: 'chk-bg-gal3' }
+            ];
+
+            files.slice(0, targets.length).forEach((file, idx) => {
+                const removeBg = document.getElementById(targets[idx].chk).checked;
+                processImageFile(file, targets[idx].img, removeBg);
+            });
+        }
+
+        // Responsif Kanvas untuk Layar Kecil / Mobile
+        function fitCanvasToScreen() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            const poster = document.getElementById('poster-canvas');
+            const maxWidth = Math.min(window.innerWidth - 40, 540);
+            const scale = maxWidth / 540;
+
+            if (scale < 1) {
+                poster.style.transform = `scale(${scale})`;
+                poster.style.transformOrigin = 'top left';
+                wrapper.style.width = `${540 * scale}px`;
+                wrapper.style.height = `${960 * scale}px`;
+            } else {
+                poster.style.transform = 'none';
+                wrapper.style.width = '540px';
+                wrapper.style.height = '960px';
+            }
+        }
+
+        window.addEventListener('load', fitCanvasToScreen);
+        window.addEventListener('resize', fitCanvasToScreen);
+
+        // Unduh Poster sebagai PNG HD
+        async function downloadPoster() {
+            const btn = document.getElementById('btn-download');
+            const poster = document.getElementById('poster-canvas');
+            const wrapper = document.getElementById('canvas-wrapper');
+
+            btn.disabled = true;
+            btn.innerText = '⏳ Merender Poster HD...';
+
+            // Simpan skala responsif sementara lalu reset ke 1:1 agar hasil render tajam
+            const prevTransform = poster.style.transform;
+            const prevW = wrapper.style.width;
+            const prevH = wrapper.style.height;
+
+            poster.style.transform = 'none';
+            wrapper.style.width = '540px';
+            wrapper.style.height = '960px';
+
+            try {
+                const canvas = await html2canvas(poster, {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: null
+                });
+
+                const titleSlug = (document.getElementById('in-title').value || 'poster')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-');
+
+                const link = document.createElement('a');
+                link.download = `gfx8-${titleSlug}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (err) {
+                alert('Gagal merender gambar. Pastikan semua foto lokal sudah terunggah dengan benar.');
+                console.error(err);
+            } finally {
+                poster.style.transform = prevTransform;
+                wrapper.style.width = prevW;
+                wrapper.style.height = prevH;
+                btn.disabled = false;
+                btn.innerHTML = '⬇️ Unduh Poster PNG (HD)';
+            }
+        }
+    </script>
+</body>
+</html>
