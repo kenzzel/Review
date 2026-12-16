@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GFX Anime Custom Studio — Search Bar & Wave</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <title>GFX Design Anime — Search Bar &amp; Wave Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
@@ -31,6 +31,17 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+        }
+
+        .svg-icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2.1;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
         }
 
         .top-nav {
@@ -72,6 +83,13 @@
             align-items: flex-start;
         }
 
+        .canvas-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
         /* ================= KANVAS POSTER ================= */
         .canvas-wrapper {
             position: relative;
@@ -92,7 +110,6 @@
             user-select: none;
         }
 
-        /* Dekorasi Latar Belakang */
         .bg-shape-1 {
             position: absolute;
             top: -50px;
@@ -131,11 +148,6 @@
             gap: 10px;
         }
 
-        .search-icon {
-            opacity: 0.7;
-            font-size: 16px;
-        }
-
         .tag-pill {
             height: 46px;
             padding: 0 22px;
@@ -161,7 +173,7 @@
         }
 
         .title-main {
-            font-size: 68px;
+            font-size: 64px;
             font-weight: 900;
             color: var(--text-main);
             line-height: 0.95;
@@ -171,7 +183,6 @@
             text-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
-        /* Efek lapisan belakang teks */
         .title-main::before {
             content: attr(data-text);
             position: absolute;
@@ -215,7 +226,7 @@
             height: 185px;
             border-radius: 16px;
             border: 4px solid #ffffff;
-            background: #333;
+            background: #1e293b;
             overflow: hidden;
             box-shadow: 0 12px 25px rgba(0,0,0,0.25);
             position: absolute;
@@ -240,16 +251,16 @@
             width: 100%;
             height: 750px;
             z-index: 15;
-            pointer-events: none;
             display: flex;
             justify-content: center;
             align-items: flex-end;
         }
 
         .main-character-img {
-            max-width: 115%;
-            max-height: 100%;
+            max-width: 82%;
+            max-height: 82%;
             object-fit: contain;
+            border-radius: 18px;
             filter: drop-shadow(0 15px 25px rgba(0,0,0,0.35));
             transform-origin: bottom center;
         }
@@ -274,7 +285,6 @@
             justify-content: center;
         }
 
-        /* Lingkaran Avatar di Kartu */
         .avatar-circle {
             position: absolute;
             left: -15px;
@@ -309,6 +319,19 @@
             font-weight: 400;
         }
 
+        /* Watermark */
+        .poster-watermark {
+            position: absolute;
+            bottom: 24px;
+            right: 35px;
+            z-index: 25;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.78);
+            text-transform: lowercase;
+        }
+
         /* Gelombang Bawah (Waves) */
         .bottom-waves {
             position: absolute;
@@ -317,7 +340,6 @@
             width: 100%;
             height: 160px;
             z-index: 12;
-            pointer-events: none;
         }
 
         .wave-back {
@@ -357,8 +379,8 @@
 
         .editor-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 10px;
             margin-bottom: 20px;
             padding-bottom: 15px;
             border-bottom: 1px solid #2e3240;
@@ -390,6 +412,10 @@
             border-radius: 7px;
             cursor: pointer;
             transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
 
         .tab-btn.active {
@@ -458,6 +484,7 @@
             text-align: center;
             transition: 0.2s;
             margin-bottom: 8px;
+            gap: 4px;
         }
 
         .file-upload-box:hover {
@@ -481,7 +508,6 @@
         .file-upload-box small {
             font-size: 11px;
             color: #94a3b8;
-            margin-top: 3px;
         }
 
         .checkbox-row {
@@ -618,64 +644,78 @@
 <body>
 
     <div class="top-nav">
-        <a href="index.html" class="back-link">← Kembali ke gfx design anime</a>
+        <a href="index.html" class="back-link">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Kembali ke gfx design anime</span>
+        </a>
         <span style="font-size: 12px; color: #94a3b8; font-weight: 700;">Template: gfx8.html (9:16)</span>
     </div>
 
     <div class="app-container">
-        <!-- KANVAS POSTER -->
-        <div class="canvas-wrapper" id="canvas-wrapper">
-            <div id="poster-canvas">
-                <div class="bg-shape-1"></div>
+        <!-- KOLOM KANVAS + DOCK TATA LETAK BEBAS -->
+        <div class="canvas-column">
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <div id="poster-canvas">
+                    <div class="bg-shape-1" data-gfx-name="Glow Latar"></div>
 
-                <!-- Header Bar -->
-                <div class="header-bar">
-                    <div class="search-bar">
-                        <span class="search-icon">🔍</span>
-                        <span class="search-text" id="out-search">Pencarian...</span>
+                    <!-- Header Bar -->
+                    <div class="header-bar" data-gfx-name="Header Bar">
+                        <div class="search-bar" data-gfx-name="Search Bar">
+                            <svg class="svg-icon" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <span class="search-text" id="out-search">Pencarian...</span>
+                        </div>
+                        <div class="tag-pill" id="out-badge" data-gfx-name="Lencana Tag">ANIME</div>
                     </div>
-                    <div class="tag-pill" id="out-badge">ANIME</div>
-                </div>
 
-                <!-- Judul Besar -->
-                <div class="title-group">
-                    <div class="title-main" id="out-title" data-text="Tatsumaki">Tatsumaki</div>
-                    <div class="title-sub" id="out-sub">Tornado of Terror</div>
-                </div>
+                    <!-- Judul Besar -->
+                    <div class="title-group" data-gfx-name="Grup Judul">
+                        <div class="title-main" id="out-title" data-text="char name" data-gfx-name="char name">char name</div>
+                        <div class="title-sub" id="out-sub" data-gfx-name="Subjudul">sub title</div>
+                    </div>
 
-                <!-- Tumpukan Galeri Kiri -->
-                <div class="gallery-stack">
-                    <div class="gal-card" id="gal-1">
-                        <img id="img-gal-1" src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=400&q=80" alt="Galeri 1" crossorigin="anonymous">
+                    <!-- Tumpukan Galeri Kiri -->
+                    <div class="gallery-stack" data-gfx-name="Grup Galeri">
+                        <div class="gal-card" id="gal-1" data-gfx-name="Bingkai foto 3">
+                            <img id="img-gal-1" alt="foto 3" data-gfx-name="foto 3">
+                        </div>
+                        <div class="gal-card" id="gal-2" data-gfx-name="Bingkai foto 4">
+                            <img id="img-gal-2" alt="foto 4" data-gfx-name="foto 4">
+                        </div>
+                        <div class="gal-card" id="gal-3" data-gfx-name="Bingkai foto 5">
+                            <img id="img-gal-3" alt="foto 5" data-gfx-name="foto 5">
+                        </div>
                     </div>
-                    <div class="gal-card" id="gal-2">
-                        <img id="img-gal-2" src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=400&q=80" alt="Galeri 2" crossorigin="anonymous">
-                    </div>
-                    <div class="gal-card" id="gal-3">
-                        <img id="img-gal-3" src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=400&q=80" alt="Galeri 3" crossorigin="anonymous">
-                    </div>
-                </div>
 
-                <!-- Karakter Utama -->
-                <div class="main-character-wrap">
-                    <img id="img-main" class="main-character-img" src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=650&q=85" alt="Karakter Utama" crossorigin="anonymous">
-                </div>
-
-                <!-- Kartu Deskripsi Bawah -->
-                <div class="info-card">
-                    <div class="avatar-circle">
-                        <img id="img-avatar" src="https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=300&q=80" alt="Avatar" crossorigin="anonymous">
+                    <!-- Karakter Utama (foto 1) -->
+                    <div class="main-character-wrap" data-gfx-name="Wadah foto 1">
+                        <img id="img-main" class="main-character-img" alt="foto 1" data-gfx-name="foto 1">
                     </div>
-                    <div class="info-content">
-                        <div class="info-name" id="out-card-name">Tatsumaki</div>
-                        <div class="info-desc" id="out-card-desc">Salah satu pahlawan kelas S terkuat dengan kemampuan telekinesis luar biasa yang mampu mengendalikan objek besar dengan mudah.</div>
-                    </div>
-                </div>
 
-                <!-- Gelombang Bawah -->
-                <div class="bottom-waves">
-                    <div class="wave-back"></div>
-                    <div class="wave-front"></div>
+                    <!-- Kartu Deskripsi Bawah -->
+                    <div class="info-card" data-gfx-name="Kartu Biografi">
+                        <div class="avatar-circle" data-gfx-name="Lingkaran foto 2">
+                            <img id="img-avatar" alt="foto 2" data-gfx-name="foto 2">
+                        </div>
+                        <div class="info-content">
+                            <div class="info-name" id="out-card-name" data-gfx-name="Nama Kartu">char name</div>
+                            <div class="info-desc" id="out-card-desc" data-gfx-name="description char">description char</div>
+                        </div>
+                    </div>
+
+                    <!-- Watermark -->
+                    <div class="poster-watermark" id="out-watermark" data-gfx-watermark="true" data-gfx-name="watermark">watermark</div>
+
+                    <!-- Gelombang Bawah -->
+                    <div class="bottom-waves" data-gfx-name="Gelombang Bawah">
+                        <div class="wave-back"></div>
+                        <div class="wave-front"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -683,32 +723,65 @@
         <!-- PANEL EDITOR -->
         <div class="editor-panel">
             <div class="editor-header">
-                <h2>🎨 Studio Editor GFX</h2>
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width:20px; height:20px; color: var(--accent-color);">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <h2>Studio Editor GFX</h2>
             </div>
 
             <div class="tabs">
-                <button class="tab-btn active" onclick="switchTab('tab-foto', this)">📸 Foto</button>
-                <button class="tab-btn" onclick="switchTab('tab-teks', this)">✏️ Teks</button>
-                <button class="tab-btn" onclick="switchTab('tab-warna', this)">🎨 Warna</button>
+                <button type="button" class="tab-btn active" onclick="switchTab('tab-foto', this)">
+                    <svg class="svg-icon" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Foto</span>
+                </button>
+                <button type="button" class="tab-btn" onclick="switchTab('tab-teks', this)">
+                    <svg class="svg-icon" viewBox="0 0 24 24">
+                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                        <line x1="9" y1="20" x2="15" y2="20"></line>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                    </svg>
+                    <span>Teks</span>
+                </button>
+                <button type="button" class="tab-btn" onclick="switchTab('tab-warna', this)">
+                    <svg class="svg-icon" viewBox="0 0 24 24">
+                        <circle cx="13.5" cy="6.5" r=".5"></circle>
+                        <circle cx="17.5" cy="10.5" r=".5"></circle>
+                        <circle cx="8.5" cy="7.5" r=".5"></circle>
+                        <circle cx="6.5" cy="12.5" r=".5"></circle>
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                    </svg>
+                    <span>Warna</span>
+                </button>
             </div>
 
             <!-- TAB 1: FOTO & UPLOAD -->
             <div id="tab-foto" class="tab-content active">
                 <div class="control-group" style="border-color: var(--accent-color);">
-                    <label>⚡ Upload Banyak Foto Sekaligus (Batch)</label>
+                    <label>Upload Banyak Foto Sekaligus (foto 1 - foto 5)</label>
                     <div class="file-upload-box">
                         <input type="file" id="batch-upload" accept="image/*" multiple onchange="handleBatchUpload(this)">
+                        <svg class="svg-icon" viewBox="0 0 24 24" style="width:22px; height:22px; color: var(--accent-color);">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
                         <span>Pilih hingga 5 foto sekaligus</span>
-                        <small>Otomatis mengisi Karakter Utama, Avatar, & 3 Galeri</small>
+                        <small>Otomatis mengisi foto 1, foto 2, foto 3, foto 4, dan foto 5</small>
                     </div>
                 </div>
 
                 <div class="control-group">
-                    <label>1. Karakter Utama (Tengah)</label>
+                    <label>1. foto 1 — Karakter Utama (Tengah)</label>
                     <div class="file-upload-box">
                         <input type="file" id="file-main" accept="image/*" onchange="handleSingleUpload(this, 'img-main', 'chk-bg-main')">
-                        <span>Ganti Karakter Utama</span>
-                        <small>Disarankan format PNG transparan atau latar putih</small>
+                        <span>Ganti foto 1</span>
+                        <small>Disarankan PNG transparan atau latar belakang putih</small>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="chk-bg-main" checked>
@@ -729,10 +802,10 @@
                 </div>
 
                 <div class="control-group">
-                    <label>2. Foto Avatar (Lingkaran Bawah)</label>
+                    <label>2. foto 2 — Avatar (Lingkaran Bawah)</label>
                     <div class="file-upload-box">
                         <input type="file" id="file-avatar" accept="image/*" onchange="handleSingleUpload(this, 'img-avatar', 'chk-bg-avatar')">
-                        <span>Ganti Foto Avatar</span>
+                        <span>Ganti foto 2</span>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="chk-bg-avatar">
@@ -741,32 +814,32 @@
                 </div>
 
                 <div class="control-group">
-                    <label>3. Kartu Galeri Kiri (1, 2, 3)</label>
+                    <label>3. Galeri Kiri (foto 3, foto 4, foto 5)</label>
                     <div class="file-upload-box">
                         <input type="file" id="file-gal-1" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-1', 'chk-bg-gal1')">
-                        <span>Ganti Galeri 1 (Depan)</span>
+                        <span>Ganti foto 3 (Depan)</span>
                     </div>
                     <div class="checkbox-row" style="margin-bottom: 10px;">
                         <input type="checkbox" id="chk-bg-gal1">
-                        <span>Hapus latar putih Galeri 1</span>
+                        <span>Hapus latar putih foto 3</span>
                     </div>
 
                     <div class="file-upload-box">
                         <input type="file" id="file-gal-2" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-2', 'chk-bg-gal2')">
-                        <span>Ganti Galeri 2 (Kanan)</span>
+                        <span>Ganti foto 4 (Kanan)</span>
                     </div>
                     <div class="checkbox-row" style="margin-bottom: 10px;">
                         <input type="checkbox" id="chk-bg-gal2">
-                        <span>Hapus latar putih Galeri 2</span>
+                        <span>Hapus latar putih foto 4</span>
                     </div>
 
                     <div class="file-upload-box">
                         <input type="file" id="file-gal-3" accept="image/*" onchange="handleSingleUpload(this, 'img-gal-3', 'chk-bg-gal3')">
-                        <span>Ganti Galeri 3 (Belakang)</span>
+                        <span>Ganti foto 5 (Belakang)</span>
                     </div>
                     <div class="checkbox-row">
                         <input type="checkbox" id="chk-bg-gal3">
-                        <span>Hapus latar putih Galeri 3</span>
+                        <span>Hapus latar putih foto 5</span>
                     </div>
                 </div>
             </div>
@@ -774,12 +847,12 @@
             <!-- TAB 2: TEKS -->
             <div id="tab-teks" class="tab-content">
                 <div class="control-group">
-                    <label>Judul Utama (Teks 3D Besar)</label>
-                    <input type="text" id="in-title" value="Tatsumaki" oninput="updateText()">
+                    <label>Nama Karakter (Teks 3D Besar)</label>
+                    <input type="text" id="in-title" value="char name" oninput="updateText()">
                 </div>
                 <div class="control-group">
                     <label>Subjudul Karakter</label>
-                    <input type="text" id="in-sub" value="Tornado of Terror" oninput="updateText()">
+                    <input type="text" id="in-sub" value="sub title" oninput="updateText()">
                 </div>
                 <div class="control-group">
                     <label>Teks Lencana (Tag Kanan Atas)</label>
@@ -791,11 +864,15 @@
                 </div>
                 <div class="control-group">
                     <label>Nama di Kartu Biografi</label>
-                    <input type="text" id="in-card-name" value="Tatsumaki" oninput="updateText()">
+                    <input type="text" id="in-card-name" value="char name" oninput="updateText()">
                 </div>
                 <div class="control-group">
-                    <label>Deskripsi Karakter</label>
-                    <textarea id="in-card-desc" oninput="updateText()">Salah satu pahlawan kelas S terkuat dengan kemampuan telekinesis luar biasa yang mampu mengendalikan objek besar dengan mudah.</textarea>
+                    <label>Tentang Karakter (description char)</label>
+                    <textarea id="in-card-desc" oninput="updateText()">description char</textarea>
+                </div>
+                <div class="control-group">
+                    <label>Watermark</label>
+                    <input type="text" id="in-watermark" value="watermark" oninput="updateText()">
                 </div>
             </div>
 
@@ -813,11 +890,11 @@
                             <input type="color" id="col-bg2" value="#ff9c38" oninput="updateColors()">
                         </div>
                         <div class="color-item">
-                            <label>Kartu & Wave</label>
+                            <label>Kartu &amp; Wave</label>
                             <input type="color" id="col-card" value="#26232b" oninput="updateColors()">
                         </div>
                         <div class="color-item">
-                            <label>Aksen & 3D</label>
+                            <label>Aksen &amp; 3D</label>
                             <input type="color" id="col-accent" value="#ff9e44" oninput="updateColors()">
                         </div>
                         <div class="color-item">
@@ -852,14 +929,46 @@
                 </div>
             </div>
 
-            <button class="btn-download" id="btn-download" onclick="downloadPoster()">
-                ⬇️ Unduh Poster PNG (HD)
+            <button type="button" class="btn-download" id="btn-download" onclick="downloadPoster()">
+                <svg class="svg-icon" viewBox="0 0 24 24" style="width:18px; height:18px;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Unduh Poster PNG (HD)</span>
             </button>
         </div>
     </div>
 
     <script>
-        // Navigasi Tab
+        function generateDefaultSlotSvg(label, w, h) {
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#g)"/>
+                <rect x="14" y="14" width="${w - 28}" height="${h - 28}" rx="16" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-dasharray="8 6"/>
+                <g transform="translate(${w / 2}, ${h / 2 - 20})" stroke="#94a3b8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="-22" y="-18" width="44" height="36" rx="5"/>
+                    <circle cx="-8" cy="-5" r="3.5"/>
+                    <polyline points="22 8 9 -4 -12 18"/>
+                </g>
+                <text x="50%" y="${h / 2 + 28}" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800" text-anchor="middle">${label}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+        }
+
+        // Isi default foto 1 sampai foto 5 saat halaman pertama kali dimuat
+        document.getElementById('img-main').src = generateDefaultSlotSvg('foto 1', 500, 700);
+        document.getElementById('img-avatar').src = generateDefaultSlotSvg('foto 2', 300, 300);
+        document.getElementById('img-gal-1').src = generateDefaultSlotSvg('foto 3', 320, 420);
+        document.getElementById('img-gal-2').src = generateDefaultSlotSvg('foto 4', 320, 420);
+        document.getElementById('img-gal-3').src = generateDefaultSlotSvg('foto 5', 320, 420);
+
         function switchTab(tabId, btn) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -867,9 +976,8 @@
             btn.classList.add('active');
         }
 
-        // Update Teks Real-Time
         function updateText() {
-            const titleVal = document.getElementById('in-title').value || 'Character';
+            const titleVal = document.getElementById('in-title').value || 'char name';
             const titleEl = document.getElementById('out-title');
             titleEl.innerText = titleVal;
             titleEl.setAttribute('data-text', titleVal);
@@ -879,9 +987,9 @@
             document.getElementById('out-search').innerText = document.getElementById('in-search').value;
             document.getElementById('out-card-name').innerText = document.getElementById('in-card-name').value;
             document.getElementById('out-card-desc').innerText = document.getElementById('in-card-desc').value;
+            document.getElementById('out-watermark').innerText = document.getElementById('in-watermark').value;
         }
 
-        // Update Warna & Preset
         function updateColors() {
             const root = document.documentElement;
             root.style.setProperty('--bg-grad-start', document.getElementById('col-bg1').value);
@@ -900,7 +1008,6 @@
             updateColors();
         }
 
-        // Transformasi Karakter Utama (Zoom & Posisi)
         function updateMainTransform() {
             const zoom = document.getElementById('zoom-main').value / 100;
             const posX = document.getElementById('pos-x-main').value;
@@ -909,7 +1016,6 @@
             img.style.transform = `translate(${posX}px, ${posY}px) scale(${zoom})`;
         }
 
-        // Proses Gambar & Auto Remove Background Putih
         function processImageFile(file, targetImgId, removeWhiteBg) {
             if (!file) return;
             const reader = new FileReader();
@@ -936,11 +1042,9 @@
                         const g = data[i + 1];
                         const b = data[i + 2];
 
-                        // Deteksi piksel putih / hampir putih
                         if (r > 235 && g > 235 && b > 235) {
                             data[i + 3] = 0;
                         } else if (r > 215 && g > 215 && b > 215) {
-                            // Haluskan tepi (anti-aliasing)
                             const avg = (r + g + b) / 3;
                             const alpha = Math.max(0, Math.min(255, (235 - avg) * 12));
                             data[i + 3] = Math.min(data[i + 3], alpha);
@@ -955,14 +1059,12 @@
             reader.readAsDataURL(file);
         }
 
-        // Upload Tunggal
         function handleSingleUpload(input, targetImgId, chkId) {
             const file = input.files[0];
             const removeBg = document.getElementById(chkId).checked;
             processImageFile(file, targetImgId, removeBg);
         }
 
-        // Upload Banyak Foto Sekaligus (Batch)
         function handleBatchUpload(input) {
             const files = Array.from(input.files);
             if (!files.length) return;
@@ -981,7 +1083,6 @@
             });
         }
 
-        // Responsif Kanvas untuk Layar Kecil / Mobile
         function fitCanvasToScreen() {
             const wrapper = document.getElementById('canvas-wrapper');
             const poster = document.getElementById('poster-canvas');
@@ -1003,16 +1104,15 @@
         window.addEventListener('load', fitCanvasToScreen);
         window.addEventListener('resize', fitCanvasToScreen);
 
-        // Unduh Poster sebagai PNG HD
         async function downloadPoster() {
             const btn = document.getElementById('btn-download');
             const poster = document.getElementById('poster-canvas');
             const wrapper = document.getElementById('canvas-wrapper');
+            const originalBtnHtml = btn.innerHTML;
 
             btn.disabled = true;
-            btn.innerText = '⏳ Merender Poster HD...';
+            btn.innerText = 'Merender Poster HD...';
 
-            // Simpan skala responsif sementara lalu reset ke 1:1 agar hasil render tajam
             const prevTransform = poster.style.transform;
             const prevW = wrapper.style.width;
             const prevH = wrapper.style.height;
@@ -1038,16 +1138,17 @@
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             } catch (err) {
-                alert('Gagal merender gambar. Pastikan semua foto lokal sudah terunggah dengan benar.');
+                alert('Gagal merender gambar. Pastikan semua foto lokal sudah terunggah.');
                 console.error(err);
             } finally {
                 poster.style.transform = prevTransform;
                 wrapper.style.width = prevW;
                 wrapper.style.height = prevH;
                 btn.disabled = false;
-                btn.innerHTML = '⬇️ Unduh Poster PNG (HD)';
+                btn.innerHTML = originalBtnHtml;
             }
         }
     </script>
+    <script src="gfx-studio-engine.js"></script>
 </body>
 </html>
