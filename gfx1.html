@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFX Zine Streetwear Template - Edit By Kenzz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Permanent+Marker&family=Poppins:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --c-primary: #1d4ed8;
+      --c-accent: #38bdf8;
+      --c-bg1: #dbeafe;
+      --c-bg2: #93c5fd;
+      --c-card: #ffffff;
+      --c-ink: #0f172a;
+      --c-obi-text: #ffffff;
+      --font-title: 'Archivo Black', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 48px;
+    }
+
+    .studio-layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1140px;
+      width: 100%;
+    }
+
+    /* =========================================================
+       KANVAS UTAMA GFX (540 x 960 - NEO-BRUTALIST ZINE POSTER)
+       ========================================================= */
+    .canvas-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .gfx-zine {
+      position: relative;
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background: var(--c-bg1);
+      border: 4px solid var(--c-ink);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      user-select: none;
+    }
+
+    @media (max-width: 575px) {
+      .gfx-zine {
+        transform-origin: top center;
+        transform: scale(calc((100vw - 32px) / 540));
+        margin-bottom: calc((960px * ((100vw - 32px) / 540)) - 960px);
+      }
+    }
+
+    /* 1. Latar Diagonal Dua Warna & Pola Screentone Manga */
+    .bg-diagonal-split {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(152deg, var(--c-bg1) 0%, var(--c-bg1) 52%, var(--c-bg2) 52.3%, var(--c-bg2) 100%);
+      pointer-events: none;
+    }
+
+    .bg-screentone {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-image: radial-gradient(var(--c-ink) 1.3px, transparent 1.3px);
+      background-size: 12px 12px;
+      opacity: 0.11;
+      pointer-events: none;
+    }
+
+    .bg-blur-backdrop {
+      position: absolute;
+      inset: -25px;
+      z-index: 3;
+      filter: blur(18px) saturate(1.2);
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .bg-blur-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* Teks Raksasa Vertikal di Belakang */
+    .bg-vertical-banner {
+      position: absolute;
+      right: -14px;
+      top: 150px;
+      z-index: 4;
+      writing-mode: vertical-rl;
+      font-family: 'Anton', sans-serif;
+      font-size: 132px;
+      line-height: 0.85;
+      letter-spacing: 6px;
+      color: transparent;
+      -webkit-text-stroke: 2.5px var(--c-ink);
+      opacity: 0.14;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Bentuk Geometris Starburst di Belakang Karakter */
+    .shape-starburst {
+      position: absolute;
+      top: 185px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 390px;
+      height: 390px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* 2. Top Magazine Masthead */
+    .zine-masthead {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      z-index: 16;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .masthead-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--c-ink);
+      color: #ffffff;
+      padding: 5px 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .masthead-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-title);
+      font-size: 64px;
+      line-height: 0.9;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: var(--c-primary);
+      -webkit-text-stroke: 2.5px var(--c-ink);
+      paint-order: stroke fill;
+      text-shadow: 4px 4px 0px var(--c-ink);
+    }
+
+    /* Slot FOTO 5 (Badge Kanan Atas) */
+    .slot-5-badge {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: var(--c-card);
+      border: 3px solid var(--c-ink);
+      border-radius: 50%;
+      box-shadow: 4px 4px 0px var(--c-ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .slot-5-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* 3. Tiga Kotak Manga Panel di Sisi Kiri (FOTO 1, FOTO 2, FOTO 3) */
+    .manga-stack-left {
+      position: absolute;
+      top: 165px;
+      left: 20px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .manga-box {
+      width: 96px;
+      height: 96px;
+      background: var(--c-card);
+      border: 3px solid var(--c-ink);
+      box-shadow: 5px 5px 0px var(--c-ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .manga-box.tilt-l { transform: rotate(-2.5deg); }
+    .manga-box.tilt-r { transform: rotate(2deg); }
+
+    .manga-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+    }
+
+    /* Teks Placeholder Bersih untuk Semua Kotak Foto */
+    .placeholder-label {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--c-ink);
+      text-align: center;
+      letter-spacing: 0.5px;
+      padding: 4px;
+      line-height: 1.2;
+    }
+
+    /* Color Swatch Brutalist di Bawah Kotak Kiri */
+    .brutal-swatches {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .brutal-swatches span {
+      width: 28px;
+      height: 16px;
+      border: 2.5px solid var(--c-ink);
+      box-shadow: 2px 2px 0px var(--c-ink);
+    }
+
+    /* 4. Slot Karakter Utama Tengah (FOTO 4) */
+    .center-character-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .slot-4-container {
+      width: 530px;
+      height: 820px;
+      margin-bottom: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Placeholder Tengah Hanya Teks "FOTO 4" dalam Frame Panduan */
+    .center-placeholder-frame {
+      width: 260px;
+      height: 360px;
+      margin-bottom: 95px;
+      border: 3px dashed var(--c-ink);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 6px 6px 0px rgba(15, 23, 42, 0.25);
+    }
+
+    .center-placeholder-frame strong {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      color: var(--c-ink);
+      letter-spacing: 1px;
+    }
+
+    .center-placeholder-frame span {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--c-ink);
+      background: var(--c-accent);
+      padding: 2px 8px;
+      border: 1.5px solid var(--c-ink);
+    }
+
+    .slot-4-container img.main-photo-render {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 8%;
+      transform: translate(0px, 0px) scale(1.06);
+      transform-origin: top center;
+      filter: drop-shadow(6px 6px 0px rgba(15, 23, 42, 0.35));
+    }
+
+    /* 5. Stiker Tanda Tangan & Tag Sisi Kanan */
+    .side-sticker-tag {
+      position: absolute;
+      right: 20px;
+      top: 230px;
+      z-index: 15;
+      background: var(--c-accent);
+      color: var(--c-ink);
+      border: 3px solid var(--c-ink);
+      box-shadow: 4px 4px 0px var(--c-ink);
+      padding: 6px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      transform: rotate(4deg);
+      text-align: center;
+    }
+
+    .script-signature {
+      position: absolute;
+      right: 24px;
+      bottom: 315px;
+      z-index: 16;
+      font-family: 'Permanent Marker', cursive;
+      font-size: 32px;
+      color: var(--c-card);
+      -webkit-text-stroke: 2px var(--c-ink);
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0px var(--c-ink);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    /* 6. Pita Japanese OBI Miring di Bagian Bawah-Tengah */
+    .obi-sash-band {
+      position: absolute;
+      left: -24px;
+      right: -24px;
+      bottom: 222px;
+      z-index: 17;
+      background: var(--c-primary);
+      border-top: 4px solid var(--c-ink);
+      border-bottom: 4px solid var(--c-ink);
+      box-shadow: 0 7px 0px var(--c-ink);
+      padding: 10px 44px;
+      transform: rotate(-3deg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .obi-main-text {
+      font-family: var(--font-title);
+      font-size: 30px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--c-obi-text);
+      -webkit-text-stroke: 1.5px var(--c-ink);
+      paint-order: stroke fill;
+      line-height: 1;
+    }
+
+    .obi-badge-pill {
+      background: var(--c-card);
+      color: var(--c-ink);
+      border: 2.5px solid var(--c-ink);
+      padding: 4px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 7. Dua Kartu Brutalist Bawah (Bio + Quote/Class) */
+    .bottom-zine-row {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 66px;
+      z-index: 18;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .brutal-card {
+      background: var(--c-card);
+      color: var(--c-ink);
+      border: 3px solid var(--c-ink);
+      box-shadow: 5px 5px 0px var(--c-ink);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brutal-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--c-ink);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      margin-bottom: 6px;
+    }
+
+    .brutal-card p {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--c-ink);
+    }
+
+    .ticket-card {
+      background: var(--c-accent);
+      color: var(--c-ink);
+      border: 3px solid var(--c-ink);
+      box-shadow: 5px 5px 0px var(--c-ink);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .ticket-title {
+      font-family: var(--font-title);
+      font-size: 15px;
+      text-transform: uppercase;
+      border-bottom: 2.5px solid var(--c-ink);
+      padding-bottom: 4px;
+      margin-bottom: 5px;
+    }
+
+    .ticket-desc {
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    /* 8. Footer Credit Bar Bawah */
+    .zine-footer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      z-index: 20;
+      background: var(--c-ink);
+      color: #ffffff;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .footer-stars {
+      font-size: 14px;
+      color: var(--c-accent);
+      letter-spacing: 3px;
+    }
+
+    .footer-credit-pill {
+      background: var(--c-primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 3px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    /* =========================================================
+       PANEL KONTROL STUDIO EDITOR
+       ========================================================= */
+    .editor-box {
+      flex: 1;
+      min-width: 320px;
+      max-width: 500px;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .editor-head h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #090d16;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--c-primary);
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 670px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .inp, .txt, .sel {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .inp:focus, .txt:focus, .sel:focus {
+      border-color: var(--c-accent);
+    }
+
+    .txt {
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .preset-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: #f1f5f9;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-item:hover {
+      border-color: #ffffff;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .color-card {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .color-card input[type="color"] {
+      width: 32px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .slot-card {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .slot-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-xs {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .btn-xs:hover {
+      background: var(--c-primary);
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--c-primary);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--c-primary);
+    }
+
+    .footer-btns {
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-main {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-save {
+      background: var(--c-primary);
+      color: #ffffff;
+    }
+
+    .btn-clear {
+      flex: 0.45;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+
+    .status-line {
+      margin-top: 9px;
+      font-size: 11px;
+      color: #7dd3fc;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-layout">
+    <!-- =========================================================
+         KANVAS UTAMA GFX (HANYA TEKS PLACEHOLDER "FOTO 1" - "FOTO 5")
+         ========================================================= -->
+    <div class="canvas-wrap">
+      <div class="gfx-zine" id="gfx-capture-area">
+
+        <!-- 1. Background Diagonal Split & Screentone -->
+        <div class="bg-diagonal-split"></div>
+        <div class="bg-screentone layer-dots"></div>
+        <div class="bg-blur-backdrop" id="bg-blur-slot"></div>
+        <div class="bg-vertical-banner layer-bgword" id="view-bg-vert">WANDERING</div>
+
+        <!-- Starburst Geometris di Belakang Karakter -->
+        <svg class="shape-starburst layer-shapes" viewBox="0 0 200 200">
+          <polygon
+            points="100,4 121,42 162,22 156,66 196,76 168,110 194,146 152,152 152,194 114,170 86,196 72,154 28,166 44,124 6,104 42,76 24,36 68,46 80,6"
+            fill="var(--c-card)"
+            stroke="var(--c-ink)"
+            stroke-width="3"
+          />
+        </svg>
+
+        <!-- 2. Top Magazine Masthead + FOTO 5 -->
+        <header class="zine-masthead">
+          <div class="masthead-top-strip">
+            <span id="view-issue-left">ISSUE #04 // MAJO NO TABITABI</span>
+            <span id="view-issue-right">VOL. 2026</span>
+          </div>
+          <div class="masthead-main-row">
+            <h1 class="masthead-title" id="view-masthead-title">ELAINA</h1>
+            <div class="slot-5-badge" id="slot-foto-5" title="Klik untuk ganti FOTO 5">
+              <span class="placeholder-label">FOTO 5</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 3. Tiga Kotak Manga Panel Kiri (FOTO 1, FOTO 2, FOTO 3) -->
+        <aside class="manga-stack-left">
+          <div class="manga-box tilt-l" id="slot-foto-1" title="Klik untuk ganti FOTO 1">
+            <span class="placeholder-label">FOTO 1</span>
+          </div>
+          <div class="manga-box tilt-r" id="slot-foto-2" title="Klik untuk ganti FOTO 2">
+            <span class="placeholder-label">FOTO 2</span>
+          </div>
+          <div class="manga-box tilt-l" id="slot-foto-3" title="Klik untuk ganti FOTO 3">
+            <span class="placeholder-label">FOTO 3</span>
+          </div>
+          <div class="brutal-swatches">
+            <span style="background: var(--c-primary);"></span>
+            <span style="background: var(--c-accent);"></span>
+            <span style="background: var(--c-card);"></span>
+          </div>
+        </aside>
+
+        <!-- Stiker Samping Kanan & Tanda Tangan -->
+        <div class="side-sticker-tag layer-shapes" id="view-side-tag">
+          ASHEN<br/>WITCH ★
+        </div>
+        <div class="script-signature" id="view-script-sig">Elaina</div>
+
+        <!-- 4. Karakter Utama Tengah (FOTO 4) -->
+        <main class="center-character-stage">
+          <div class="slot-4-container" id="slot-foto-4">
+            <div class="center-placeholder-frame">
+              <strong>FOTO 4</strong>
+              <span>TENGAH / UTAMA</span>
+            </div>
+          </div>
+        </main>
+
+        <!-- 5. Pita Japanese OBI Miring -->
+        <section class="obi-sash-band layer-obi">
+          <span class="obi-main-text" id="view-obi-title">THE ASHEN WITCH</span>
+          <span class="obi-badge-pill" id="view-obi-pill">NO. 04</span>
+        </section>
+
+        <!-- 6. Dua Kartu Brutalist Bawah -->
+        <section class="bottom-zine-row">
+          <div class="brutal-card layer-shadow">
+            <div>
+              <div class="brutal-card-head">
+                <span id="view-bio-head">CHARACTER BIO</span>
+                <span>★</span>
+              </div>
+              <p id="view-bio-text">
+                Elaina adalah penyihir muda pengelana dari anime Majo no Tabitabi yang menulis kisah perjalanannya ke berbagai negeri.
+              </p>
+            </div>
+          </div>
+
+          <div class="ticket-card layer-shadow">
+            <div>
+              <div class="ticket-title" id="view-ticket-title">ARCHIVE</div>
+              <p class="ticket-desc" id="view-ticket-desc">
+                "Wherever I go, I carry my broom and diary."
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Footer Credit Bar Bawah -->
+        <footer class="zine-footer-bar">
+          <span class="footer-stars">✦ ✦ ✦</span>
+          <div class="footer-credit-pill" id="view-credit">Edit By Kenzz</div>
+          <span class="footer-stars">✦ ✦ ✦</span>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL STUDIO CUSTOMIZER (UBAH WARNA, TEKS, FOTO, DLL)
+         ========================================================= -->
+    <aside class="editor-box">
+      <div class="editor-head">
+        <h2>🎨 Zine GFX Studio</h2>
+        <label class="btn-xs" for="batch-upload">📂 Pilih 5 Foto</label>
+        <input type="file" id="batch-upload" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="t-color">🎨 Warna</button>
+        <button class="tab-btn" data-tab="t-text">✏️ Teks</button>
+        <button class="tab-btn" data-tab="t-photo">🖼️ Foto</button>
+        <button class="tab-btn" data-tab="t-fx">✨ Efek</button>
+      </div>
+
+      <!-- TAB 1: WARNA -->
+      <div class="tab-panel active" id="t-color">
+        <div class="field">
+          <label>Preset Palet Warna</label>
+          <div class="presets-grid">
+            <button class="preset-item" type="button" onclick="setZinePreset('cobalt')">
+              <span class="dot" style="background:#1d4ed8"></span>Cobalt Blue
+            </button>
+            <button class="preset-item" type="button" onclick="setZinePreset('crimson')">
+              <span class="dot" style="background:#dc2626"></span>Crimson Red
+            </button>
+            <button class="preset-item" type="button" onclick="setZinePreset('lavender')">
+              <span class="dot" style="background:#7c3aed"></span>Lavender Pop
+            </button>
+            <button class="preset-item" type="button" onclick="setZinePreset('sakura')">
+              <span class="dot" style="background:#db2777"></span>Pink Zine
+            </button>
+            <button class="preset-item" type="button" onclick="setZinePreset('lime')">
+              <span class="dot" style="background:#059669"></span>Mint Street
+            </button>
+            <button class="preset-item" type="button" onclick="setZinePreset('amber')">
+              <span class="dot" style="background:#d97706"></span>Amber Gold
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Kustom Warna Detail</label>
+          <div class="colors-grid">
+            <div class="color-card">
+              <span>Warna Utama</span>
+              <input type="color" id="pk-primary" value="#1d4ed8" />
+            </div>
+            <div class="color-card">
+              <span>Warna Aksen</span>
+              <input type="color" id="pk-accent" value="#38bdf8" />
+            </div>
+            <div class="color-card">
+              <span>BG Atas</span>
+              <input type="color" id="pk-bg1" value="#dbeafe" />
+            </div>
+            <div class="color-card">
+              <span>BG Bawah</span>
+              <input type="color" id="pk-bg2" value="#93c5fd" />
+            </div>
+            <div class="color-card">
+              <span>Warna Kartu</span>
+              <input type="color" id="pk-card" value="#ffffff" />
+            </div>
+            <div class="color-card">
+              <span>Garis & Shadow</span>
+              <input type="color" id="pk-ink" value="#0f172a" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEKS -->
+      <div class="tab-panel" id="t-text">
+        <div class="field">
+          <label>Judul Utama Masthead (Atas)</label>
+          <input type="text" class="inp" id="in-masthead" value="ELAINA" />
+        </div>
+        <div class="field">
+          <label>Header Strip Kiri</label>
+          <input type="text" class="inp" id="in-issue-l" value="ISSUE #04 // MAJO NO TABITABI" />
+        </div>
+        <div class="field">
+          <label>Teks Pita Obi Miring</label>
+          <input type="text" class="inp" id="in-obi-title" value="THE ASHEN WITCH" />
+        </div>
+        <div class="field">
+          <label>Teks Tanda Tangan Miring</label>
+          <input type="text" class="inp" id="in-script" value="Elaina" />
+        </div>
+        <div class="field">
+          <label>Teks Vertikal Raksasa (Belakang)</label>
+          <input type="text" class="inp" id="in-bg-vert" value="WANDERING" />
+        </div>
+        <div class="field">
+          <label>Isi Kartu Bio Kiri Bawah</label>
+          <textarea class="txt" id="in-bio">Elaina adalah penyihir muda pengelana dari anime Majo no Tabitabi yang menulis kisah perjalanannya ke berbagai negeri.</textarea>
+        </div>
+        <div class="field">
+          <label>Isi Kartu Tiket Kanan Bawah</label>
+          <textarea class="txt" id="in-ticket" style="min-height:44px;">"Wherever I go, I carry my broom and diary."</textarea>
+        </div>
+        <div class="field">
+          <label>Credit / Watermark Bawah</label>
+          <input type="text" class="inp" id="in-credit" value="Edit By Kenzz" />
+        </div>
+      </div>
+
+      <!-- TAB 3: FOTO -->
+      <div class="tab-panel" id="t-photo">
+        <label class="toggle-item">
+          <span>Auto Hapus Background Putih</span>
+          <input type="checkbox" id="chk-rmbg" checked />
+        </label>
+
+        <div class="field">
+          <label><span>Toleransi Hapus Background</span><span id="val-th">232</span></label>
+          <input type="range" id="rng-th" min="190" max="252" value="232" />
+        </div>
+
+        <div class="slot-card">
+          <div class="slot-head"><span>🎯 Atur Zoom & Posisi FOTO 4 (Tengah)</span></div>
+          <div class="field">
+            <label><span>Zoom</span><span id="val-sc">1.06x</span></label>
+            <input type="range" id="rng-sc" min="0.7" max="1.6" step="0.02" value="1.06" />
+          </div>
+          <div class="field">
+            <label><span>Geser Atas / Bawah</span><span id="val-y">0px</span></label>
+            <input type="range" id="rng-y" min="-150" max="150" step="2" value="0" />
+          </div>
+          <div class="field">
+            <label><span>Geser Kiri / Kanan</span><span id="val-x">0px</span></label>
+            <input type="range" id="rng-x" min="-120" max="120" step="2" value="0" />
+          </div>
+        </div>
+
+        <div id="slots-editor-list"></div>
+      </div>
+
+      <!-- TAB 4: EFEK & DLL -->
+      <div class="tab-panel" id="t-fx">
+        <div class="field">
+          <label>Gaya Font Judul</label>
+          <select class="sel" id="sel-font">
+            <option value="'Archivo Black', sans-serif">Archivo Black (Zine Bold)</option>
+            <option value="'Anton', sans-serif">Anton Tall Impact</option>
+            <option value="'Bebas Neue', sans-serif">Bebas Neue Street</option>
+          </select>
+        </div>
+
+        <label class="toggle-item">
+          <span>Pola Titik Screentone Komik</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-dots" checked />
+        </label>
+
+        <label class="toggle-item">
+          <span>Starburst & Stiker Samping</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-shapes" checked />
+        </label>
+
+        <label class="toggle-item">
+          <span>Pita Japanese OBI Miring</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-obi" checked />
+        </label>
+
+        <label class="toggle-item">
+          <span>Teks Vertikal Raksasa di Belakang</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-bgword" checked />
+        </label>
+      </div>
+
+      <div class="footer-btns">
+        <button class="btn-main btn-clear" id="btn-reset" type="button">↺ Reset</button>
+        <button class="btn-main btn-save" id="btn-download" type="button">⬇️ Download PNG (HD)</button>
+      </div>
+      <p class="status-line" id="status-txt">Klik langsung kotak FOTO 1–5 di kanvas atau unggah lewat Tab Foto.</p>
+    </aside>
+  </div>
+
+  <script>
+    const rawStore = { foto1: "", foto2: "", foto3: "", foto4: "", foto5: "" };
+    const rootCss = document.documentElement.style;
+
+    /* =========================================================
+       1. PRESET WARNA & COLOR PICKER
+       ========================================================= */
+    const ZINE_PRESETS = {
+      cobalt:   { primary: "#1d4ed8", accent: "#38bdf8", bg1: "#dbeafe", bg2: "#93c5fd", card: "#ffffff", ink: "#0f172a" },
+      crimson:  { primary: "#dc2626", accent: "#facc15", bg1: "#fee2e2", bg2: "#fca5a5", card: "#ffffff", ink: "#18181b" },
+      lavender: { primary: "#7c3aed", accent: "#f472b6", bg1: "#ede9fe", bg2: "#c4b5fd", card: "#ffffff", ink: "#1e1b4b" },
+      sakura:   { primary: "#db2777", accent: "#67e8f9", bg1: "#fce7f3", bg2: "#f9a8d4", card: "#ffffff", ink: "#1f0914" },
+      lime:     { primary: "#059669", accent: "#a3e635", bg1: "#d1fae5", bg2: "#6ee7b7", card: "#ffffff", ink: "#062119" },
+      amber:    { primary: "#d97706", accent: "#fde047", bg1: "#fef3c7", bg2: "#fcd34d", card: "#ffffff", ink: "#1c1207" }
+    };
+
+    function updateColor(id, varName, hex) {
+      rootCss.setProperty(varName, hex);
+      const el = document.getElementById(id);
+      if (el) el.value = hex;
+    }
+
+    function setZinePreset(name) {
+      const p = ZINE_PRESETS[name];
+      if (!p) return;
+      updateColor("pk-primary", "--c-primary", p.primary);
+      updateColor("pk-accent", "--c-accent", p.accent);
+      updateColor("pk-bg1", "--c-bg1", p.bg1);
+      updateColor("pk-bg2", "--c-bg2", p.bg2);
+      updateColor("pk-card", "--c-card", p.card);
+      updateColor("pk-ink", "--c-ink", p.ink);
+    }
+
+    [
+      ["pk-primary", "--c-primary"],
+      ["pk-accent", "--c-accent"],
+      ["pk-bg1", "--c-bg1"],
+      ["pk-bg2", "--c-bg2"],
+      ["pk-card", "--c-card"],
+      ["pk-ink", "--c-ink"]
+    ].forEach(([id, cssVar]) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        rootCss.setProperty(cssVar, e.target.value);
+      });
+    });
+
+    /* =========================================================
+       2. LIVE TEXT BINDINGS
+       ========================================================= */
+    [
+      ["in-masthead", "view-masthead-title"],
+      ["in-issue-l", "view-issue-left"],
+      ["in-obi-title", "view-obi-title"],
+      ["in-script", "view-script-sig"],
+      ["in-bg-vert", "view-bg-vert"],
+      ["in-bio", "view-bio-text"],
+      ["in-ticket", "view-ticket-desc"],
+      ["in-credit", "view-credit"]
+    ].forEach(([inId, viewId]) => {
+      document.getElementById(inId).addEventListener("input", (e) => {
+        document.getElementById(viewId).textContent = e.target.value;
+      });
+    });
+
+    /* =========================================================
+       3. AUTO HAPUS BACKGROUND PUTIH
+       ========================================================= */
+    function stripWhiteBackground(src, threshold = 232) {
+      return new Promise((resolve) => {
+        if (!document.getElementById("chk-rmbg").checked) {
+          resolve(src);
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const total = w * h;
+            const vis = new Uint8Array(total);
+            const bg = new Uint8Array(total);
+
+            const isWhite = (idx) => {
+              const p = idx * 4;
+              const r = d[p], g = d[p + 1], b = d[p + 2];
+              return r > threshold && g > threshold && b > threshold && (Math.max(r, g, b) - Math.min(r, g, b)) < 24;
+            };
+
+            const q = new Int32Array(total);
+            let head = 0, tail = 0;
+
+            for (let x = 0; x < w; x++) {
+              const t = x, b = (h - 1) * w + x;
+              if (!vis[t] && isWhite(t)) { vis[t] = 1; bg[t] = 1; q[tail++] = t; }
+              if (!vis[b] && isWhite(b)) { vis[b] = 1; bg[b] = 1; q[tail++] = b; }
+            }
+            for (let y = 0; y < h; y++) {
+              const l = y * w, r = y * w + (w - 1);
+              if (!vis[l] && isWhite(l)) { vis[l] = 1; bg[l] = 1; q[tail++] = l; }
+              if (!vis[r] && isWhite(r)) { vis[r] = 1; bg[r] = 1; q[tail++] = r; }
+            }
+
+            while (head < tail) {
+              const cur = q[head++];
+              const cx = cur % w, cy = (cur - cx) / w;
+              if (cx > 0 && !vis[cur - 1] && isWhite(cur - 1)) { vis[cur - 1] = 1; bg[cur - 1] = 1; q[tail++] = cur - 1; }
+              if (cx < w - 1 && !vis[cur + 1] && isWhite(cur + 1)) { vis[cur + 1] = 1; bg[cur + 1] = 1; q[tail++] = cur + 1; }
+              if (cy > 0 && !vis[cur - w] && isWhite(cur - w)) { vis[cur - w] = 1; bg[cur - w] = 1; q[tail++] = cur - w; }
+              if (cy < h - 1 && !vis[cur + w] && isWhite(cur + w)) { vis[cur + w] = 1; bg[cur + w] = 1; q[tail++] = cur + w; }
+            }
+
+            for (let i = 0; i < total; i++) {
+              const p = i * 4;
+              if (bg[i]) {
+                d[p + 3] = 0;
+              } else {
+                const x = i % w, y = (i - x) / w;
+                const edge = (x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w]);
+                if (edge) {
+                  const avg = (d[p] + d[p + 1] + d[p + 2]) / 3;
+                  if (avg > threshold - 22) {
+                    d[p + 3] = Math.round(255 * Math.max(0.15, 1 - (avg - (threshold - 22)) / 42));
+                  }
+                }
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            resolve(c.toDataURL("image/png"));
+          } catch (e) {
+            resolve(src);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    /* =========================================================
+       4. KELOLA SLOT FOTO (TEKS PLACEHOLDER <-> GAMBAR)
+       ========================================================= */
+    function clearSlotToText(key) {
+      rawStore[key] = "";
+      const urlBox = document.getElementById(`url-${key}`);
+      if (urlBox) urlBox.value = "";
+
+      const num = key.replace("foto", "");
+      const target = document.getElementById(`slot-foto-${num}`);
+      if (key === "foto4") {
+        target.innerHTML = `
+          <div class="center-placeholder-frame">
+            <strong>FOTO 4</strong>
+            <span>TENGAH / UTAMA</span>
+          </div>
+        `;
+        document.getElementById("bg-blur-slot").innerHTML = "";
+      } else {
+        target.innerHTML = `<span class="placeholder-label">FOTO ${num}</span>`;
+      }
+    }
+
+    async function setSlotImage(key, src) {
+      if (!src) {
+        clearSlotToText(key);
+        return;
+      }
+      rawStore[key] = src;
+      const thresh = parseInt(document.getElementById("rng-th").value, 10);
+      const clean = await stripWhiteBackground(src, thresh);
+      if (!clean) return;
+
+      const num = key.replace("foto", "");
+      const target = document.getElementById(`slot-foto-${num}`);
+      if (key === "foto4") {
+        target.innerHTML = `<img class="main-photo-render" id="main-char-render" src="${clean}" alt="FOTO 4" />`;
+        document.getElementById("bg-blur-slot").innerHTML = `<img src="${clean}" alt="BG Blur" />`;
+        updateMainTransform();
+      } else {
+        target.innerHTML = `<img src="${clean}" alt="FOTO ${num}" />`;
+      }
+    }
+
+    async function refreshAllSlots() {
+      for (const k of ["foto1", "foto2", "foto3", "foto4", "foto5"]) {
+        if (rawStore[k]) await setSlotImage(k, rawStore[k]);
+      }
+    }
+
+    // Build kontrol 5 slot di Tab Foto
+    const slotConfigs = [
+      { key: "foto4", label: "FOTO 4 — Karakter Utama (Tengah)" },
+      { key: "foto1", label: "FOTO 1 — Kotak Kiri Atas" },
+      { key: "foto2", label: "FOTO 2 — Kotak Kiri Tengah" },
+      { key: "foto3", label: "FOTO 3 — Kotak Kiri Bawah" },
+      { key: "foto5", label: "FOTO 5 — Badge Bulat Kanan Atas" }
+    ];
+
+    const slotsEditorList = document.getElementById("slots-editor-list");
+    slotConfigs.forEach(({ key, label }) => {
+      const card = document.createElement("div");
+      card.className = "slot-card";
+      card.innerHTML = `
+        <div class="slot-head">
+          <span>${label}</span>
+          <button type="button" class="btn-xs" id="clr-${key}" style="padding:2px 7px;">✕ Kosongkan</button>
+        </div>
+        <div class="slot-controls">
+          <input type="text" class="inp" id="url-${key}" placeholder="Tempel link gambar..." />
+          <label class="btn-xs" for="file-${key}">📁 File</label>
+          <input type="file" id="file-${key}" accept="image/*" hidden />
+        </div>
+      `;
+      slotsEditorList.appendChild(card);
+
+      card.querySelector(`#url-${key}`).addEventListener("change", (e) => {
+        setSlotImage(key, e.target.value.trim());
+      });
+      card.querySelector(`#file-${key}`).addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => setSlotImage(key, ev.target.result);
+        r.readAsDataURL(f);
+      });
+      card.querySelector(`#clr-${key}`).addEventListener("click", () => clearSlotToText(key));
+    });
+
+    // Klik langsung kotak FOTO 1, 2, 3, 5 di kanvas untuk upload foto cepat
+    ["foto1", "foto2", "foto3", "foto5"].forEach((key) => {
+      const num = key.replace("foto", "");
+      document.getElementById(`slot-foto-${num}`).addEventListener("click", () => {
+        document.getElementById(`file-${key}`).click();
+      });
+    });
+
+    // Batch upload 5 foto sekaligus
+    document.getElementById("batch-upload").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 5);
+      if (!files.length) return;
+      Promise.all(files.map((f) => new Promise((res) => {
+        const r = new FileReader();
+        r.onload = (ev) => res(ev.target.result);
+        r.readAsDataURL(f);
+      }))).then(async (arr) => {
+        rawStore.foto1 = arr[0] || "";
+        rawStore.foto2 = arr[1] || "";
+        rawStore.foto3 = arr[2] || "";
+        rawStore.foto4 = arr[3] || "";
+        rawStore.foto5 = arr[4] || "";
+        await refreshAllSlots();
+        document.getElementById("status-txt").textContent = "✅ Foto berhasil dipasang ke kanvas!";
+      });
+    });
+
+    document.getElementById("chk-rmbg").addEventListener("change", refreshAllSlots);
+    const rngTh = document.getElementById("rng-th");
+    rngTh.addEventListener("input", () => {
+      document.getElementById("val-th").textContent = rngTh.value;
+    });
+    rngTh.addEventListener("change", refreshAllSlots);
+
+    function updateMainTransform() {
+      const img = document.getElementById("main-char-render");
+      if (!img) return;
+      const sc = document.getElementById("rng-sc").value;
+      const y = document.getElementById("rng-y").value;
+      const x = document.getElementById("rng-x").value;
+      document.getElementById("val-sc").textContent = `${sc}x`;
+      document.getElementById("val-y").textContent = `${y}px`;
+      document.getElementById("val-x").textContent = `${x}px`;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+    }
+
+    ["rng-sc", "rng-y", "rng-x"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateMainTransform);
+    });
+
+    /* =========================================================
+       5. TABS, TOGGLE EFEK & DOWNLOAD PNG
+       ========================================================= */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("sel-font").addEventListener("change", (e) => {
+      rootCss.setProperty("--font-title", e.target.value);
+    });
+
+    document.querySelectorAll(".fx-chk").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        document.querySelectorAll(chk.dataset.target).forEach((el) => {
+          el.style.display = chk.checked ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      setZinePreset("cobalt");
+      ["foto1", "foto2", "foto3", "foto4", "foto5"].forEach(clearSlotToText);
+      document.getElementById("in-masthead").value = "ELAINA";
+      document.getElementById("in-issue-l").value = "ISSUE #04 // MAJO NO TABITABI";
+      document.getElementById("in-obi-title").value = "THE ASHEN WITCH";
+      document.getElementById("in-script").value = "Elaina";
+      document.getElementById("in-bg-vert").value = "WANDERING";
+      document.getElementById("in-bio").value = "Elaina adalah penyihir muda pengelana dari anime Majo no Tabitabi yang menulis kisah perjalanannya ke berbagai negeri.";
+      document.getElementById("in-ticket").value = '"Wherever I go, I carry my broom and diary."';
+      document.getElementById("in-credit").value = "Edit By Kenzz";
+      ["in-masthead", "in-issue-l", "in-obi-title", "in-script", "in-bg-vert", "in-bio", "in-ticket", "in-credit"]
+        .forEach((id) => document.getElementById(id).dispatchEvent(new Event("input")));
+    });
+
+    document.getElementById("btn-download").addEventListener("click", async () => {
+      const area = document.getElementById("gfx-capture-area");
+      const btn = document.getElementById("btn-download");
+      const prev = area.style.transform;
+      area.style.transform = "none";
+      btn.textContent = "⏳ Rendering PNG...";
+      try {
+        if (window.html2canvas) {
+          const canvas = await html2canvas(area, { scale: 2, useCORS: true, backgroundColor: null });
+          const a = document.createElement("a");
+          const title = (document.getElementById("in-masthead").value || "GFX").trim().replace(/\s+/g, "-");
+          a.download = `${title}-Zine-GFX-Kenzz.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+        }
+      } finally {
+        area.style.transform = prev;
+        btn.textContent = "⬇️ Download PNG (HD)";
+      }
+    });
+  </script>
+</body>
+</html>
