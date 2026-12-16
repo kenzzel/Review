@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grid Aesthetic GFX Studio</title>
+  <title>Aesthetic Grid GFX Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@700;900&family=Playfair+Display:wght@700;900&family=Poppins:wght@500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
@@ -39,6 +39,23 @@
       padding: 24px 16px 48px;
     }
 
+    .svg-ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .svg-ico.lg {
+      width: 18px;
+      height: 18px;
+    }
+
     .studio-wrapper {
       display: flex;
       flex-wrap: wrap;
@@ -50,7 +67,7 @@
     }
 
     /* =========================================================
-       KANVAS UTAMA GFX (600 x 750 - RASIO 4:5 SESUAI REFERENSI)
+       KANVAS UTAMA GFX (600 x 750 - RASIO 4:5)
        ========================================================= */
     .canvas-container {
       display: flex;
@@ -126,7 +143,7 @@
       line-height: 1.2;
     }
 
-    /* 3. Teks Raksasa di Belakang Karakter (FURINA) */
+    /* 3. Teks Raksasa di Belakang Karakter */
     .giant-back-title {
       position: absolute;
       top: 46px;
@@ -145,7 +162,7 @@
       white-space: nowrap;
     }
 
-    /* 4. Karakter Utama di Tengah (FOTO 4) + Viewfinder Focus [ ] */
+    /* 4. Karakter Utama di Tengah (FOTO 4) */
     .main-char-layer {
       position: absolute;
       inset: 0;
@@ -209,31 +226,30 @@
       filter: drop-shadow(0 8px 20px rgba(20, 65, 105, 0.25));
     }
 
-    /* Kamera Focus Reticle [ ] di Area Wajah Karakter */
+    /* Kamera Focus Reticle [ ] (BISA DIGERAKKAN, DI-ZOOM & DIPUTAR) */
     .face-focus-reticle {
       position: absolute;
       top: 158px;
-      left: 50%;
-      transform: translateX(-44%) rotate(-12deg);
+      left: 226px;
       width: 148px;
       height: 148px;
-      z-index: 12;
-      pointer-events: none;
+      z-index: 14;
+      cursor: grab;
+      touch-action: none;
+      transform: translate(0px, 0px) scale(1) rotate(-12deg);
+      transform-origin: center center;
     }
 
-    .face-focus-reticle span {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-color: rgba(255, 255, 255, 0.92);
-      border-style: solid;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    .face-focus-reticle:active {
+      cursor: grabbing;
     }
 
-    .ret-tl { top: 0; left: 0; border-width: 4px 0 0 4px; }
-    .ret-tr { top: 0; right: 0; border-width: 4px 4px 0 0; }
-    .ret-bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; }
-    .ret-br { bottom: 0; right: 0; border-width: 0 4px 4px 0; }
+    .face-focus-reticle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(15, 55, 95, 0.25));
+    }
 
     /* Placeholder Teks untuk Semua Kotak Kecil */
     .slot-text-tag {
@@ -436,7 +452,7 @@
       object-position: center 15%;
     }
 
-    /* 9. Kanan Bawah: Eye Cutout (FOTO 6) + Lingkaran (+) + Design By Credit */
+    /* 9. Kanan Bawah: Eye Cutout (FOTO 6) + Lingkaran SVG (+) + Design By Credit */
     .right-bottom-cluster {
       position: absolute;
       right: 18px;
@@ -491,12 +507,12 @@
       pointer-events: none;
     }
 
-    .plus-circle-badge span {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--c-accent);
-      line-height: 1;
-      transform: translateY(-1px);
+    .plus-circle-badge svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--c-accent);
+      stroke-width: 4;
+      stroke-linecap: round;
     }
 
     .design-credit-bar {
@@ -542,6 +558,10 @@
     .editor-top h2 {
       font-size: 15.5px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
     }
 
     .tabs-bar {
@@ -564,6 +584,11 @@
       padding: 8px 4px;
       border-radius: 7px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s;
     }
 
     .tab-btn.active {
@@ -691,7 +716,7 @@
       padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .slot-head {
@@ -701,6 +726,13 @@
       font-size: 11.5px;
       font-weight: 700;
       color: #7dd3fc;
+      gap: 6px;
+    }
+
+    .slot-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .slot-row {
@@ -719,6 +751,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       white-space: nowrap;
     }
 
@@ -770,7 +803,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .btn-dl {
@@ -796,7 +829,7 @@
 
   <div class="studio-wrapper">
     <!-- =========================================================
-         KANVAS UTAMA GFX (600 x 750 - SESUAI REFERENSI)
+         KANVAS UTAMA GFX (600 x 750)
          ========================================================= -->
     <div class="canvas-container">
       <div class="gfx-board" id="gfx-capture-area">
@@ -816,7 +849,7 @@
         <!-- 3. Teks Raksasa di Belakang Karakter -->
         <div class="giant-back-title layer-bigword" id="view-big-word">FURINA</div>
 
-        <!-- 4. Karakter Utama di Tengah (FOTO 4) + Viewfinder Focus -->
+        <!-- 4. Karakter Utama di Tengah (FOTO 4) -->
         <main class="main-char-layer">
           <div class="slot-4-stage" id="slot-foto-4">
             <div class="center-text-placeholder">
@@ -826,11 +859,14 @@
           </div>
         </main>
 
-        <div class="face-focus-reticle layer-reticle" id="face-reticle">
-          <span class="ret-tl"></span>
-          <span class="ret-tr"></span>
-          <span class="ret-bl"></span>
-          <span class="ret-br"></span>
+        <!-- Kotak Reticle Fokus Kamera SVG (Bisa Digeser Langsung & Via Slider) -->
+        <div class="face-focus-reticle layer-reticle" id="face-reticle" title="Geser kotak fokus kamera">
+          <svg viewBox="0 0 148 148" fill="none">
+            <path d="M4 34V4H34" stroke="#ffffff" stroke-width="5" stroke-linecap="square" />
+            <path d="M114 4H144V34" stroke="#ffffff" stroke-width="5" stroke-linecap="square" />
+            <path d="M4 114V144H34" stroke="#ffffff" stroke-width="5" stroke-linecap="square" />
+            <path d="M114 144H144V114" stroke="#ffffff" stroke-width="5" stroke-linecap="square" />
+          </svg>
         </div>
 
         <!-- 5. Kartu Kiri Atas: FOTO 1 + VIEWS & LIKES -->
@@ -878,14 +914,17 @@
           </div>
         </div>
 
-        <!-- 9. Kanan Bawah: Eye Cutout (FOTO 6) + Plus (+) + Credit -->
+        <!-- 9. Kanan Bawah: Eye Cutout (FOTO 6) + Lingkaran SVG (+) + Credit -->
         <section class="right-bottom-cluster">
           <div class="eye-cutout-wrap" id="slot-foto-6" title="Klik untuk ganti FOTO 6 (Eye)">
             <div class="eye-cutout-inner">
               <span class="slot-text-tag">FOTO 6 (EYE)</span>
             </div>
             <div class="plus-circle-badge layer-plus">
-              <span>+</span>
+              <svg viewBox="0 0 24 24" fill="none">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
             </div>
           </div>
           <div class="design-credit-bar" id="view-credit-bar">
@@ -897,20 +936,71 @@
     </div>
 
     <!-- =========================================================
-         PANEL STUDIO CUSTOMIZER
+         PANEL STUDIO CUSTOMIZER (SEMUA IKON SVG)
          ========================================================= -->
     <aside class="editor-panel">
       <div class="editor-top">
-        <h2>✨ Aesthetic Grid Studio</h2>
-        <label class="btn-xs" for="batch-upload">📂 Pilih 6 Foto</label>
+        <h2>
+          <svg class="svg-ico lg" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          Aesthetic Grid Studio
+        </h2>
+        <label class="btn-xs" for="batch-upload">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            <line x1="12" y1="11" x2="12" y2="17" />
+            <line x1="9" y1="14" x2="15" y2="14" />
+          </svg>
+          Pilih 6 Foto
+        </label>
         <input type="file" id="batch-upload" accept="image/*" multiple hidden />
       </div>
 
       <div class="tabs-bar">
-        <button class="tab-btn active" data-tab="p-color">🎨 Warna</button>
-        <button class="tab-btn" data-tab="p-text">✏️ Teks</button>
-        <button class="tab-btn" data-tab="p-photo">🖼️ Foto</button>
-        <button class="tab-btn" data-tab="p-fx">⚙️ Efek</button>
+        <button class="tab-btn active" data-tab="p-color">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+          Warna
+        </button>
+        <button class="tab-btn" data-tab="p-text">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <polyline points="4 7 4 4 20 4 20 7" />
+            <line x1="9" y1="20" x2="15" y2="20" />
+            <line x1="12" y1="4" x2="12" y2="20" />
+          </svg>
+          Teks
+        </button>
+        <button class="tab-btn" data-tab="p-photo">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Foto
+        </button>
+        <button class="tab-btn" data-tab="p-fx">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <line x1="4" y1="21" x2="4" y2="14" />
+            <line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" />
+            <line x1="20" y1="12" x2="20" y2="3" />
+            <line x1="1" y1="14" x2="7" y2="14" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="17" y1="16" x2="23" y2="16" />
+          </svg>
+          Efek
+        </button>
       </div>
 
       <!-- TAB WARNA -->
@@ -1026,7 +1116,7 @@
         </div>
       </div>
 
-      <!-- TAB FOTO -->
+      <!-- TAB FOTO & POSISI -->
       <div class="tab-pane" id="p-photo">
         <label class="toggle-row">
           <span>Auto Hapus Background Putih</span>
@@ -1038,19 +1128,66 @@
           <input type="range" id="rng-th" min="190" max="252" value="232" />
         </div>
 
+        <!-- Kontrol FOTO 4 (Tengah) -->
         <div class="slot-card">
-          <div class="slot-head"><span>🎯 Atur Zoom & Posisi FOTO 4 (Tengah)</span></div>
+          <div class="slot-head">
+            <span class="slot-head-title">
+              <svg class="svg-ico" viewBox="0 0 24 24">
+                <polyline points="5 9 2 12 5 15" />
+                <polyline points="9 5 12 2 15 5" />
+                <polyline points="15 19 12 22 9 19" />
+                <polyline points="19 9 22 12 19 15" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <line x1="12" y1="2" x2="12" y2="22" />
+              </svg>
+              Atur Zoom & Posisi FOTO 4 (Tengah)
+            </span>
+          </div>
           <div class="field">
-            <label><span>Zoom</span><span id="lbl-sc">1.04x</span></label>
+            <label><span>Zoom Karakter</span><span id="lbl-sc">1.04x</span></label>
             <input type="range" id="rng-sc" min="0.7" max="1.6" step="0.02" value="1.04" />
           </div>
           <div class="field">
-            <label><span>Geser Atas / Bawah</span><span id="lbl-y">0px</span></label>
+            <label><span>Geser Atas / Bawah (Y)</span><span id="lbl-y">0px</span></label>
             <input type="range" id="rng-y" min="-140" max="140" step="2" value="0" />
           </div>
           <div class="field">
-            <label><span>Geser Kiri / Kanan</span><span id="lbl-x">0px</span></label>
+            <label><span>Geser Kiri / Kanan (X)</span><span id="lbl-x">0px</span></label>
             <input type="range" id="rng-x" min="-120" max="120" step="2" value="0" />
+          </div>
+        </div>
+
+        <!-- Kontrol Kotak Fokus Kamera [ ] -->
+        <div class="slot-card">
+          <div class="slot-head">
+            <span class="slot-head-title">
+              <svg class="svg-ico" viewBox="0 0 24 24">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+              </svg>
+              Kotak Fokus Kamera [ ] (Bisa Digeser)
+            </span>
+            <button type="button" class="btn-xs" id="btn-reset-reticle" style="padding:2px 7px;">
+              Reset
+            </button>
+          </div>
+          <div class="field">
+            <label><span>Geser Kiri / Kanan (X)</span><span id="lbl-ret-x">0px</span></label>
+            <input type="range" id="rng-ret-x" min="-220" max="220" step="2" value="0" />
+          </div>
+          <div class="field">
+            <label><span>Geser Atas / Bawah (Y)</span><span id="lbl-ret-y">0px</span></label>
+            <input type="range" id="rng-ret-y" min="-140" max="420" step="2" value="0" />
+          </div>
+          <div class="field">
+            <label><span>Ukuran Kotak</span><span id="lbl-ret-sc">1.00x</span></label>
+            <input type="range" id="rng-ret-sc" min="0.5" max="2.0" step="0.02" value="1" />
+          </div>
+          <div class="field">
+            <label><span>Kemiringan / Rotasi</span><span id="lbl-ret-rot">-12°</span></label>
+            <input type="range" id="rng-ret-rot" min="-45" max="45" step="1" value="-12" />
           </div>
         </div>
 
@@ -1074,7 +1211,7 @@
         </label>
 
         <label class="toggle-row">
-          <span>Reticle Fokus Wajah [ ]</span>
+          <span>Kotak Fokus Kamera [ ]</span>
           <input type="checkbox" class="fx-chk" data-target=".layer-reticle" checked />
         </label>
 
@@ -1090,10 +1227,23 @@
       </div>
 
       <div class="footer-actions">
-        <button class="btn-main btn-rst" id="btn-reset" type="button">↺ Reset</button>
-        <button class="btn-main btn-dl" id="btn-download" type="button">⬇️ Download PNG (HD)</button>
+        <button class="btn-main btn-rst" id="btn-reset" type="button">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Reset
+        </button>
+        <button class="btn-main btn-dl" id="btn-download" type="button">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download PNG (HD)
+        </button>
       </div>
-      <p class="hint-msg" id="status-msg">Klik langsung kotak FOTO 1–6 di kanvas atau unggah lewat Tab Foto.</p>
+      <p class="hint-msg" id="status-msg">Klik kotak FOTO 1–6 atau geser langsung kotak fokus kamera di kanvas.</p>
     </aside>
   </div>
 
@@ -1247,8 +1397,11 @@
     }
 
     /* =========================================================
-       4. KELOLA 6 SLOT FOTO (TEKS PLACEHOLDER <-> GAMBAR)
+       4. KELOLA 6 SLOT FOTO (IKON SVG DI UI)
        ========================================================= */
+    const ICON_TRASH_SVG = `<svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    const ICON_FOLDER_SVG = `<svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+
     function resetSlotToText(key) {
       rawStore[key] = "";
       const urlInput = document.getElementById(`url-${key}`);
@@ -1320,11 +1473,11 @@
       box.innerHTML = `
         <div class="slot-head">
           <span>${title}</span>
-          <button type="button" class="btn-xs" id="clr-${key}" style="padding:2px 7px;">✕ Kosongkan</button>
+          <button type="button" class="btn-xs" id="clr-${key}" style="padding:2px 7px;">${ICON_TRASH_SVG} Kosongkan</button>
         </div>
         <div class="slot-row">
           <input type="text" class="inp" id="url-${key}" placeholder="Tempel link gambar..." />
-          <label class="btn-xs" for="file-${key}">📁 File</label>
+          <label class="btn-xs" for="file-${key}">${ICON_FOLDER_SVG} File</label>
           <input type="file" id="file-${key}" accept="image/*" hidden />
         </div>
       `;
@@ -1343,7 +1496,6 @@
       box.querySelector(`#clr-${key}`).addEventListener("click", () => resetSlotToText(key));
     });
 
-    // Klik langsung kotak foto di kanvas untuk memilih file
     ["foto1", "foto2", "foto3", "foto5", "foto6"].forEach((key) => {
       const num = key.replace("foto", "");
       document.getElementById(`slot-foto-${num}`).addEventListener("click", () => {
@@ -1351,7 +1503,6 @@
       });
     });
 
-    // Batch upload sampai 6 foto sekaligus
     document.getElementById("batch-upload").addEventListener("change", (e) => {
       const files = Array.from(e.target.files).slice(0, 6);
       if (!files.length) return;
@@ -1367,7 +1518,7 @@
         rawStore.foto5 = arr[4] || "";
         rawStore.foto6 = arr[5] || arr[3] || "";
         await refreshAllPhotos();
-        document.getElementById("status-msg").textContent = "✅ Foto berhasil dipasang ke kanvas!";
+        document.getElementById("status-msg").textContent = "Foto berhasil dipasang ke kanvas.";
       });
     });
 
@@ -1378,24 +1529,102 @@
     });
     rngTh.addEventListener("change", refreshAllPhotos);
 
+    /* =========================================================
+       5. TRANSFORM FOTO 4 & KOTAK FOKUS KAMERA [ ] (SLIDER + DRAG)
+       ========================================================= */
     function applyMainTransform() {
       const img = document.getElementById("main-char-render");
-      if (!img) return;
       const sc = document.getElementById("rng-sc").value;
       const y = document.getElementById("rng-y").value;
       const x = document.getElementById("rng-x").value;
       document.getElementById("lbl-sc").textContent = `${sc}x`;
       document.getElementById("lbl-y").textContent = `${y}px`;
       document.getElementById("lbl-x").textContent = `${x}px`;
-      img.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+      if (img) {
+        img.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+      }
     }
 
     ["rng-sc", "rng-y", "rng-x"].forEach((id) => {
       document.getElementById(id).addEventListener("input", applyMainTransform);
     });
 
+    const reticleEl = document.getElementById("face-reticle");
+    const rngRetX = document.getElementById("rng-ret-x");
+    const rngRetY = document.getElementById("rng-ret-y");
+    const rngRetSc = document.getElementById("rng-ret-sc");
+    const rngRetRot = document.getElementById("rng-ret-rot");
+
+    function applyReticleTransform() {
+      const rx = rngRetX.value;
+      const ry = rngRetY.value;
+      const rsc = parseFloat(rngRetSc.value).toFixed(2);
+      const rrot = rngRetRot.value;
+      document.getElementById("lbl-ret-x").textContent = `${rx}px`;
+      document.getElementById("lbl-ret-y").textContent = `${ry}px`;
+      document.getElementById("lbl-ret-sc").textContent = `${rsc}x`;
+      document.getElementById("lbl-ret-rot").textContent = `${rrot}°`;
+      reticleEl.style.transform = `translate(${rx}px, ${ry}px) scale(${rsc}) rotate(${rrot}deg)`;
+    }
+
+    [rngRetX, rngRetY, rngRetSc, rngRetRot].forEach((el) => {
+      el.addEventListener("input", applyReticleTransform);
+    });
+
+    function resetReticlePosition() {
+      rngRetX.value = 0;
+      rngRetY.value = 0;
+      rngRetSc.value = 1;
+      rngRetRot.value = -12;
+      applyReticleTransform();
+    }
+
+    document.getElementById("btn-reset-reticle").addEventListener("click", resetReticlePosition);
+
+    // Drag langsung kotak fokus kamera [ ] di kanvas (Pointer Events: Mouse & Touch)
+    let isDraggingReticle = false;
+    let dragStartClientX = 0;
+    let dragStartClientY = 0;
+    let dragStartRetX = 0;
+    let dragStartRetY = 0;
+
+    reticleEl.addEventListener("pointerdown", (e) => {
+      isDraggingReticle = true;
+      dragStartClientX = e.clientX;
+      dragStartClientY = e.clientY;
+      dragStartRetX = parseFloat(rngRetX.value) || 0;
+      dragStartRetY = parseFloat(rngRetY.value) || 0;
+      reticleEl.setPointerCapture(e.pointerId);
+    });
+
+    reticleEl.addEventListener("pointermove", (e) => {
+      if (!isDraggingReticle) return;
+      const boardRect = document.getElementById("gfx-capture-area").getBoundingClientRect();
+      const boardScale = boardRect.width / 600;
+      const dx = (e.clientX - dragStartClientX) / boardScale;
+      const dy = (e.clientY - dragStartClientY) / boardScale;
+
+      const clampedX = Math.max(-220, Math.min(220, Math.round(dragStartRetX + dx)));
+      const clampedY = Math.max(-140, Math.min(420, Math.round(dragStartRetY + dy)));
+
+      rngRetX.value = clampedX;
+      rngRetY.value = clampedY;
+      applyReticleTransform();
+    });
+
+    const stopReticleDrag = (e) => {
+      if (!isDraggingReticle) return;
+      isDraggingReticle = false;
+      if (e.pointerId !== undefined && reticleEl.hasPointerCapture(e.pointerId)) {
+        reticleEl.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    reticleEl.addEventListener("pointerup", stopReticleDrag);
+    reticleEl.addEventListener("pointercancel", stopReticleDrag);
+
     /* =========================================================
-       5. TABS, TOGGLE EFEK & DOWNLOAD PNG
+       6. TABS, TOGGLE EFEK & DOWNLOAD PNG
        ========================================================= */
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1421,6 +1650,12 @@
     document.getElementById("btn-reset").addEventListener("click", () => {
       applyPreset("hydro");
       ["foto1", "foto2", "foto3", "foto4", "foto5", "foto6"].forEach(resetSlotToText);
+      resetReticlePosition();
+      document.getElementById("rng-sc").value = 1.04;
+      document.getElementById("rng-y").value = 0;
+      document.getElementById("rng-x").value = 0;
+      applyMainTransform();
+
       document.getElementById("in-big-word").value = "FURINA";
       document.getElementById("in-nav-1").value = "HOME";
       document.getElementById("in-nav-2").value = "ABOUT";
@@ -1437,12 +1672,21 @@
         .forEach((id) => document.getElementById(id).dispatchEvent(new Event("input")));
     });
 
+    const DOWNLOAD_BTN_HTML = `
+      <svg class="svg-ico" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      Download PNG (HD)
+    `;
+
     document.getElementById("btn-download").addEventListener("click", async () => {
       const area = document.getElementById("gfx-capture-area");
       const btn = document.getElementById("btn-download");
       const prev = area.style.transform;
       area.style.transform = "none";
-      btn.textContent = "⏳ Rendering PNG...";
+      btn.textContent = "Rendering PNG...";
       try {
         if (window.html2canvas) {
           const canvas = await html2canvas(area, { scale: 2, useCORS: true, backgroundColor: null });
@@ -1454,7 +1698,7 @@
         }
       } finally {
         area.style.transform = prev;
-        btn.textContent = "⬇️ Download PNG (HD)";
+        btn.innerHTML = DOWNLOAD_BTN_HTML;
       }
     });
   </script>
