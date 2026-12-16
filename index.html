@@ -39,6 +39,17 @@
             background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
+        .svg-icon {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
         /* Navbar */
         .navbar {
             position: sticky;
@@ -69,20 +80,19 @@
         }
 
         .brand-logo {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 900;
-            font-size: 14px;
+            color: #fff;
             box-shadow: 0 6px 20px var(--primary-glow);
         }
 
         .brand-title {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 800;
             letter-spacing: -0.4px;
             text-transform: lowercase;
@@ -95,9 +105,12 @@
         }
 
         .nav-badge {
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
             font-weight: 700;
-            padding: 5px 11px;
+            padding: 6px 12px;
             border-radius: 999px;
             background: rgba(139, 92, 246, 0.14);
             border: 1px solid rgba(139, 92, 246, 0.35);
@@ -108,16 +121,30 @@
         .hero {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 36px 20px 24px;
+            padding: 40px 20px 26px;
             text-align: center;
         }
 
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+        }
+
         .hero h1 {
-            font-size: clamp(28px, 5vw, 48px);
+            font-size: clamp(30px, 5vw, 50px);
             font-weight: 900;
             line-height: 1.1;
             letter-spacing: -1.2px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             text-transform: lowercase;
         }
 
@@ -128,7 +155,7 @@
         }
 
         .hero p {
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
             font-size: 14px;
             line-height: 1.6;
@@ -138,7 +165,7 @@
         /* Controls Bar */
         .controls-bar {
             max-width: 1240px;
-            margin: 0 auto 22px;
+            margin: 0 auto 24px;
             padding: 0 20px;
             display: flex;
             flex-wrap: wrap;
@@ -150,12 +177,15 @@
         .filter-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 8px;
         }
 
         .filter-btn {
-            padding: 8px 13px;
-            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 10px;
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
             color: var(--text-muted);
@@ -186,25 +216,26 @@
         .search-box input {
             width: 100%;
             padding: 9px 14px 9px 36px;
-            border-radius: 9px;
+            border-radius: 10px;
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
             color: var(--text-main);
             font-size: 13px;
             outline: none;
+            transition: border-color 0.2s;
         }
 
         .search-box input:focus {
             border-color: var(--primary);
         }
 
-        .search-box span {
+        .search-box .search-svg {
             position: absolute;
             left: 11px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 13px;
-            opacity: 0.6;
+            color: var(--text-muted);
+            pointer-events: none;
         }
 
         /* Template Grid */
@@ -343,7 +374,10 @@
             color: #e9d5ff;
             font-size: 12px;
             font-weight: 800;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             transition: all 0.2s ease;
         }
 
@@ -369,7 +403,6 @@
             color: var(--text-muted);
         }
 
-        /* Responsive Mobile 2 Kolom */
         @media (max-width: 640px) {
             .controls-bar {
                 flex-direction: column;
@@ -421,27 +454,69 @@
     <nav class="navbar">
         <div class="nav-inner">
             <a href="index.html" class="brand">
-                <div class="brand-logo">GFX</div>
+                <div class="brand-logo">
+                    <svg class="svg-icon" viewBox="0 0 24 24">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
                 <div class="brand-title">gfx design <span>anime</span></div>
             </a>
-            <div class="nav-badge">7 Template</div>
+            <div class="nav-badge">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>7 Template Aktif</span>
+            </div>
         </div>
     </nav>
 
     <header class="hero">
+        <div class="hero-pill">
+            <svg class="svg-icon" viewBox="0 0 24 24">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Free-Layout Drag &amp; Edit Studio</span>
+        </div>
         <h1><span>gfx design anime</span></h1>
-        <p>Pilih gaya desain poster anime favoritmu, edit foto & teks langsung di browser, lalu unduh hasilnya dalam format PNG HD.</p>
+        <p>Pilih template poster anime, unggah foto karakter, geser dan ubah tata letak seluruh elemen secara manual, lalu unduh dalam format PNG beresolusi tinggi.</p>
     </header>
 
     <section class="controls-bar">
         <div class="filter-group">
-            <button class="filter-btn active" data-filter="all">Semua (7)</button>
-            <button class="filter-btn" data-filter="9:16">9:16 (3)</button>
-            <button class="filter-btn" data-filter="4:5">4:5 (4)</button>
+            <button type="button" class="filter-btn active" data-filter="all">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Semua (7)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="9:16">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                    <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                </svg>
+                <span>9:16 (3)</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="4:5">
+                <svg class="svg-icon" viewBox="0 0 24 24">
+                    <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                </svg>
+                <span>4:5 (4)</span>
+            </button>
         </div>
         <div class="search-box">
-            <span>🔍</span>
-            <input type="text" id="searchInput" placeholder="Cari template...">
+            <svg class="svg-icon search-svg" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Cari gaya template...">
         </div>
     </section>
 
@@ -458,8 +533,11 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">Cyber-Editorial GFX</h2>
-                <p class="card-desc">Lingkaran HUD, bingkai arch, 3 kartu polaroid miring, stempel avatar, & kartu S-Rank.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">Lingkaran HUD, bingkai arch, 3 kartu polaroid miring, stempel avatar, dan kartu atribut.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
@@ -474,8 +552,11 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">Zine Streetwear GFX</h2>
-                <p class="card-desc">Gaya majalah neo-brutalist zine, titik screentone komik, 5 panel manga, & pita Japanese OBI.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">Gaya majalah neo-brutalist zine, titik screentone komik, 5 panel manga, dan pita OBI.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
@@ -490,8 +571,11 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">Aesthetic Grid GFX</h2>
-                <p class="card-desc">Pastel grid, pil navigasi atas, statistik Views & Likes, 6 slot foto, & bingkai fokus kamera.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">Pastel grid, pil navigasi atas, statistik Views dan Likes, 6 slot foto, dan bingkai fokus.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
@@ -506,8 +590,11 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">Glass Shard GFX</h2>
-                <p class="card-desc">4 bingkai pecahan kaca, efek bokeh cahaya, kapsul kaca bawah, & ikon 3D melayang (AM & Ps).</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">4 bingkai pecahan kaca, efek bokeh cahaya, kapsul kaca bawah, dan ikon 3D melayang.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
@@ -522,8 +609,11 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">UI Profile Card GFX</h2>
-                <p class="card-desc">Antarmuka kartu profil dengan kolase foto 2×2, kartu personality, & stiker nama geser.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">Antarmuka kartu profil dengan kolase foto 2x2, kartu personality, dan stiker nama.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
@@ -538,13 +628,16 @@
             </div>
             <div class="card-body">
                 <h2 class="card-title">Royal Poster GFX</h2>
-                <p class="card-desc">Poster karakter gacha dengan tipografi vertikal raksasa, kaligrafi sambung, & bintang rarity.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <p class="card-desc">Poster karakter dengan tipografi vertikal raksasa, kaligrafi sambung, dan bintang rarity.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
         <!-- 7. gfx8.html -->
-        <a href="gfx8.html" class="template-card" data-ratio="9:16" data-keywords="search bar frosted wave 3d text tatsumaki galeri gelombang">
+        <a href="gfx8.html" class="template-card" data-ratio="9:16" data-keywords="search bar frosted wave 3d text galeri gelombang">
             <div class="card-preview">
                 <span class="badge-top-left">9:16</span>
                 <span class="badge-top-right">gfx8.html</span>
@@ -553,14 +646,17 @@
                 </div>
             </div>
             <div class="card-body">
-                <h2 class="card-title">Search Bar & Wave GFX</h2>
-                <p class="card-desc">Bilah pencarian atas, tipografi nama 3D berlapis, galeri 3 foto bertumpuk, & kartu frosted glass.</p>
-                <div class="open-btn">Buka Editor →</div>
+                <h2 class="card-title">Search Bar &amp; Wave GFX</h2>
+                <p class="card-desc">Bilah pencarian atas, tipografi nama 3D berlapis, galeri 3 foto bertumpuk, dan kartu frosted.</p>
+                <div class="open-btn">
+                    <span>Buka Editor</span>
+                    <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
             </div>
         </a>
 
         <div class="empty-state" id="emptyState">
-            Tidak ada template yang cocok dengan pencarianmu.
+            Tidak ada template yang cocok dengan kata kunci pencarian.
         </div>
 
     </main>
@@ -570,7 +666,6 @@
     </footer>
 
     <script>
-        // Skalakan iframe sesuai ukuran wadah kartu & isolasi kanvas posternya
         function scaleLiveStages() {
             document.querySelectorAll('.live-stage').forEach(stage => {
                 const nativeW = parseFloat(stage.getAttribute('data-w'));
@@ -596,16 +691,13 @@
                         doc.body.appendChild(poster);
                         poster.style.transform = 'none';
                     }
-                } catch (e) {
-                    // Fallback jika dibuka lewat protokol file:// lokal
-                }
+                } catch (e) {}
             });
         });
 
         window.addEventListener('load', scaleLiveStages);
         window.addEventListener('resize', scaleLiveStages);
 
-        // Filter & Pencarian
         const filterButtons = document.querySelectorAll('.filter-btn');
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.template-card');
