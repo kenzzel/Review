@@ -15,7 +15,6 @@
             --primary: #8b5cf6;
             --primary-glow: rgba(139, 92, 246, 0.35);
             --secondary: #ec4899;
-            --accent-cyan: #06b6d4;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
@@ -45,11 +44,11 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(9, 11, 16, 0.8);
+            background: rgba(9, 11, 16, 0.85);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
-            padding: 16px 24px;
+            padding: 14px 20px;
         }
 
         .nav-inner {
@@ -58,33 +57,32 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 12px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
             color: var(--text-main);
         }
 
         .brand-logo {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 16px;
-            letter-spacing: -0.5px;
+            font-size: 14px;
             box-shadow: 0 6px 20px var(--primary-glow);
         }
 
         .brand-title {
-            font-size: 19px;
+            font-size: 17px;
             font-weight: 800;
             letter-spacing: -0.4px;
             text-transform: lowercase;
@@ -97,9 +95,9 @@
         }
 
         .nav-badge {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
-            padding: 6px 12px;
+            padding: 5px 11px;
             border-radius: 999px;
             background: rgba(139, 92, 246, 0.14);
             border: 1px solid rgba(139, 92, 246, 0.35);
@@ -110,38 +108,16 @@
         .hero {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 52px 24px 32px;
+            padding: 36px 20px 24px;
             text-align: center;
         }
 
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 16px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            font-size: 12px;
-            font-weight: 700;
-            color: #cbd5e1;
-            margin-bottom: 18px;
-        }
-
-        .hero-pill .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 10px #22c55e;
-        }
-
         .hero h1 {
-            font-size: clamp(32px, 5vw, 54px);
+            font-size: clamp(28px, 5vw, 48px);
             font-weight: 900;
             line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 14px;
+            letter-spacing: -1.2px;
+            margin-bottom: 10px;
             text-transform: lowercase;
         }
 
@@ -152,38 +128,38 @@
         }
 
         .hero p {
-            max-width: 640px;
-            margin: 0 auto 30px;
-            font-size: 15px;
-            line-height: 1.65;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 14px;
+            line-height: 1.6;
             color: var(--text-muted);
         }
 
         /* Controls Bar */
         .controls-bar {
             max-width: 1240px;
-            margin: 0 auto 28px;
-            padding: 0 24px;
+            margin: 0 auto 22px;
+            padding: 0 20px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
         .filter-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .filter-btn {
-            padding: 9px 16px;
-            border-radius: 10px;
+            padding: 8px 13px;
+            border-radius: 9px;
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -204,19 +180,18 @@
         .search-box {
             position: relative;
             width: 100%;
-            max-width: 290px;
+            max-width: 280px;
         }
 
         .search-box input {
             width: 100%;
-            padding: 10px 14px 10px 38px;
-            border-radius: 10px;
+            padding: 9px 14px 9px 36px;
+            border-radius: 9px;
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
             color: var(--text-main);
             font-size: 13px;
             outline: none;
-            transition: border-color 0.2s;
         }
 
         .search-box input:focus {
@@ -225,10 +200,10 @@
 
         .search-box span {
             position: absolute;
-            left: 12px;
+            left: 11px;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 14px;
+            font-size: 13px;
             opacity: 0.6;
         }
 
@@ -236,16 +211,16 @@
         .grid-container {
             max-width: 1240px;
             margin: 0 auto;
-            padding: 0 24px 64px;
+            padding: 0 20px 60px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 20px;
         }
 
         .template-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -255,56 +230,63 @@
         }
 
         .template-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--border-hover);
             background: var(--bg-surface-hover);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
         }
 
-        /* Visual Artwork Preview Header */
+        /* Live Preview Container */
         .card-preview {
-            height: 175px;
+            height: 245px;
             position: relative;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 14px;
+            background: radial-gradient(circle at center, #1e2336 0%, #0d1018 100%);
             border-bottom: 1px solid var(--border-color);
         }
 
-        .preview-mockup {
-            width: 112px;
-            height: 142px;
-            border-radius: 10px;
+        .live-stage {
             position: relative;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 10px;
+            border-radius: 8px;
             overflow: hidden;
-            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            background: #181a22;
+            flex-shrink: 0;
         }
 
-        .template-card:hover .preview-mockup {
-            transform: scale(1.06) rotate(-1.5deg);
+        .live-stage.r-9-16 {
+            width: 121.5px;
+            height: 216px;
         }
 
-        .preview-mockup.ratio-4-5 {
-            width: 124px;
-            height: 144px;
+        .live-stage.r-4-5 {
+            width: 168px;
+            height: 210px;
+        }
+
+        .live-stage iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border: none;
+            transform-origin: top left;
+            pointer-events: none;
         }
 
         .badge-top-left {
             position: absolute;
-            top: 12px;
-            left: 12px;
-            font-size: 11px;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
+            font-size: 10px;
             font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 7px;
-            background: rgba(9, 11, 16, 0.72);
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(9, 11, 16, 0.78);
             backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #e2e8f0;
@@ -312,13 +294,14 @@
 
         .badge-top-right {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            font-size: 11px;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+            font-size: 10px;
             font-weight: 700;
-            padding: 4px 9px;
-            border-radius: 7px;
-            background: rgba(139, 92, 246, 0.25);
+            padding: 3px 7px;
+            border-radius: 6px;
+            background: rgba(139, 92, 246, 0.28);
             border: 1px solid rgba(139, 92, 246, 0.45);
             color: #e9d5ff;
             font-family: monospace;
@@ -326,64 +309,41 @@
 
         /* Card Content */
         .card-body {
-            padding: 20px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
 
-        .card-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
         .card-title {
-            font-size: 17px;
+            font-size: 15px;
             font-weight: 800;
             color: #fff;
+            margin-bottom: 6px;
         }
 
         .card-desc {
-            font-size: 13px;
-            line-height: 1.55;
+            font-size: 12px;
+            line-height: 1.5;
             color: var(--text-muted);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             flex: 1;
-        }
-
-        .tag-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 18px;
-        }
-
-        .tag {
-            font-size: 11px;
-            font-weight: 600;
-            padding: 4px 9px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #cbd5e1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .open-btn {
             width: 100%;
-            padding: 11px 16px;
-            border-radius: 11px;
-            background: rgba(139, 92, 246, 0.14);
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: rgba(139, 92, 246, 0.16);
             border: 1px solid rgba(139, 92, 246, 0.35);
             color: #e9d5ff;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
             text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
             transition: all 0.2s ease;
         }
 
@@ -396,27 +356,62 @@
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 48px 20px;
+            padding: 40px 16px;
             color: var(--text-muted);
             display: none;
         }
 
-        /* Footer */
         .footer {
             border-top: 1px solid var(--border-color);
-            padding: 24px;
+            padding: 20px;
             text-align: center;
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-muted);
         }
 
+        /* Responsive Mobile 2 Kolom */
         @media (max-width: 640px) {
             .controls-bar {
                 flex-direction: column;
                 align-items: stretch;
+                padding: 0 14px;
             }
             .search-box {
                 max-width: 100%;
+            }
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 0 14px 48px;
+            }
+            .card-preview {
+                height: 185px;
+                padding: 10px;
+            }
+            .live-stage.r-9-16 {
+                width: 90px;
+                height: 160px;
+            }
+            .live-stage.r-4-5 {
+                width: 124px;
+                height: 155px;
+            }
+            .badge-top-left {
+                display: none;
+            }
+            .card-body {
+                padding: 12px;
+            }
+            .card-title {
+                font-size: 13px;
+            }
+            .card-desc {
+                font-size: 11px;
+                margin-bottom: 10px;
+            }
+            .open-btn {
+                padding: 8px 10px;
+                font-size: 11px;
             }
         }
     </style>
@@ -429,30 +424,24 @@
                 <div class="brand-logo">GFX</div>
                 <div class="brand-title">gfx design <span>anime</span></div>
             </a>
-            <div class="nav-badge">7 Template Aktif</div>
+            <div class="nav-badge">7 Template</div>
         </div>
     </nav>
 
     <header class="hero">
-        <div class="hero-pill">
-            <span class="dot"></span>
-            Studio Editor Poster & Kartu Karakter Berbasis Browser
-        </div>
         <h1><span>gfx design anime</span></h1>
-        <p>
-            Pilih gaya desain poster anime favoritmu. Unggah foto karakter, hapus latar belakang otomatis, atur tipografi maupun palet warna secara real-time, lalu unduh hasilnya dalam format PNG beresolusi tinggi.
-        </p>
+        <p>Pilih gaya desain poster anime favoritmu, edit foto & teks langsung di browser, lalu unduh hasilnya dalam format PNG HD.</p>
     </header>
 
     <section class="controls-bar">
         <div class="filter-group">
-            <button class="filter-btn active" data-filter="all">Semua Template (7)</button>
-            <button class="filter-btn" data-filter="9:16">Story / Poster 9:16 (3)</button>
-            <button class="filter-btn" data-filter="4:5">Feed / Card 4:5 (4)</button>
+            <button class="filter-btn active" data-filter="all">Semua (7)</button>
+            <button class="filter-btn" data-filter="9:16">9:16 (3)</button>
+            <button class="filter-btn" data-filter="4:5">4:5 (4)</button>
         </div>
         <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="searchInput" placeholder="Cari gaya template (misal: zine, glass)...">
+            <input type="text" id="searchInput" placeholder="Cari template...">
         </div>
     </section>
 
@@ -460,206 +449,167 @@
 
         <!-- 1. gfx.html -->
         <a href="gfx.html" class="template-card" data-ratio="9:16" data-keywords="cyber editorial hud s-rank polaroid barcode">
-            <div class="card-preview" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
-                <span class="badge-top-left">9:16 • 540×960</span>
+            <div class="card-preview">
+                <span class="badge-top-left">9:16</span>
                 <span class="badge-top-right">gfx.html</span>
-                <div class="preview-mockup" style="background: linear-gradient(180deg, #0f172a, #1e293b); border: 1px solid #38bdf8;">
-                    <div style="width: 54px; height: 54px; border-radius: 50%; border: 2px dashed #38bdf8; margin: 4px auto;"></div>
-                    <div style="background: #38bdf8; color: #0f172a; font-size: 8px; font-weight: 900; padding: 2px 5px; border-radius: 4px; text-align: center;">S-RANK</div>
-                    <div style="height: 16px; background: rgba(255,255,255,0.12); border-radius: 4px;"></div>
+                <div class="live-stage r-9-16" data-w="540" data-h="960">
+                    <iframe src="gfx.html" width="540" height="960" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Cyber-Editorial GFX</h2>
-                </div>
-                <p class="card-desc">Desain cyberpunk editorial dengan lingkaran HUD, bingkai arch, 3 kartu polaroid miring, stempel avatar, serta kartu statistik S-Rank.</p>
-                <div class="tag-list">
-                    <span class="tag">HUD Ring</span>
-                    <span class="tag">Kartu S-Rank</span>
-                    <span class="tag">Barcode</span>
-                </div>
+                <h2 class="card-title">Cyber-Editorial GFX</h2>
+                <p class="card-desc">Lingkaran HUD, bingkai arch, 3 kartu polaroid miring, stempel avatar, & kartu S-Rank.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <!-- 2. gfx1.html -->
         <a href="gfx1.html" class="template-card" data-ratio="9:16" data-keywords="zine streetwear brutalist manga obi screentone">
-            <div class="card-preview" style="background: linear-gradient(135deg, #7f1d1d, #991b1b);">
-                <span class="badge-top-left">9:16 • 540×960</span>
+            <div class="card-preview">
+                <span class="badge-top-left">9:16</span>
                 <span class="badge-top-right">gfx1.html</span>
-                <div class="preview-mockup" style="background: linear-gradient(135deg, #facc15 50%, #ef4444 50%); border: 2px solid #111;">
-                    <div style="background: #111; color: #facc15; font-size: 8px; font-weight: 900; padding: 2px 4px; text-align: center;">ZINE ISSUE</div>
-                    <div style="background: #fff; border: 1.5px solid #111; height: 58px; border-radius: 4px;"></div>
-                    <div style="background: #111; color: #fff; font-size: 7px; font-weight: 800; padding: 2px; text-align: center; transform: rotate(-4deg);">OBI STRIP</div>
+                <div class="live-stage r-9-16" data-w="540" data-h="960">
+                    <iframe src="gfx1.html" width="540" height="960" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Zine Streetwear GFX</h2>
-                </div>
-                <p class="card-desc">Gaya majalah neo-brutalist zine dengan latar diagonal dua warna, efek titik komik screentone, 5 panel manga, dan pita Japanese OBI.</p>
-                <div class="tag-list">
-                    <span class="tag">Panel Manga</span>
-                    <span class="tag">Japanese OBI</span>
-                    <span class="tag">Screentone</span>
-                </div>
+                <h2 class="card-title">Zine Streetwear GFX</h2>
+                <p class="card-desc">Gaya majalah neo-brutalist zine, titik screentone komik, 5 panel manga, & pita Japanese OBI.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <!-- 3. gfx2.html -->
         <a href="gfx2.html" class="template-card" data-ratio="4:5" data-keywords="aesthetic grid pastel views likes kamera fokus">
-            <div class="card-preview" style="background: linear-gradient(135deg, #831843, #9d174d);">
-                <span class="badge-top-left">4:5 • 600×750</span>
+            <div class="card-preview">
+                <span class="badge-top-left">4:5</span>
                 <span class="badge-top-right">gfx2.html</span>
-                <div class="preview-mockup ratio-4-5" style="background: #fdf2f8; border: 1.5px solid #f472b6;">
-                    <div style="display: flex; gap: 3px;">
-                        <span style="flex:1; height: 8px; background: #f472b6; border-radius: 9px;"></span>
-                        <span style="flex:1; height: 8px; background: #fbcfe8; border-radius: 9px;"></span>
-                    </div>
-                    <div style="border: 1.5px dashed #db2777; height: 66px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #db2777; font-size: 9px; font-weight: 900;">[ FOCUS ]</div>
-                    <div style="background: #fce7f3; color: #9d174d; font-size: 7px; font-weight: 800; padding: 3px; border-radius: 4px; text-align: center;">♥ 99.4K LIKES</div>
+                <div class="live-stage r-4-5" data-w="600" data-h="750">
+                    <iframe src="gfx2.html" width="600" height="750" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Aesthetic Grid GFX</h2>
-                </div>
-                <p class="card-desc">Tema pastel grid dengan pil navigasi atas, kartu statistik Views & Likes, 6 slot foto, serta bingkai fokus kamera yang bisa digeser & diputar.</p>
-                <div class="tag-list">
-                    <span class="tag">Pastel Grid</span>
-                    <span class="tag">6 Slot Foto</span>
-                    <span class="tag">Kamera Drag</span>
-                </div>
+                <h2 class="card-title">Aesthetic Grid GFX</h2>
+                <p class="card-desc">Pastel grid, pil navigasi atas, statistik Views & Likes, 6 slot foto, & bingkai fokus kamera.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <!-- 4. gfx3.html -->
         <a href="gfx3.html" class="template-card" data-ratio="4:5" data-keywords="glass shard pecahan kaca bokeh alight motion photoshop">
-            <div class="card-preview" style="background: linear-gradient(135deg, #064e3b, #065f46);">
-                <span class="badge-top-left">4:5 • 600×750</span>
+            <div class="card-preview">
+                <span class="badge-top-left">4:5</span>
                 <span class="badge-top-right">gfx3.html</span>
-                <div class="preview-mockup ratio-4-5" style="background: radial-gradient(circle at top, #134e4a, #090d16); border: 1px solid #2dd4bf;">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="background: #2dd4bf; color: #042f2e; font-size: 7px; font-weight: 900; padding: 2px 4px; border-radius: 4px;">AM</span>
-                        <span style="background: #38bdf8; color: #082f49; font-size: 7px; font-weight: 900; padding: 2px 4px; border-radius: 4px;">Ps</span>
-                    </div>
-                    <div style="height: 60px; background: rgba(45, 212, 191, 0.2); clip-path: polygon(15% 0%, 100% 10%, 85% 100%, 0% 85%);"></div>
-                    <div style="background: rgba(255,255,255,0.12); height: 14px; border-radius: 99px;"></div>
+                <div class="live-stage r-4-5" data-w="600" data-h="750">
+                    <iframe src="gfx3.html" width="600" height="750" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Glass Shard GFX</h2>
-                </div>
-                <p class="card-desc">Tema gelap elegan dengan 4 bingkai pecahan kaca, efek bokeh & kelopak cahaya, kapsul kaca bawah, serta ikon 3D melayang (AM & Ps).</p>
-                <div class="tag-list">
-                    <span class="tag">Glass Shard</span>
-                    <span class="tag">Efek Bokeh</span>
-                    <span class="tag">Ikon 3D Geser</span>
-                </div>
+                <h2 class="card-title">Glass Shard GFX</h2>
+                <p class="card-desc">4 bingkai pecahan kaca, efek bokeh cahaya, kapsul kaca bawah, & ikon 3D melayang (AM & Ps).</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <!-- 5. gfx4.html -->
         <a href="gfx4.html" class="template-card" data-ratio="4:5" data-keywords="ui profile card kolase personality search bar stiker">
-            <div class="card-preview" style="background: linear-gradient(135deg, #1e3a8a, #1d4ed8);">
-                <span class="badge-top-left">4:5 • 600×750</span>
+            <div class="card-preview">
+                <span class="badge-top-left">4:5</span>
                 <span class="badge-top-right">gfx4.html</span>
-                <div class="preview-mockup ratio-4-5" style="background: #eff6ff; border: 1.5px solid #60a5fa;">
-                    <div style="background: #fff; border: 1px solid #bfdbfe; border-radius: 99px; font-size: 7px; color: #2563eb; padding: 2px 6px; font-weight: 700;">🔍 Profile UI</div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 64px;">
-                        <div style="background: #93c5fd; border-radius: 4px;"></div>
-                        <div style="background: #60a5fa; border-radius: 4px;"></div>
-                        <div style="background: #3b82f6; border-radius: 4px;"></div>
-                        <div style="background: #bfdbfe; border-radius: 4px;"></div>
-                    </div>
-                    <div style="background: #2563eb; color: #fff; font-size: 7px; font-weight: 800; padding: 2px; border-radius: 4px; text-align: center;">CHARACTER CARD</div>
+                <div class="live-stage r-4-5" data-w="600" data-h="750">
+                    <iframe src="gfx4.html" width="600" height="750" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">UI Profile Card GFX</h2>
-                </div>
-                <p class="card-desc">Antarmuka kartu profil modern dengan kolase foto 2×2, kartu personality, bilah pencarian, meteran palet warna, dan stiker nama geser.</p>
-                <div class="tag-list">
-                    <span class="tag">Kolase 2×2</span>
-                    <span class="tag">Personality Card</span>
-                    <span class="tag">Stiker Geser</span>
-                </div>
+                <h2 class="card-title">UI Profile Card GFX</h2>
+                <p class="card-desc">Antarmuka kartu profil dengan kolase foto 2×2, kartu personality, & stiker nama geser.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <!-- 6. gfx6.html -->
         <a href="gfx6.html" class="template-card" data-ratio="4:5" data-keywords="royal poster gacha fantasi rarity bintang kaligrafi">
-            <div class="card-preview" style="background: linear-gradient(135deg, #4c1d95, #5b21b6);">
-                <span class="badge-top-left">4:5 • 600×750</span>
+            <div class="card-preview">
+                <span class="badge-top-left">4:5</span>
                 <span class="badge-top-right">gfx6.html</span>
-                <div class="preview-mockup ratio-4-5" style="background: linear-gradient(180deg, #1e1b4b, #3b0764); border: 1.5px solid #fbbf24;">
-                    <div style="color: #fbbf24; font-size: 8px; font-weight: 900; text-align: center;">✦ ★★★★★★ ✦</div>
-                    <div style="border: 1px solid rgba(251,191,36,0.5); height: 66px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fde68a; font-size: 9px; font-weight: 900;">ROYAL</div>
-                    <div style="background: #fbbf24; color: #1e1b4b; font-size: 7px; font-weight: 900; padding: 2px; border-radius: 3px; text-align: center;">SSR CHARACTER</div>
+                <div class="live-stage r-4-5" data-w="600" data-h="750">
+                    <iframe src="gfx6.html" width="600" height="750" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Royal Poster GFX</h2>
-                </div>
-                <p class="card-desc">Poster karakter bergaya gacha/fantasi dengan emblem seri atas, tipografi vertikal raksasa, kaligrafi sambung, dan indikator bintang rarity.</p>
-                <div class="tag-list">
-                    <span class="tag">Gacha Poster</span>
-                    <span class="tag">Bintang Rarity</span>
-                    <span class="tag">Eye Cutout</span>
-                </div>
+                <h2 class="card-title">Royal Poster GFX</h2>
+                <p class="card-desc">Poster karakter gacha dengan tipografi vertikal raksasa, kaligrafi sambung, & bintang rarity.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
-        <!-- 7. gfx8.html (Moved from original index.html) -->
+        <!-- 7. gfx8.html -->
         <a href="gfx8.html" class="template-card" data-ratio="9:16" data-keywords="search bar frosted wave 3d text tatsumaki galeri gelombang">
-            <div class="card-preview" style="background: linear-gradient(135deg, #9a3412, #c2410c);">
-                <span class="badge-top-left">9:16 • 540×960</span>
+            <div class="card-preview">
+                <span class="badge-top-left">9:16</span>
                 <span class="badge-top-right">gfx8.html</span>
-                <div class="preview-mockup" style="background: linear-gradient(180deg, #ffd573, #ff9c38); border: 1.5px solid #fff;">
-                    <div style="background: #26232b; color: #fff; font-size: 7px; padding: 2px 5px; border-radius: 99px; font-weight: 700;">🔍 Pencarian...</div>
-                    <div style="font-size: 11px; font-weight: 900; color: #fff; text-shadow: 1px 1px 0 #26232b; text-align: center;">3D TITLE</div>
-                    <div style="background: rgba(38,35,43,0.88); color: #fff; font-size: 7px; padding: 5px; border-radius: 6px;">Frosted Bio Card</div>
+                <div class="live-stage r-9-16" data-w="540" data-h="960">
+                    <iframe src="gfx8.html" width="540" height="960" scrolling="no" tabindex="-1" loading="lazy"></iframe>
                 </div>
             </div>
             <div class="card-body">
-                <div class="card-title-row">
-                    <h2 class="card-title">Search Bar & Wave GFX</h2>
-                </div>
-                <p class="card-desc">Poster vertikal dengan bilah pencarian atas, tipografi nama 3D berlapis, galeri 3 foto bertumpuk, kartu biografi frosted glass, dan gelombang ganda.</p>
-                <div class="tag-list">
-                    <span class="tag">Teks 3D Berlapis</span>
-                    <span class="tag">Frosted Card</span>
-                    <span class="tag">5 Slot Foto</span>
-                </div>
+                <h2 class="card-title">Search Bar & Wave GFX</h2>
+                <p class="card-desc">Bilah pencarian atas, tipografi nama 3D berlapis, galeri 3 foto bertumpuk, & kartu frosted glass.</p>
                 <div class="open-btn">Buka Editor →</div>
             </div>
         </a>
 
         <div class="empty-state" id="emptyState">
-            Tidak ada template yang cocok dengan kata kunci pencarianmu.
+            Tidak ada template yang cocok dengan pencarianmu.
         </div>
 
     </main>
 
     <footer class="footer">
-        <strong>gfx design anime</strong> — Koleksi Studio Editor Poster Anime Interaktif
+        <strong>gfx design anime</strong> — Studio Editor Poster Anime
     </footer>
 
     <script>
+        // Skalakan iframe sesuai ukuran wadah kartu & isolasi kanvas posternya
+        function scaleLiveStages() {
+            document.querySelectorAll('.live-stage').forEach(stage => {
+                const nativeW = parseFloat(stage.getAttribute('data-w'));
+                const iframe = stage.querySelector('iframe');
+                const scale = stage.clientWidth / nativeW;
+                if (iframe && scale > 0) {
+                    iframe.style.transform = `scale(${scale})`;
+                }
+            });
+        }
+
+        document.querySelectorAll('.live-stage iframe').forEach(iframe => {
+            iframe.addEventListener('load', () => {
+                try {
+                    const doc = iframe.contentDocument || iframe.contentWindow.document;
+                    const poster = doc.getElementById('poster-canvas');
+                    if (poster) {
+                        doc.body.innerHTML = '';
+                        doc.body.style.margin = '0';
+                        doc.body.style.padding = '0';
+                        doc.body.style.overflow = 'hidden';
+                        doc.body.style.background = 'transparent';
+                        doc.body.appendChild(poster);
+                        poster.style.transform = 'none';
+                    }
+                } catch (e) {
+                    // Fallback jika dibuka lewat protokol file:// lokal
+                }
+            });
+        });
+
+        window.addEventListener('load', scaleLiveStages);
+        window.addEventListener('resize', scaleLiveStages);
+
+        // Filter & Pencarian
         const filterButtons = document.querySelectorAll('.filter-btn');
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.template-card');
         const emptyState = document.getElementById('emptyState');
-
         let activeFilter = 'all';
 
         function applyFilters() {
@@ -684,6 +634,7 @@
             });
 
             emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            scaleLiveStages();
         }
 
         filterButtons.forEach(btn => {
