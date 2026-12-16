@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Profile Card GFX Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Poppins:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --c-primary: #9389d6;
+      --c-primary-light: #b6afea;
+      --c-primary-dark: #6f65b8;
+      --c-sky: #7cc4f8;
+      --c-dark-ribbon: #232433;
+      --c-bg: #fdfdff;
+      --c-grid: rgba(147, 137, 214, 0.2);
+      --c-card: #ffffff;
+      --font-sticker: 'Fredoka', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b1a2e 0%, #0d0c17 100%);
+      color: #f8fafc;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 48px;
+    }
+
+    .svg-ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .svg-ico.lg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .studio-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    /* =========================================================
+       KANVAS UTAMA GFX (600 x 750 - UI PROFILE CARD STYLE)
+       ========================================================= */
+    .canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .gfx-board {
+      position: relative;
+      width: 600px;
+      height: 750px;
+      overflow: hidden;
+      background-color: var(--c-bg);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.16);
+      user-select: none;
+    }
+
+    @media (max-width: 635px) {
+      .gfx-board {
+        transform-origin: top center;
+        transform: scale(calc((100vw - 32px) / 600));
+        margin-bottom: calc((750px * ((100vw - 32px) / 600)) - 750px);
+      }
+    }
+
+    /* 1. Latar Kotak Grid */
+    .bg-grid-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(var(--c-grid) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, var(--c-grid) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* 2. Blok Vertikal Kiri Atas + Deretan Segitiga Putih */
+    .left-vertical-pillar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 146px;
+      height: 410px;
+      z-index: 2;
+      background: linear-gradient(180deg, var(--c-primary-light) 0%, var(--c-primary) 100%);
+      pointer-events: none;
+    }
+
+    .left-triangles-col {
+      position: absolute;
+      top: 10px;
+      left: 120px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .left-triangles-col svg {
+      width: 13px;
+      height: 11px;
+      fill: #ffffff;
+    }
+
+    /* 3. Dekorasi Lengkungan Kanan Atas & Tombol Log In */
+    .top-right-arc {
+      position: absolute;
+      top: -65px;
+      right: -65px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      z-index: 2;
+      background: var(--c-primary-light);
+      pointer-events: none;
+    }
+
+    .top-right-arc::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 2.5px dashed #ffffff;
+    }
+
+    .login-badge-pill {
+      position: absolute;
+      top: 14px;
+      right: 92px;
+      z-index: 15;
+      background: var(--c-sky);
+      color: #ffffff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 4px 16px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(124, 196, 248, 0.35);
+      letter-spacing: 0.3px;
+    }
+
+    /* 4. Kartu "Aa." Kiri Atas */
+    .aa-widget-box {
+      position: absolute;
+      top: 134px;
+      left: 80px;
+      width: 72px;
+      height: 68px;
+      z-index: 14;
+      background: var(--c-card);
+      border: 2.5px solid var(--c-primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(111, 101, 184, 0.16);
+    }
+
+    .aa-widget-box span {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      color: var(--c-primary);
+      line-height: 1;
+    }
+
+    .cyan-accent-bar {
+      position: absolute;
+      top: 120px;
+      left: 168px;
+      width: 78px;
+      height: 18px;
+      z-index: 14;
+      background: var(--c-sky);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    /* 5. Karakter Utama Tengah (FOTO 6) */
+    .main-char-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .slot-6-container {
+      width: 560px;
+      height: 710px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .center-placeholder-frame {
+      width: 245px;
+      height: 365px;
+      margin-bottom: 65px;
+      border: 2.5px dashed var(--c-primary);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(4px);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 25px rgba(111, 101, 184, 0.16);
+    }
+
+    .center-placeholder-frame strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      color: var(--c-primary-dark);
+    }
+
+    .center-placeholder-frame span {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--c-primary);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .slot-6-container img.main-char-render {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 6%;
+      transform: translate(0px, 0px) scale(1.04);
+      transform-origin: top center;
+      filter: drop-shadow(0 8px 20px rgba(65, 58, 120, 0.22));
+    }
+
+    .slot-label-clean {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--c-primary-dark);
+      text-align: center;
+      line-height: 1.2;
+      padding: 4px;
+    }
+
+    /* 6. Kotak Foto Kanan Atas + Ikon Hati (FOTO 1) */
+    .top-right-photo-wrap {
+      position: absolute;
+      top: 175px;
+      right: 26px;
+      width: 132px;
+      height: 132px;
+      z-index: 14;
+    }
+
+    .top-right-photo-box {
+      width: 100%;
+      height: 100%;
+      background: var(--c-card);
+      border: 3px solid var(--c-primary);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(111, 101, 184, 0.2);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .top-right-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: rgba(147, 137, 214, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .top-right-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .heart-circle-badge {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--c-primary-light);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(111, 101, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    .heart-circle-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    /* 7. Kartu Kolom Kotak Kiri Tengah (PERSONALITY / jelaskan tentang character) */
+    .personality-card-wrap {
+      position: absolute;
+      top: 325px;
+      left: 16px;
+      width: 215px;
+      z-index: 15;
+    }
+
+    .personality-tab-pill {
+      display: inline-block;
+      background: var(--c-primary-light);
+      color: #ffffff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 12px 12px 0 0;
+      margin-left: 14px;
+    }
+
+    .personality-box-body {
+      background: var(--c-card);
+      border: 2.5px solid var(--c-primary);
+      border-radius: 14px;
+      padding: 11px 12px;
+      min-height: 92px;
+      box-shadow: 0 8px 20px rgba(111, 101, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .personality-box-body p {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      line-height: 1.36;
+      color: var(--c-primary-dark);
+    }
+
+    /* 8. Kotak Angka "25" Kanan Tengah */
+    .number-25-box {
+      position: absolute;
+      top: 345px;
+      right: 26px;
+      width: 72px;
+      height: 68px;
+      z-index: 14;
+      background: var(--c-card);
+      border: 2.5px solid var(--c-primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(111, 101, 184, 0.16);
+    }
+
+    .number-25-box span {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      color: var(--c-primary);
+      line-height: 1;
+    }
+
+    /* 9. Bilah Pencarian "char name..." + Clover + Meteran COLOR */
+    .search-bar-widget {
+      position: absolute;
+      top: 430px;
+      right: 24px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--c-primary-light);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: -12px;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(111, 101, 184, 0.22);
+    }
+
+    .search-icon-circle svg {
+      width: 17px;
+      height: 17px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.6;
+    }
+
+    .search-pill-input {
+      background: var(--c-card);
+      border: 2px solid var(--c-primary);
+      border-radius: 999px;
+      padding: 5px 16px 5px 20px;
+      min-width: 158px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(111, 101, 184, 0.15);
+    }
+
+    .search-pill-input svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--c-primary);
+      fill: none;
+      stroke-width: 2.4;
+      flex-shrink: 0;
+    }
+
+    .search-pill-input span {
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--c-primary-dark);
+      white-space: nowrap;
+    }
+
+    .dots-three-row {
+      position: absolute;
+      top: 472px;
+      right: 42px;
+      z-index: 14;
+      display: flex;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .dots-three-row span {
+      width: 11px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--c-primary-light);
+    }
+
+    .clover-deco-svg {
+      position: absolute;
+      top: 484px;
+      right: 84px;
+      width: 34px;
+      height: 34px;
+      z-index: 14;
+      fill: var(--c-primary-light);
+      pointer-events: none;
+    }
+
+    .color-meter-pill {
+      position: absolute;
+      top: 486px;
+      right: 24px;
+      width: 48px;
+      height: 175px;
+      z-index: 14;
+      background: var(--c-card);
+      border: 2.5px solid var(--c-primary);
+      border-radius: 999px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(111, 101, 184, 0.16);
+    }
+
+    .color-meter-pill span {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 10px;
+      color: var(--c-primary-dark);
+      letter-spacing: 0.4px;
+    }
+
+    .color-meter-bar {
+      width: 24px;
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--c-primary-light) 45%, var(--c-primary-dark) 100%);
+      border: 1.5px solid var(--c-primary-light);
+    }
+
+    /* 10. Kartu Grid Foto 2x2 Kiri Bawah (FOTO 2, 3, 4, 5) + Ikon Hati */
+    .two-bars-deco {
+      position: absolute;
+      bottom: 242px;
+      left: 72px;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+
+    .two-bars-deco span:first-child {
+      width: 96px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--c-primary-light);
+    }
+
+    .two-bars-deco span:last-child {
+      width: 112px;
+      height: 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--c-primary);
+    }
+
+    .grid-2x2-wrap {
+      position: absolute;
+      bottom: 62px;
+      left: 20px;
+      width: 174px;
+      height: 174px;
+      z-index: 15;
+    }
+
+    .grid-2x2-card {
+      width: 100%;
+      height: 100%;
+      background: var(--c-card);
+      border: 3px solid var(--c-primary);
+      border-radius: 20px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+      box-shadow: 0 10px 24px rgba(111, 101, 184, 0.22);
+    }
+
+    .mini-grid-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: rgba(147, 137, 214, 0.14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mini-grid-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* 11. Stiker Nama Karakter Tebal di Bawah ("char name") - BISA DIGESER */
+    .char-name-sticker {
+      position: absolute;
+      bottom: 84px;
+      left: 208px;
+      z-index: 17;
+      cursor: grab;
+      touch-action: none;
+      transform: translate(0px, 0px) rotate(-2deg);
+    }
+
+    .char-name-sticker:active {
+      cursor: grabbing;
+    }
+
+    .char-name-text {
+      font-family: var(--font-sticker);
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      color: var(--c-primary-light);
+      -webkit-text-stroke: 12px #ffffff;
+      paint-order: stroke fill;
+      filter:
+        drop-shadow(0 0 2px var(--c-primary))
+        drop-shadow(0 6px 14px rgba(90, 80, 160, 0.35));
+      white-space: nowrap;
+    }
+
+    /* 12. Dekorasi Bawah & Watermark ("watermark") */
+    .bottom-left-wave {
+      position: absolute;
+      bottom: -36px;
+      left: -24px;
+      width: 245px;
+      height: 92px;
+      border-radius: 50%;
+      z-index: 13;
+      background: var(--c-primary-light);
+      pointer-events: none;
+    }
+
+    .bottom-right-chevron {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 340px;
+      height: 75px;
+      z-index: 13;
+      pointer-events: none;
+    }
+
+    .watermark-text {
+      position: absolute;
+      bottom: 8px;
+      left: 14px;
+      z-index: 18;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 20px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(75, 65, 140, 0.45);
+      letter-spacing: 0.3px;
+    }
+
+    /* =========================================================
+       PANEL STUDIO CUSTOMIZER (100% IKON SVG)
+       ========================================================= */
+    .editor-panel {
+      flex: 1;
+      min-width: 320px;
+      max-width: 500px;
+      background: #141322;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .editor-top h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #0b0a14;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--c-primary-dark);
+      color: #ffffff;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .inp, .txt, .sel {
+      width: 100%;
+      background: #0b0a14;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .inp:focus, .txt:focus, .sel:focus {
+      border-color: var(--c-primary-light);
+    }
+
+    .txt {
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #0b0a14;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: #f1f5f9;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: #ffffff;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .color-box {
+      background: #0b0a14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .color-box input[type="color"] {
+      width: 32px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .slot-card {
+      background: #0b0a14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #c4b5fd;
+      gap: 6px;
+    }
+
+    .slot-head-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-xs {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-xs:hover {
+      background: var(--c-primary-dark);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b0a14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--c-primary);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--c-primary);
+    }
+
+    .footer-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-main {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-dl {
+      background: var(--c-primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-rst {
+      flex: 0.45;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+
+    .hint-msg {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #c4b5fd;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-wrapper">
+    <!-- =========================================================
+         KANVAS UTAMA GFX (600 x 750)
+         ========================================================= -->
+    <div class="canvas-container">
+      <div class="gfx-board" id="gfx-capture-area">
+
+        <!-- 1. Latar Kotak Grid -->
+        <div class="bg-grid-pattern layer-grid"></div>
+
+        <!-- 2. Blok Vertikal Kiri Atas + Deretan Segitiga Putih -->
+        <div class="left-vertical-pillar layer-deco"></div>
+        <div class="left-triangles-col layer-deco">
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+          <svg viewBox="0 0 12 10"><polygon points="6,0 12,10 0,10" /></svg>
+        </div>
+
+        <!-- 3. Lengkungan Kanan Atas & Tombol Log In -->
+        <div class="top-right-arc layer-deco"></div>
+        <div class="login-badge-pill layer-widgets" id="view-login">Log In</div>
+
+        <!-- 4. Kartu Aa. & Accent Bar -->
+        <div class="cyan-accent-bar layer-deco"></div>
+        <div class="aa-widget-box layer-widgets">
+          <span id="view-aa">Aa.</span>
+        </div>
+
+        <!-- 5. Karakter Utama Tengah (FOTO 6) -->
+        <main class="main-char-stage">
+          <div class="slot-6-container" id="slot-foto-6">
+            <div class="center-placeholder-frame">
+              <strong>FOTO 6</strong>
+              <span>KARAKTER TENGAH</span>
+            </div>
+          </div>
+        </main>
+
+        <!-- 6. Kotak Foto Kanan Atas + Ikon Hati (FOTO 1) -->
+        <div class="top-right-photo-wrap">
+          <div class="heart-circle-badge layer-widgets" style="top:-12px;right:-10px;">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <div class="top-right-photo-box" id="slot-foto-1" title="Klik untuk ganti FOTO 1">
+            <div class="top-right-photo-inner">
+              <span class="slot-label-clean">FOTO 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Kartu Kolom Kotak Kiri Tengah ("jelaskan tentang character") -->
+        <section class="personality-card-wrap">
+          <div class="personality-tab-pill" id="view-card-title">PERSONALITY</div>
+          <div class="personality-box-body">
+            <p id="view-card-desc">jelaskan tentang character</p>
+          </div>
+        </section>
+
+        <!-- 8. Kotak Angka "25" Kanan Tengah -->
+        <div class="number-25-box layer-widgets">
+          <span id="view-num-box">25</span>
+        </div>
+
+        <!-- 9. Bilah Pencarian ("char name...") + Clover + Meteran COLOR -->
+        <div class="search-bar-widget layer-widgets">
+          <div class="search-icon-circle">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+          </div>
+          <div class="search-pill-input">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <span id="view-search-txt">char name...</span>
+          </div>
+        </div>
+
+        <div class="dots-three-row layer-deco">
+          <span></span><span></span><span></span>
+        </div>
+
+        <svg class="clover-deco-svg layer-deco" viewBox="0 0 36 36">
+          <circle cx="13" cy="11" r="6" />
+          <circle cx="23" cy="11" r="6" />
+          <circle cx="13" cy="21" r="6" />
+          <circle cx="23" cy="21" r="6" />
+        </svg>
+
+        <div class="color-meter-pill layer-widgets">
+          <span id="view-meter-lbl">COLOR</span>
+          <div class="color-meter-bar"></div>
+        </div>
+
+        <!-- 10. Kartu Grid Foto 2x2 Kiri Bawah (FOTO 2, 3, 4, 5) -->
+        <div class="two-bars-deco layer-deco">
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="grid-2x2-wrap">
+          <div class="heart-circle-badge layer-widgets" style="top:-12px;left:-10px;">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <div class="grid-2x2-card">
+            <div class="mini-grid-slot" id="slot-foto-2" title="Klik untuk ganti FOTO 2">
+              <span class="slot-label-clean">FOTO 2</span>
+            </div>
+            <div class="mini-grid-slot" id="slot-foto-3" title="Klik untuk ganti FOTO 3">
+              <span class="slot-label-clean">FOTO 3</span>
+            </div>
+            <div class="mini-grid-slot" id="slot-foto-4" title="Klik untuk ganti FOTO 4">
+              <span class="slot-label-clean">FOTO 4</span>
+            </div>
+            <div class="mini-grid-slot" id="slot-foto-5" title="Klik untuk ganti FOTO 5">
+              <span class="slot-label-clean">FOTO 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Stiker Nama Karakter ("char name") - Bisa Digeser -->
+        <div class="char-name-sticker" id="sticker-char-name" title="Geser posisi char name">
+          <span class="char-name-text" id="view-char-name">char name</span>
+        </div>
+
+        <!-- 12. Dekorasi Sudut Bawah & Watermark ("watermark") -->
+        <div class="bottom-left-wave layer-deco"></div>
+
+        <svg class="bottom-right-chevron layer-deco" viewBox="0 0 340 75" preserveAspectRatio="none">
+          <polygon points="0,75 180,25 340,75" fill="var(--c-dark-ribbon)" />
+          <polygon points="120,75 245,15 340,55 340,75" fill="var(--c-primary-light)" />
+          <polygon points="210,75 295,28 340,62 340,75" fill="var(--c-dark-ribbon)" />
+        </svg>
+
+        <div class="watermark-text" id="view-watermark">watermark</div>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL STUDIO CUSTOMIZER (100% IKON SVG)
+         ========================================================= -->
+    <aside class="editor-panel">
+      <div class="editor-top">
+        <h2>
+          <svg class="svg-ico lg" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="21" x2="9" y2="9" />
+          </svg>
+          UI Profile GFX Studio
+        </h2>
+        <label class="btn-xs" for="batch-upload">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            <line x1="12" y1="11" x2="12" y2="17" />
+            <line x1="9" y1="14" x2="15" y2="14" />
+          </svg>
+          Pilih 6 Foto
+        </label>
+        <input type="file" id="batch-upload" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="p-color">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+          Warna
+        </button>
+        <button class="tab-btn" data-tab="p-text">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <polyline points="4 7 4 4 20 4 20 7" />
+            <line x1="9" y1="20" x2="15" y2="20" />
+            <line x1="12" y1="4" x2="12" y2="20" />
+          </svg>
+          Teks
+        </button>
+        <button class="tab-btn" data-tab="p-photo">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          Foto
+        </button>
+        <button class="tab-btn" data-tab="p-fx">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <line x1="4" y1="21" x2="4" y2="14" />
+            <line x1="4" y1="10" x2="4" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12" y2="3" />
+            <line x1="20" y1="21" x2="20" y2="16" />
+            <line x1="20" y1="12" x2="20" y2="3" />
+            <line x1="1" y1="14" x2="7" y2="14" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="17" y1="16" x2="23" y2="16" />
+          </svg>
+          Efek
+        </button>
+      </div>
+
+      <!-- TAB WARNA -->
+      <div class="tab-pane active" id="p-color">
+        <div class="field">
+          <label>Preset Palet UI</label>
+          <div class="presets-grid">
+            <button class="preset-btn" type="button" onclick="applyUiPreset('lavender')">
+              <span class="dot" style="background:#9389d6"></span>Periwinkle
+            </button>
+            <button class="preset-btn" type="button" onclick="applyUiPreset('sky')">
+              <span class="dot" style="background:#4ea8de"></span>Millennium Blue
+            </button>
+            <button class="preset-btn" type="button" onclick="applyUiPreset('sakura')">
+              <span class="dot" style="background:#e57ba8"></span>Sakura UI
+            </button>
+            <button class="preset-btn" type="button" onclick="applyUiPreset('mint')">
+              <span class="dot" style="background:#48b896"></span>Mint Pastel
+            </button>
+            <button class="preset-btn" type="button" onclick="applyUiPreset('peach')">
+              <span class="dot" style="background:#e68a5c"></span>Peach Cream
+            </button>
+            <button class="preset-btn" type="button" onclick="applyUiPreset('crimson')">
+              <span class="dot" style="background:#d94e67"></span>Rose Berry
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Kustom Warna Detail</label>
+          <div class="colors-grid">
+            <div class="color-box">
+              <span>Utama UI</span>
+              <input type="color" id="c-primary" value="#9389d6" />
+            </div>
+            <div class="color-box">
+              <span>Pastel Blok</span>
+              <input type="color" id="c-pri-light" value="#b6afea" />
+            </div>
+            <div class="color-box">
+              <span>Teks Gelap</span>
+              <input type="color" id="c-pri-dark" value="#6f65b8" />
+            </div>
+            <div class="color-box">
+              <span>Aksen Sky</span>
+              <input type="color" id="c-sky" value="#7cc4f8" />
+            </div>
+            <div class="color-box">
+              <span>Pita Bawah</span>
+              <input type="color" id="c-ribbon" value="#232433" />
+            </div>
+            <div class="color-box">
+              <span>Latar Grid</span>
+              <input type="color" id="c-bg" value="#fdfdff" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB TEKS -->
+      <div class="tab-pane" id="p-text">
+        <div class="field">
+          <label>Nama Karakter Stiker Bawah</label>
+          <input type="text" class="inp" id="in-char-name" value="char name" />
+        </div>
+
+        <div class="field">
+          <label>Teks Search Bar Kanan</label>
+          <input type="text" class="inp" id="in-search-txt" value="char name..." />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Judul Kartu Kiri</label>
+            <input type="text" class="inp" id="in-card-title" value="PERSONALITY" />
+          </div>
+          <div class="field">
+            <label>Angka Kotak Kanan</label>
+            <input type="text" class="inp" id="in-num-box" value="25" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Isi Kartu Kolom Kotak</label>
+          <textarea class="txt" id="in-card-desc">jelaskan tentang character</textarea>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Badge Kanan Atas</label>
+            <input type="text" class="inp" id="in-login" value="Log In" />
+          </div>
+          <div class="field">
+            <label>Kotak Huruf Kiri</label>
+            <input type="text" class="inp" id="in-aa" value="Aa." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Watermark Pojok Kiri Bawah</label>
+          <input type="text" class="inp" id="in-watermark" value="watermark" />
+        </div>
+      </div>
+
+      <!-- TAB FOTO & POSISI -->
+      <div class="tab-pane" id="p-photo">
+        <label class="toggle-row">
+          <span>Auto Hapus Background Putih</span>
+          <input type="checkbox" id="chk-rmbg" checked />
+        </label>
+
+        <div class="field">
+          <label><span>Toleransi Hapus Background</span><span id="lbl-th">232</span></label>
+          <input type="range" id="rng-th" min="190" max="252" value="232" />
+        </div>
+
+        <!-- Kontrol FOTO 6 (Karakter Tengah) -->
+        <div class="slot-card">
+          <div class="slot-head">
+            <span class="slot-head-title">
+              <svg class="svg-ico" viewBox="0 0 24 24">
+                <polyline points="5 9 2 12 5 15" />
+                <polyline points="9 5 12 2 15 5" />
+                <polyline points="15 19 12 22 9 19" />
+                <polyline points="19 9 22 12 19 15" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <line x1="12" y1="2" x2="12" y2="22" />
+              </svg>
+              Atur Zoom & Posisi FOTO 6 (Tengah)
+            </span>
+          </div>
+          <div class="field">
+            <label><span>Zoom Karakter</span><span id="lbl-sc">1.04x</span></label>
+            <input type="range" id="rng-sc" min="0.7" max="1.6" step="0.02" value="1.04" />
+          </div>
+          <div class="field">
+            <label><span>Geser Atas / Bawah (Y)</span><span id="lbl-y">0px</span></label>
+            <input type="range" id="rng-y" min="-140" max="140" step="2" value="0" />
+          </div>
+          <div class="field">
+            <label><span>Geser Kiri / Kanan (X)</span><span id="lbl-x">0px</span></label>
+            <input type="range" id="rng-x" min="-120" max="120" step="2" value="0" />
+          </div>
+        </div>
+
+        <div id="photo-slots-container"></div>
+      </div>
+
+      <!-- TAB EFEK -->
+      <div class="tab-pane" id="p-fx">
+        <div class="field">
+          <label>Font Stiker Nama Bawah</label>
+          <select class="sel" id="sel-sticker-font">
+            <option value="'Fredoka', sans-serif">Fredoka Rounded (Default)</option>
+            <option value="'Nunito', sans-serif">Nunito Black</option>
+            <option value="'Poppins', sans-serif">Poppins ExtraBold</option>
+          </select>
+        </div>
+
+        <label class="toggle-row">
+          <span>Pola Kotak Grid Latar</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-grid" checked />
+        </label>
+
+        <label class="toggle-row">
+          <span>Elemen UI (Log In, Aa., 25, Search, Color)</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-widgets" checked />
+        </label>
+
+        <label class="toggle-row">
+          <span>Dekorasi Blok Pastel & Segitiga</span>
+          <input type="checkbox" class="fx-chk" data-target=".layer-deco" checked />
+        </label>
+
+        <button type="button" class="btn-xs" id="btn-reset-sticker" style="justify-content:center;padding:9px;">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Kembalikan Posisi Stiker "char name"
+        </button>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn-main btn-rst" id="btn-reset" type="button">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Reset
+        </button>
+        <button class="btn-main btn-dl" id="btn-download" type="button">
+          <svg class="svg-ico" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download PNG (HD)
+        </button>
+      </div>
+      <p class="hint-msg" id="status-msg">Klik kotak FOTO 1–6 atau geser stiker "char name" langsung di kanvas.</p>
+    </aside>
+  </div>
+
+  <script>
+    const rawStore = { foto1: "", foto2: "", foto3: "", foto4: "", foto5: "", foto6: "" };
+    const rootCss = document.documentElement.style;
+
+    /* =========================================================
+       1. PRESET PALET UI & COLOR PICKER
+       ========================================================= */
+    const UI_PRESETS = {
+      lavender: { pri: "#9389d6", light: "#b6afea", dark: "#6f65b8", sky: "#7cc4f8", rib: "#232433", bg: "#fdfdff" },
+      sky:      { pri: "#4ea8de", light: "#90cdf4", dark: "#2b6cb0", sky: "#63b3ed", rib: "#1a202c", bg: "#f8fcff" },
+      sakura:   { pri: "#e57ba8", light: "#f6b2cf", dark: "#b84b7a", sky: "#90cdf4", rib: "#2d1b27", bg: "#fff9fc" },
+      mint:     { pri: "#48b896", light: "#8ce0c5", dark: "#2c856a", sky: "#7cc4f8", rib: "#182b26", bg: "#f7fffc" },
+      peach:    { pri: "#e68a5c", light: "#f7baa0", dark: "#b85c30", sky: "#7cc4f8", rib: "#2e1f18", bg: "#fffaf7" },
+      crimson:  { pri: "#d94e67", light: "#f294a5", dark: "#a32940", sky: "#7cc4f8", rib: "#24161a", bg: "#fff8f9" }
+    };
+
+    function setColorVar(inputId, cssVar, hex) {
+      rootCss.setProperty(cssVar, hex);
+      const el = document.getElementById(inputId);
+      if (el) el.value = hex;
+    }
+
+    function applyUiPreset(name) {
+      const p = UI_PRESETS[name];
+      if (!p) return;
+      setColorVar("c-primary", "--c-primary", p.pri);
+      setColorVar("c-pri-light", "--c-primary-light", p.light);
+      setColorVar("c-pri-dark", "--c-primary-dark", p.dark);
+      setColorVar("c-sky", "--c-sky", p.sky);
+      setColorVar("c-ribbon", "--c-dark-ribbon", p.rib);
+      setColorVar("c-bg", "--c-bg", p.bg);
+    }
+
+    [
+      ["c-primary", "--c-primary"],
+      ["c-pri-light", "--c-primary-light"],
+      ["c-pri-dark", "--c-primary-dark"],
+      ["c-sky", "--c-sky"],
+      ["c-ribbon", "--c-dark-ribbon"],
+      ["c-bg", "--c-bg"]
+    ].forEach(([id, cssVar]) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        rootCss.setProperty(cssVar, e.target.value);
+      });
+    });
+
+    /* =========================================================
+       2. LIVE TEXT BINDINGS
+       ========================================================= */
+    [
+      ["in-char-name", "view-char-name"],
+      ["in-search-txt", "view-search-txt"],
+      ["in-card-title", "view-card-title"],
+      ["in-num-box", "view-num-box"],
+      ["in-card-desc", "view-card-desc"],
+      ["in-login", "view-login"],
+      ["in-aa", "view-aa"],
+      ["in-watermark", "view-watermark"]
+    ].forEach(([inId, viewId]) => {
+      document.getElementById(inId).addEventListener("input", (e) => {
+        document.getElementById(viewId).textContent = e.target.value;
+      });
+    });
+
+    /* =========================================================
+       3. AUTO HAPUS BACKGROUND PUTIH
+       ========================================================= */
+    function removeWhiteBg(src, threshold = 232) {
+      return new Promise((resolve) => {
+        if (!document.getElementById("chk-rmbg").checked) {
+          resolve(src);
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const total = w * h;
+            const vis = new Uint8Array(total);
+            const bg = new Uint8Array(total);
+
+            const isWhite = (idx) => {
+              const p = idx * 4;
+              const r = d[p], g = d[p + 1], b = d[p + 2];
+              return r > threshold && g > threshold && b > threshold && (Math.max(r, g, b) - Math.min(r, g, b)) < 24;
+            };
+
+            const q = new Int32Array(total);
+            let head = 0, tail = 0;
+
+            for (let x = 0; x < w; x++) {
+              const t = x, b = (h - 1) * w + x;
+              if (!vis[t] && isWhite(t)) { vis[t] = 1; bg[t] = 1; q[tail++] = t; }
+              if (!vis[b] && isWhite(b)) { vis[b] = 1; bg[b] = 1; q[tail++] = b; }
+            }
+            for (let y = 0; y < h; y++) {
+              const l = y * w, r = y * w + (w - 1);
+              if (!vis[l] && isWhite(l)) { vis[l] = 1; bg[l] = 1; q[tail++] = l; }
+              if (!vis[r] && isWhite(r)) { vis[r] = 1; bg[r] = 1; q[tail++] = r; }
+            }
+
+            while (head < tail) {
+              const cur = q[head++];
+              const cx = cur % w, cy = (cur - cx) / w;
+              if (cx > 0 && !vis[cur - 1] && isWhite(cur - 1)) { vis[cur - 1] = 1; bg[cur - 1] = 1; q[tail++] = cur - 1; }
+              if (cx < w - 1 && !vis[cur + 1] && isWhite(cur + 1)) { vis[cur + 1] = 1; bg[cur + 1] = 1; q[tail++] = cur + 1; }
+              if (cy > 0 && !vis[cur - w] && isWhite(cur - w)) { vis[cur - w] = 1; bg[cur - w] = 1; q[tail++] = cur - w; }
+              if (cy < h - 1 && !vis[cur + w] && isWhite(cur + w)) { vis[cur + w] = 1; bg[cur + w] = 1; q[tail++] = cur + w; }
+            }
+
+            for (let i = 0; i < total; i++) {
+              const p = i * 4;
+              if (bg[i]) {
+                d[p + 3] = 0;
+              } else {
+                const x = i % w, y = (i - x) / w;
+                const edge = (x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w]);
+                if (edge) {
+                  const avg = (d[p] + d[p + 1] + d[p + 2]) / 3;
+                  if (avg > threshold - 22) {
+                    d[p + 3] = Math.round(255 * Math.max(0.15, 1 - (avg - (threshold - 22)) / 42));
+                  }
+                }
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            resolve(c.toDataURL("image/png"));
+          } catch (e) {
+            resolve(src);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    /* =========================================================
+       4. KELOLA 6 SLOT FOTO (TEKS PLACEHOLDER <-> GAMBAR)
+       ========================================================= */
+    const ICON_CLEAR_SVG = `<svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+    const ICON_FOLDER_SVG = `<svg class="svg-ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+
+    function resetSlotToText(key) {
+      rawStore[key] = "";
+      const urlInput = document.getElementById(`url-${key}`);
+      if (urlInput) urlInput.value = "";
+
+      const num = key.replace("foto", "");
+      const el = document.getElementById(`slot-foto-${num}`);
+
+      if (key === "foto6") {
+        el.innerHTML = `
+          <div class="center-placeholder-frame">
+            <strong>FOTO 6</strong>
+            <span>KARAKTER TENGAH</span>
+          </div>
+        `;
+      } else if (key === "foto1") {
+        el.querySelector(".top-right-photo-inner").innerHTML = `<span class="slot-label-clean">FOTO 1</span>`;
+      } else {
+        el.innerHTML = `<span class="slot-label-clean">FOTO ${num}</span>`;
+      }
+    }
+
+    async function setSlotPhoto(key, src) {
+      if (!src) {
+        resetSlotToText(key);
+        return;
+      }
+      rawStore[key] = src;
+      const thresh = parseInt(document.getElementById("rng-th").value, 10);
+      const cleanPng = await removeWhiteBg(src, thresh);
+      if (!cleanPng) return;
+
+      const num = key.replace("foto", "");
+      const el = document.getElementById(`slot-foto-${num}`);
+
+      if (key === "foto6") {
+        el.innerHTML = `<img class="main-char-render" id="main-char-render" src="${cleanPng}" alt="FOTO 6" />`;
+        applyMainTransform();
+      } else if (key === "foto1") {
+        el.querySelector(".top-right-photo-inner").innerHTML = `<img src="${cleanPng}" alt="FOTO 1" />`;
+      } else {
+        el.innerHTML = `<img src="${cleanPng}" alt="FOTO ${num}" />`;
+      }
+    }
+
+    async function refreshAllPhotos() {
+      for (const k of ["foto1", "foto2", "foto3", "foto4", "foto5", "foto6"]) {
+        if (rawStore[k]) await setSlotPhoto(k, rawStore[k]);
+      }
+    }
+
+    const slotDefinitions = [
+      { key: "foto6", title: "FOTO 6 — Karakter Utama (Tengah)" },
+      { key: "foto1", title: "FOTO 1 — Kotak Hati (Kanan Atas)" },
+      { key: "foto2", title: "FOTO 2 — Grid 2x2 (Kiri Atas)" },
+      { key: "foto3", title: "FOTO 3 — Grid 2x2 (Kanan Atas)" },
+      { key: "foto4", title: "FOTO 4 — Grid 2x2 (Kiri Bawah)" },
+      { key: "foto5", title: "FOTO 5 — Grid 2x2 (Kanan Bawah)" }
+    ];
+
+    const slotsContainer = document.getElementById("photo-slots-container");
+    slotDefinitions.forEach(({ key, title }) => {
+      const box = document.createElement("div");
+      box.className = "slot-card";
+      box.innerHTML = `
+        <div class="slot-head">
+          <span>${title}</span>
+          <button type="button" class="btn-xs" id="clr-${key}" style="padding:2px 7px;">${ICON_CLEAR_SVG} Kosongkan</button>
+        </div>
+        <div class="slot-row">
+          <input type="text" class="inp" id="url-${key}" placeholder="Tempel link gambar..." />
+          <label class="btn-xs" for="file-${key}">${ICON_FOLDER_SVG} File</label>
+          <input type="file" id="file-${key}" accept="image/*" hidden />
+        </div>
+      `;
+      slotsContainer.appendChild(box);
+
+      box.querySelector(`#url-${key}`).addEventListener("change", (e) => {
+        setSlotPhoto(key, e.target.value.trim());
+      });
+      box.querySelector(`#file-${key}`).addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => setSlotPhoto(key, ev.target.result);
+        r.readAsDataURL(f);
+      });
+      box.querySelector(`#clr-${key}`).addEventListener("click", () => resetSlotToText(key));
+    });
+
+    ["foto1", "foto2", "foto3", "foto4", "foto5"].forEach((key) => {
+      const num = key.replace("foto", "");
+      document.getElementById(`slot-foto-${num}`).addEventListener("click", () => {
+        document.getElementById(`file-${key}`).click();
+      });
+    });
+
+    document.getElementById("batch-upload").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 6);
+      if (!files.length) return;
+      Promise.all(files.map((f) => new Promise((res) => {
+        const r = new FileReader();
+        r.onload = (ev) => res(ev.target.result);
+        r.readAsDataURL(f);
+      }))).then(async (arr) => {
+        rawStore.foto1 = arr[0] || "";
+        rawStore.foto2 = arr[1] || "";
+        rawStore.foto3 = arr[2] || "";
+        rawStore.foto4 = arr[3] || "";
+        rawStore.foto5 = arr[4] || "";
+        rawStore.foto6 = arr[5] || "";
+        await refreshAllPhotos();
+        document.getElementById("status-msg").textContent = "Foto berhasil dipasang ke kanvas.";
+      });
+    });
+
+    document.getElementById("chk-rmbg").addEventListener("change", refreshAllPhotos);
+    const rngTh = document.getElementById("rng-th");
+    rngTh.addEventListener("input", () => {
+      document.getElementById("lbl-th").textContent = rngTh.value;
+    });
+    rngTh.addEventListener("change", refreshAllPhotos);
+
+    /* =========================================================
+       5. TRANSFORM KARAKTER UTAMA & DRAG STIKER "char name"
+       ========================================================= */
+    function applyMainTransform() {
+      const img = document.getElementById("main-char-render");
+      const sc = document.getElementById("rng-sc").value;
+      const y = document.getElementById("rng-y").value;
+      const x = document.getElementById("rng-x").value;
+      document.getElementById("lbl-sc").textContent = `${sc}x`;
+      document.getElementById("lbl-y").textContent = `${y}px`;
+      document.getElementById("lbl-x").textContent = `${x}px`;
+      if (img) {
+        img.style.transform = `translate(${x}px, ${y}px) scale(${sc})`;
+      }
+    }
+
+    ["rng-sc", "rng-y", "rng-x"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", applyMainTransform);
+    });
+
+    const stickerEl = document.getElementById("sticker-char-name");
+    let stDragging = false, stStartX = 0, stStartY = 0, stCurX = 0, stCurY = 0;
+
+    function resetStickerPos() {
+      stCurX = 0;
+      stCurY = 0;
+      stickerEl.style.transform = "translate(0px, 0px) rotate(-2deg)";
+    }
+
+    stickerEl.addEventListener("pointerdown", (e) => {
+      stDragging = true;
+      stStartX = e.clientX;
+      stStartY = e.clientY;
+      stickerEl.setPointerCapture(e.pointerId);
+    });
+
+    stickerEl.addEventListener("pointermove", (e) => {
+      if (!stDragging) return;
+      const rect = document.getElementById("gfx-capture-area").getBoundingClientRect();
+      const scale = rect.width / 600;
+      const dx = (e.clientX - stStartX) / scale;
+      const dy = (e.clientY - stStartY) / scale;
+      stickerEl.style.transform = `translate(${Math.round(stCurX + dx)}px, ${Math.round(stCurY + dy)}px) rotate(-2deg)`;
+    });
+
+    const endStickerDrag = (e) => {
+      if (!stDragging) return;
+      stDragging = false;
+      const rect = document.getElementById("gfx-capture-area").getBoundingClientRect();
+      const scale = rect.width / 600;
+      stCurX += (e.clientX - stStartX) / scale;
+      stCurY += (e.clientY - stStartY) / scale;
+      if (e.pointerId !== undefined && stickerEl.hasPointerCapture(e.pointerId)) {
+        stickerEl.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    stickerEl.addEventListener("pointerup", endStickerDrag);
+    stickerEl.addEventListener("pointercancel", endStickerDrag);
+    document.getElementById("btn-reset-sticker").addEventListener("click", resetStickerPos);
+
+    /* =========================================================
+       6. TABS, TOGGLE EFEK & DOWNLOAD PNG
+       ========================================================= */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("sel-sticker-font").addEventListener("change", (e) => {
+      rootCss.setProperty("--font-sticker", e.target.value);
+    });
+
+    document.querySelectorAll(".fx-chk").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        document.querySelectorAll(chk.dataset.target).forEach((el) => {
+          el.style.display = chk.checked ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      applyUiPreset("lavender");
+      ["foto1", "foto2", "foto3", "foto4", "foto5", "foto6"].forEach(resetSlotToText);
+      resetStickerPos();
+      document.getElementById("rng-sc").value = 1.04;
+      document.getElementById("rng-y").value = 0;
+      document.getElementById("rng-x").value = 0;
+      applyMainTransform();
+
+      document.getElementById("in-char-name").value = "char name";
+      document.getElementById("in-search-txt").value = "char name...";
+      document.getElementById("in-card-title").value = "PERSONALITY";
+      document.getElementById("in-num-box").value = "25";
+      document.getElementById("in-card-desc").value = "jelaskan tentang character";
+      document.getElementById("in-login").value = "Log In";
+      document.getElementById("in-aa").value = "Aa.";
+      document.getElementById("in-watermark").value = "watermark";
+
+      ["in-char-name", "in-search-txt", "in-card-title", "in-num-box", "in-card-desc", "in-login", "in-aa", "in-watermark"]
+        .forEach((id) => document.getElementById(id).dispatchEvent(new Event("input")));
+    });
+
+    const DOWNLOAD_BTN_HTML = `
+      <svg class="svg-ico" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      Download PNG (HD)
+    `;
+
+    document.getElementById("btn-download").addEventListener("click", async () => {
+      const area = document.getElementById("gfx-capture-area");
+      const btn = document.getElementById("btn-download");
+      const prev = area.style.transform;
+      area.style.transform = "none";
+      btn.textContent = "Rendering PNG...";
+      try {
+        if (window.html2canvas) {
+          const canvas = await html2canvas(area, { scale: 2, useCORS: true, backgroundColor: null });
+          const a = document.createElement("a");
+          const nm = (document.getElementById("in-char-name").value || "GFX").trim().replace(/\s+/g, "-");
+          a.download = `${nm}-UI-Profile-GFX.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+        }
+      } finally {
+        area.style.transform = prev;
+        btn.innerHTML = DOWNLOAD_BTN_HTML;
+      }
+    });
+  </script>
+</body>
+</html>
