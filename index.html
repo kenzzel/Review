@@ -1,1899 +1,701 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GFX Anime Custom Studio - Edit By Kenzz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Playfair+Display:ital,wght@0,800;1,700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-
-  <style>
-    :root {
-      /* Variabel Tema Dinamis */
-      --c-primary: #1a66e5;
-      --c-secondary: #3b82f6;
-      --c-dark: #0b2863;
-      --c-light: #dbeafe;
-      --c-bg-top: #163d82;
-      --c-bg-mid: #7fa6e0;
-      --c-bg-bot: #a6bce0;
-      --c-3d-fill: #ffffff;
-      --c-3d-stroke: #111318;
-      --font-display: 'Anton', sans-serif;
-      --font-serif: 'Fraunces', 'Playfair Display', serif;
-      --font-script: 'Dancing Script', cursive;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top left, #162238 0%, #090d16 100%);
-      color: #f1f5f9;
-      font-family: 'Poppins', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 24px 16px 48px;
-    }
-
-    .app-workspace {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 28px;
-      max-width: 1120px;
-      width: 100%;
-    }
-
-    /* =========================================================
-       AREA PREVIEW KANVAS GFX (540 x 960 - RASIO 9:16)
-       ========================================================= */
-    .canvas-stage-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .gfx-canvas {
-      position: relative;
-      width: 540px;
-      height: 960px;
-      overflow: hidden;
-      background: linear-gradient(180deg, var(--c-bg-top) 0%, var(--c-bg-mid) 45%, var(--c-bg-bot) 100%);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.16);
-      user-select: none;
-    }
-
-    @media (max-width: 575px) {
-      .gfx-canvas {
-        transform-origin: top center;
-        transform: scale(calc((100vw - 32px) / 540));
-        margin-bottom: calc((960px * ((100vw - 32px) / 540)) - 960px);
-      }
-    }
-
-    /* 1. Background Blur & Tint */
-    .bg-blur-layer {
-      position: absolute;
-      inset: -35px;
-      z-index: 1;
-      filter: blur(18px) saturate(1.25);
-      transform: scale(1.15);
-      opacity: 0.78;
-      pointer-events: none;
-    }
-
-    .bg-blur-layer svg,
-    .bg-blur-layer img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-    }
-
-    .bg-color-tint {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background:
-        radial-gradient(circle at 55% 18%, color-mix(in srgb, var(--c-primary) 65%, transparent) 0%, transparent 55%),
-        linear-gradient(180deg, color-mix(in srgb, var(--c-dark) 52%, transparent) 0%, rgba(255, 255, 255, 0.14) 55%, color-mix(in srgb, var(--c-dark) 42%, transparent) 100%);
-      pointer-events: none;
-    }
-
-    /* Bokeh & Rainbow Flare */
-    .bokeh-flare {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      z-index: 16;
-    }
-
-    .flare-1 {
-      width: 90px;
-      height: 90px;
-      top: 105px;
-      left: 255px;
-      background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, color-mix(in srgb, var(--c-secondary) 55%, transparent) 40%, rgba(192,132,252,0.3) 68%, transparent 78%);
-      filter: blur(4px);
-    }
-
-    .flare-2 {
-      width: 65px;
-      height: 65px;
-      top: 145px;
-      left: 230px;
-      background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(244,114,182,0.35) 55%, transparent 75%);
-      filter: blur(3px);
-    }
-
-    .flare-3 {
-      width: 78px;
-      height: 78px;
-      bottom: 88px;
-      left: 195px;
-      background: conic-gradient(from 45deg, rgba(56,189,248,0.7), rgba(167,139,250,0.65), rgba(251,191,36,0.55), rgba(52,211,153,0.65), rgba(56,189,248,0.7));
-      mask-image: radial-gradient(circle, black 35%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle, black 35%, transparent 72%);
-      filter: blur(4px);
-      opacity: 0.88;
-    }
-
-    .flare-4 {
-      width: 55px;
-      height: 55px;
-      bottom: 92px;
-      left: 55px;
-      background: radial-gradient(circle, color-mix(in srgb, var(--c-light) 85%, white) 0%, color-mix(in srgb, var(--c-primary) 50%, transparent) 55%, transparent 75%);
-      filter: blur(3px);
-    }
-
-    /* 2. Top Navbar Search Bar */
-    .top-navbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58px;
-      z-index: 25;
-      background: linear-gradient(180deg, var(--c-primary) 0%, color-mix(in srgb, var(--c-secondary) 80%, transparent) 78%, transparent 100%);
-      display: flex;
-      align-items: center;
-      padding: 6px 22px 10px;
-      gap: 14px;
-    }
-
-    .hamburger-btn {
-      width: 30px;
-      height: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-
-    .hamburger-btn span {
-      display: block;
-      width: 100%;
-      height: 3.6px;
-      background: #ffffff;
-      border-radius: 3px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--c-secondary), var(--c-dark));
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-avatar svg,
-    .nav-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 12%;
-    }
-
-    .search-pill {
-      flex: 1;
-      height: 36px;
-      background: #ffffff;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px 0 20px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
-      overflow: hidden;
-    }
-
-    .search-pill-text {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 22px;
-      color: #111111;
-      letter-spacing: 0.4px;
-      line-height: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-pill-icons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    /* 3. Dekorasi Kanan Atas */
-    .top-right-bars {
-      position: absolute;
-      top: 52px;
-      right: 68px;
-      z-index: 5;
-      display: flex;
-      gap: 9px;
-      pointer-events: none;
-    }
-
-    .top-right-bars span {
-      width: 6.5px;
-      height: 112px;
-      background: linear-gradient(180deg, var(--c-primary) 0%, color-mix(in srgb, var(--c-primary) 45%, transparent) 60%, transparent 100%);
-      border-radius: 0 0 3px 3px;
-    }
-
-    .striped-circle {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .striped-circle-top-right {
-      width: 98px;
-      height: 98px;
-      top: 66px;
-      right: -36px;
-      z-index: 5;
-      opacity: 0.92;
-      background: repeating-linear-gradient(
-        45deg,
-        var(--c-primary) 0px,
-        var(--c-primary) 6.5px,
-        transparent 6.5px,
-        transparent 13px
-      );
-    }
-
-    .striped-circle-mid-left {
-      width: 122px;
-      height: 122px;
-      top: 372px;
-      left: -40px;
-      z-index: 6;
-      opacity: 0.9;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--c-secondary) 0px,
-        var(--c-secondary) 7px,
-        transparent 7px,
-        transparent 14px
-      );
-    }
-
-    .mid-left-glow {
-      position: absolute;
-      width: 95px;
-      height: 95px;
-      top: 358px;
-      left: 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--c-light) 85%, white) 0%, color-mix(in srgb, var(--c-secondary) 30%, transparent) 55%, transparent 75%);
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* 4. Widget Galeri Kiri Atas & Color Swatch */
-    .left-gallery-card {
-      position: absolute;
-      top: 76px;
-      left: 24px;
-      width: 68px;
-      height: 244px;
-      z-index: 12;
-      border-radius: 14px;
-      background: linear-gradient(180deg, var(--c-primary) 0%, color-mix(in srgb, var(--c-secondary) 75%, transparent) 58%, color-mix(in srgb, var(--c-light) 60%, transparent) 100%);
-      backdrop-filter: blur(6px);
-      padding: 10px 9px 9px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-    }
-
-    .gallery-thumb {
-      width: 50px;
-      height: 50px;
-      border: 2.5px solid #ffffff;
-      border-radius: 4px;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--c-secondary), var(--c-dark));
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-    }
-
-    .gallery-thumb svg,
-    .gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 14%;
-      display: block;
-    }
-
-    .gallery-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding-top: 3px;
-    }
-
-    .gallery-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .gallery-dots span.active {
-      background: var(--c-primary);
-    }
-
-    .color-swatch-stack {
-      position: absolute;
-      top: 108px;
-      left: 102px;
-      width: 30px;
-      z-index: 12;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .swatch-box-1 {
-      height: 46px;
-      background: var(--c-primary);
-      border-bottom: 2.5px solid #ffffff;
-    }
-
-    .swatch-box-2 {
-      height: 36px;
-      background: #ffffff;
-      border-bottom: 2.5px solid #ffffff;
-    }
-
-    .swatch-box-3 {
-      height: 36px;
-      background: var(--c-dark);
-    }
-
-    /* 5. Kartu About Kanan Atas */
-    .about-widget {
-      position: absolute;
-      top: 146px;
-      right: 18px;
-      width: 222px;
-      z-index: 8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .about-pill {
-      width: 188px;
-      height: 30px;
-      background: #ffffff;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      margin-bottom: 7px;
-    }
-
-    .about-pill span {
-      font-family: var(--font-serif);
-      font-weight: 900;
-      font-size: 19px;
-      color: var(--c-primary);
-      letter-spacing: 0.3px;
-    }
-
-    .about-card {
-      width: 100%;
-      border-radius: 14px;
-      padding: 12px 14px 18px;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--c-primary) 90%, transparent) 0%, color-mix(in srgb, var(--c-secondary) 62%, transparent) 62%, color-mix(in srgb, var(--c-light) 25%, transparent) 100%);
-      backdrop-filter: blur(4px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    .about-card p {
-      color: #ffffff;
-      font-size: 11.2px;
-      font-weight: 700;
-      line-height: 1.38;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
-    }
-
-    /* 6. Teks Vertikal Outline, Awan & Silang */
-    .vertical-outline-text {
-      position: absolute;
-      right: 12px;
-      top: 292px;
-      z-index: 7;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 0.86;
-      pointer-events: none;
-    }
-
-    .vertical-outline-text span {
-      font-family: var(--font-display);
-      font-size: 64px;
-      font-weight: 900;
-      color: transparent;
-      -webkit-text-stroke: 2.8px rgba(255, 255, 255, 0.92);
-      letter-spacing: 2px;
-    }
-
-    .mini-cloud {
-      position: absolute;
-      z-index: 14;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.16));
-      pointer-events: none;
-    }
-
-    .cloud-left {
-      top: 416px;
-      left: 72px;
-      width: 34px;
-    }
-
-    .cloud-right {
-      top: 300px;
-      right: 78px;
-      width: 36px;
-    }
-
-    .cross-sticker {
-      position: absolute;
-      top: 405px;
-      right: 76px;
-      width: 44px;
-      height: 44px;
-      z-index: 14;
-      transform: rotate(-18deg);
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
-      pointer-events: none;
-    }
-
-    /* 7. Karakter Utama (Tengah - Foto 4) */
-    .character-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .character-wrapper {
-      position: relative;
-      width: 540px;
-      height: 855px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
-    }
-
-    .character-wrapper svg#main-elaina-svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-    }
-
-    .character-wrapper img.main-photo-render {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 8%;
-      transform: translate(0px, 0px) scale(1.06);
-      transform-origin: top center;
-    }
-
-    /* 8. Judul Blok 3D Utama */
-    .name-3d-container {
-      position: absolute;
-      left: 22px;
-      bottom: 242px;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .name-3d-text {
-      font-family: var(--font-display);
-      font-size: 56px;
-      font-weight: 900;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--c-3d-fill);
-      -webkit-text-stroke: 3px var(--c-3d-stroke);
-      paint-order: stroke fill;
-      text-shadow:
-        1px 1px 0 var(--c-3d-stroke),
-        2px 2px 0 var(--c-3d-stroke),
-        3px 3px 0 var(--c-3d-stroke),
-        4px 4px 0 var(--c-3d-stroke),
-        5px 5px 0 var(--c-3d-stroke),
-        6px 6px 0 var(--c-3d-stroke),
-        7px 7px 0 var(--c-3d-stroke),
-        8px 8px 12px rgba(0, 0, 0, 0.35);
-      line-height: 1;
-    }
-
-    /* 9. Kartu Bio Frosted Glass Kiri Bawah */
-    .bottom-bio-card {
-      position: absolute;
-      left: 22px;
-      bottom: 112px;
-      width: 230px;
-      z-index: 15;
-      border-radius: 10px;
-      padding: 14px 14px 16px;
-      background: linear-gradient(145deg, color-mix(in srgb, var(--c-light) 74%, transparent) 0%, color-mix(in srgb, var(--c-secondary) 48%, rgba(255,255,255,0.4)) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-left: 1.5px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .bottom-bio-card p {
-      color: #ffffff;
-      font-size: 11.8px;
-      font-weight: 700;
-      line-height: 1.38;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    }
-
-    /* 10. Badge CHARACTER Kanan Bawah */
-    .character-badge-box {
-      position: absolute;
-      right: 20px;
-      bottom: 126px;
-      width: 204px;
-      z-index: 15;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .character-pill {
-      width: 100%;
-      height: 29px;
-      background: #ffffff;
-      border: 1.5px solid color-mix(in srgb, var(--c-primary) 50%, white);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
-      margin-bottom: 5px;
-    }
-
-    .character-pill span {
-      font-family: 'Playfair Display', serif;
-      font-weight: 800;
-      font-size: 16.5px;
-      letter-spacing: 0.8px;
-      color: var(--c-primary);
-      text-transform: uppercase;
-    }
-
-    .character-subtext {
-      padding-left: 6px;
-      font-size: 9px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--c-dark);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-
-    /* 11. Gelombang Ganda Bawah & Credit */
-    .bottom-waves {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 118px;
-      z-index: 14;
-      pointer-events: none;
-    }
-
-    .bottom-waves .wave-upper {
-      fill: var(--c-primary);
-    }
-
-    .bottom-waves .wave-lower {
-      fill: var(--c-dark);
-    }
-
-    .credit-footer {
-      position: absolute;
-      bottom: 12px;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 28px;
-    }
-
-    .credit-line {
-      height: 1.8px;
-      width: 72px;
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 2px;
-    }
-
-    .credit-star {
-      color: #ffffff;
-      font-size: 18px;
-      line-height: 1;
-      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
-    }
-
-    .credit-text {
-      font-family: var(--font-script);
-      font-weight: 700;
-      font-size: 23px;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      padding: 0 2px;
-    }
-
-    /* =========================================================
-       PANEL STUDIO EDITOR (KANAN / BAWAH)
-       ========================================================= */
-    .editor-panel {
-      flex: 1;
-      min-width: 320px;
-      max-width: 500px;
-      background: rgba(17, 25, 43, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 18px;
-      backdrop-filter: blur(14px);
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .editor-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .editor-header h2 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .editor-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-      background: rgba(9, 13, 22, 0.65);
-      padding: 5px;
-      border-radius: 12px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-family: 'Poppins', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--c-primary);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    .tab-content {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 670px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .tab-content.active {
-      display: flex;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-group label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .field-input,
-    .field-textarea,
-    .field-select {
-      width: 100%;
-      background: rgba(9, 13, 22, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 9px;
-      padding: 9px 11px;
-      color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field-input:focus,
-    .field-textarea:focus,
-    .field-select:focus {
-      border-color: var(--c-secondary);
-    }
-
-    .field-textarea {
-      resize: vertical;
-      min-height: 58px;
-    }
-
-    /* Preset Warna */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .preset-chip {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(9, 13, 22, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 9px;
-      padding: 7px 9px;
-      color: #e2e8f0;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .preset-chip:hover {
-      transform: translateY(-1px);
-      border-color: #ffffff;
-    }
-
-    .preset-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 1.5px solid #ffffff;
-    }
-
-    /* Color Picker Grid */
-    .color-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .color-item {
-      background: rgba(9, 13, 22, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .color-item span {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .color-item input[type="color"] {
-      width: 34px;
-      height: 28px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    /* Photo Slot Row */
-    .photo-slot-card {
-      background: rgba(9, 13, 22, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .photo-slot-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #93c5fd;
-    }
-
-    .photo-slot-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .btn-mini {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 0 11px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .btn-mini:hover {
-      background: var(--c-primary);
-    }
-
-    /* Toggle Switch */
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(9, 13, 22, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .toggle-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--c-primary);
-      cursor: pointer;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--c-primary);
-      cursor: pointer;
-    }
-
-    /* Action Footer Buttons */
-    .editor-actions {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.16);
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-action {
-      flex: 1;
-      border: none;
-      border-radius: 11px;
-      padding: 12px 14px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .btn-action:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-download {
-      background: var(--c-primary);
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .btn-reset {
-      background: rgba(255, 255, 255, 0.1);
-      color: #cbd5e1;
-      flex: 0.48;
-    }
-
-    .status-banner {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: #93c5fd;
-      text-align: center;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gfx design anime — Studio Editor Poster Anime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #090b10;
+            --bg-surface: #121622;
+            --bg-surface-hover: #181e2e;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(139, 92, 246, 0.55);
+            --primary: #8b5cf6;
+            --primary-glow: rgba(139, 92, 246, 0.35);
+            --secondary: #ec4899;
+            --accent-cyan: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.14), transparent 35%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 11, 16, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+        }
+
+        .nav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: -0.5px;
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+
+        .brand-title {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            text-transform: lowercase;
+        }
+
+        .brand-title span {
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #d8b4fe;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 52px 24px 32px;
+            text-align: center;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 18px;
+        }
+
+        .hero-pill .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 14px;
+            text-transform: lowercase;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #a78bfa 0%, #f472b6 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto 30px;
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text-muted);
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            max-width: 1240px;
+            margin: 0 auto 28px;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 16px var(--primary-glow);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 290px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-box span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* Template Grid */
+        .grid-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 22px;
+        }
+
+        .template-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-hover);
+            background: var(--bg-surface-hover);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Visual Artwork Preview Header */
+        .card-preview {
+            height: 175px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .preview-mockup {
+            width: 112px;
+            height: 142px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .template-card:hover .preview-mockup {
+            transform: scale(1.06) rotate(-1.5deg);
+        }
+
+        .preview-mockup.ratio-4-5 {
+            width: 124px;
+            height: 144px;
+        }
+
+        .badge-top-left {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: rgba(9, 11, 16, 0.72);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+        }
+
+        .badge-top-right {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: rgba(139, 92, 246, 0.25);
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            color: #e9d5ff;
+            font-family: monospace;
+        }
+
+        /* Card Content */
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+        }
+
+        .open-btn {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 11px;
+            background: rgba(139, 92, 246, 0.14);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #e9d5ff;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .template-card:hover .open-btn {
+            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 640px) {
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- FALLBACK VECTOR ELAINA -->
-  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
-    <defs>
-      <linearGradient id="elaina-hair-base" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f8faff" />
-        <stop offset="50%" stop-color="#e4e8f7" />
-        <stop offset="100%" stop-color="#a8b3d9" />
-      </linearGradient>
-      <linearGradient id="witch-hat-grad" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0%" stop-color="#2c3554" />
-        <stop offset="100%" stop-color="#0f1322" />
-      </linearGradient>
-      <linearGradient id="anime-skin" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#fff4ee" />
-        <stop offset="100%" stop-color="#f7cbb8" />
-      </linearGradient>
-      <linearGradient id="elaina-iris" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#1e1b4b" />
-        <stop offset="55%" stop-color="#6366f1" />
-        <stop offset="100%" stop-color="#93c5fd" />
-      </linearGradient>
-      <g id="elaina-fallback-svg">
-        <path d="M170,200 C125,270 115,415 138,575 C150,645 175,715 210,770 L330,770 C365,715 390,645 402,575 C425,415 415,270 370,200 Z" fill="url(#elaina-hair-base)" />
-        <path d="M92,222 C135,172 395,155 445,205 C462,222 425,255 270,262 C115,268 72,244 92,222 Z" fill="#121629" />
-        <path d="M178,192 C192,115 235,52 292,26 C305,20 314,32 304,48 C288,75 318,125 358,182 Z" fill="url(#witch-hat-grad)" />
-        <path d="M180,184 Q268,168 356,178 L361,195 Q268,185 176,201 Z" fill="var(--c-primary)" />
-        <path d="M168,425 C195,392 230,386 268,388 C312,390 355,405 385,442 C412,475 422,565 415,785 L155,785 Z" fill="url(#anime-skin)" />
-        <path d="M148,468 C195,495 295,495 398,452 C418,525 424,655 418,795 L152,795 Z" fill="#ffffff" stroke="#b8c9eb" stroke-width="2" />
-        <path d="M196,238 C196,192 334,192 334,238 C334,295 312,338 262,352 C214,338 196,295 196,238 Z" fill="url(#anime-skin)" />
-        <ellipse cx="229" cy="284" rx="13" ry="15" fill="url(#elaina-iris)" />
-        <circle cx="224" cy="278" r="4.5" fill="#ffffff" />
-        <ellipse cx="295" cy="284" rx="13" ry="15" fill="url(#elaina-iris)" />
-        <circle cx="290" cy="278" r="4.5" fill="#ffffff" />
-        <path d="M248,321 Q260,330 272,320" fill="none" stroke="#c97a6b" stroke-width="2.6" stroke-linecap="round" />
-        <path d="M174,216 C168,275 174,355 194,425 C202,360 198,295 206,252 L218,284 C222,256 226,238 234,226 L246,278 C252,252 256,232 264,222 L276,280 C282,252 286,234 294,226 L308,276 C314,252 318,236 322,228 C328,278 326,352 316,422 C345,355 356,272 348,214 C315,186 210,186 174,216 Z" fill="url(#elaina-hair-base)" stroke="#9aa6cf" stroke-width="1.5" />
-      </g>
-    </defs>
-  </svg>
-
-  <div class="app-workspace">
-    <!-- =========================================================
-         KANVAS UTAMA GFX
-         ========================================================= -->
-    <div class="canvas-stage-wrap">
-      <div class="gfx-canvas" id="gfx-capture-area">
-
-        <!-- 1. Background Blur & Color Tint -->
-        <div class="bg-blur-layer" id="bg-blur-slot">
-          <svg viewBox="100 120 340 540" preserveAspectRatio="xMidYMid slice">
-            <use href="#elaina-fallback-svg" />
-          </svg>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-logo">GFX</div>
+                <div class="brand-title">gfx design <span>anime</span></div>
+            </a>
+            <div class="nav-badge">7 Template Aktif</div>
         </div>
-        <div class="bg-color-tint"></div>
+    </nav>
 
-        <!-- 2. Top Navbar Search Bar -->
-        <header class="top-navbar">
-          <div class="hamburger-btn">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+    <header class="hero">
+        <div class="hero-pill">
+            <span class="dot"></span>
+            Studio Editor Poster & Kartu Karakter Berbasis Browser
+        </div>
+        <h1><span>gfx design anime</span></h1>
+        <p>
+            Pilih gaya desain poster anime favoritmu. Unggah foto karakter, hapus latar belakang otomatis, atur tipografi maupun palet warna secara real-time, lalu unduh hasilnya dalam format PNG beresolusi tinggi.
+        </p>
+    </header>
 
-          <div class="nav-avatar" id="slot-foto-5">
-            <svg viewBox="165 180 195 195">
-              <use href="#elaina-fallback-svg" />
-            </svg>
-          </div>
+    <section class="controls-bar">
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">Semua Template (7)</button>
+            <button class="filter-btn" data-filter="9:16">Story / Poster 9:16 (3)</button>
+            <button class="filter-btn" data-filter="4:5">Feed / Card 4:5 (4)</button>
+        </div>
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Cari gaya template (misal: zine, glass)...">
+        </div>
+    </section>
 
-          <div class="search-pill">
-            <span class="search-pill-text" id="view-search-text">Elaina</span>
-            <div class="search-pill-icons">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="10.5" cy="10.5" r="6.8"></circle>
-                <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
-              </svg>
-              <svg width="19" height="19" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-              </svg>
+    <main class="grid-container" id="templateGrid">
+
+        <!-- 1. gfx.html -->
+        <a href="gfx.html" class="template-card" data-ratio="9:16" data-keywords="cyber editorial hud s-rank polaroid barcode">
+            <div class="card-preview" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+                <span class="badge-top-left">9:16 • 540×960</span>
+                <span class="badge-top-right">gfx.html</span>
+                <div class="preview-mockup" style="background: linear-gradient(180deg, #0f172a, #1e293b); border: 1px solid #38bdf8;">
+                    <div style="width: 54px; height: 54px; border-radius: 50%; border: 2px dashed #38bdf8; margin: 4px auto;"></div>
+                    <div style="background: #38bdf8; color: #0f172a; font-size: 8px; font-weight: 900; padding: 2px 5px; border-radius: 4px; text-align: center;">S-RANK</div>
+                    <div style="height: 16px; background: rgba(255,255,255,0.12); border-radius: 4px;"></div>
+                </div>
             </div>
-          </div>
-        </header>
-
-        <!-- 3. Dekorasi Kanan Atas -->
-        <div class="top-right-bars deco-stripes">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="striped-circle striped-circle-top-right deco-stripes"></div>
-
-        <!-- 4. Widget Galeri Kiri Atas -->
-        <aside class="left-gallery-card deco-gallery">
-          <div class="gallery-thumb" id="slot-foto-1">
-            <svg viewBox="175 190 175 175">
-              <use href="#elaina-fallback-svg" />
-            </svg>
-          </div>
-          <div class="gallery-thumb" id="slot-foto-2">
-            <svg viewBox="155 160 215 215">
-              <use href="#elaina-fallback-svg" />
-            </svg>
-          </div>
-          <div class="gallery-thumb" id="slot-foto-3">
-            <svg viewBox="145 215 235 235">
-              <use href="#elaina-fallback-svg" />
-            </svg>
-          </div>
-          <div class="gallery-dots">
-            <span></span>
-            <span></span>
-            <span class="active"></span>
-          </div>
-        </aside>
-
-        <!-- 5. Color Swatch 3 Kotak -->
-        <div class="color-swatch-stack deco-gallery">
-          <div class="swatch-box-1"></div>
-          <div class="swatch-box-2"></div>
-          <div class="swatch-box-3"></div>
-        </div>
-
-        <!-- 6. Kartu About Kanan Atas -->
-        <section class="about-widget">
-          <div class="about-pill">
-            <span id="view-about-title">About</span>
-          </div>
-          <div class="about-card">
-            <p id="view-about-desc">Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch</p>
-          </div>
-        </section>
-
-        <!-- 7. Dekorasi Tengah Kiri & Kanan -->
-        <div class="mid-left-glow deco-stripes"></div>
-        <div class="striped-circle striped-circle-mid-left deco-stripes"></div>
-
-        <svg class="mini-cloud cloud-left deco-stickers" viewBox="0 0 64 40" fill="#ffffff">
-          <path d="M16 36h34a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22.8 10 12 12 0 0 0 16 36z" />
-        </svg>
-
-        <svg class="mini-cloud cloud-right deco-stickers" viewBox="0 0 64 40" fill="#ffffff">
-          <path d="M16 36h34a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22.8 10 12 12 0 0 0 16 36z" />
-        </svg>
-
-        <div class="vertical-outline-text deco-vertical" id="view-vertical-text" aria-hidden="true">
-          <span>E</span><span>L</span><span>A</span><span>I</span><span>N</span><span>A</span>
-        </div>
-
-        <svg class="cross-sticker deco-stickers" viewBox="0 0 48 48">
-          <path d="M18 4h12v14h14v12H30v14H18V30H4V18h14V4z" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round" />
-        </svg>
-
-        <!-- 8. Karakter Utama di Tengah (Foto ke-4) -->
-        <main class="character-stage">
-          <div class="character-wrapper" id="slot-foto-4">
-            <svg id="main-elaina-svg" viewBox="75 15 390 780">
-              <use href="#elaina-fallback-svg" />
-            </svg>
-          </div>
-        </main>
-
-        <!-- 9. Judul Blok 3D Utama -->
-        <div class="name-3d-container">
-          <h1 class="name-3d-text" id="view-3d-name">ELAINA</h1>
-        </div>
-
-        <!-- 10. Kartu Bio Frosted Glass Kiri Bawah -->
-        <section class="bottom-bio-card">
-          <p id="view-bottom-bio">Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch: The Journey of Elaina</p>
-        </section>
-
-        <!-- 11. Badge CHARACTER Kanan Bawah -->
-        <section class="character-badge-box">
-          <div class="character-pill">
-            <span id="view-badge-title">CHARACTER</span>
-          </div>
-          <p class="character-subtext" id="view-badge-sub">
-            The Ashen Witch who travels across the world recording her wondrous journeys
-          </p>
-        </section>
-
-        <!-- 12. Bokeh & Rainbow Flare -->
-        <div class="bokeh-flare flare-1 deco-bokeh"></div>
-        <div class="bokeh-flare flare-2 deco-bokeh"></div>
-        <div class="bokeh-flare flare-3 deco-bokeh"></div>
-        <div class="bokeh-flare flare-4 deco-bokeh"></div>
-
-        <!-- 13. Gelombang Ganda Bawah -->
-        <svg class="bottom-waves" viewBox="0 0 540 118" preserveAspectRatio="none">
-          <path class="wave-upper" d="M0,34 C145,2 340,76 540,38 L540,118 L0,118 Z" />
-          <path class="wave-lower" d="M0,58 C175,32 355,95 540,66 L540,118 L0,118 Z" />
-        </svg>
-
-        <!-- 14. Credit Bawah -->
-        <footer class="credit-footer">
-          <span class="credit-line"></span>
-          <span class="credit-star">✦</span>
-          <span class="credit-text" id="view-credit-text">Edit By Kenzz</span>
-          <span class="credit-star">✦</span>
-          <span class="credit-line"></span>
-        </footer>
-
-      </div>
-    </div>
-
-    <!-- =========================================================
-         PANEL KONTROL STUDIO CUSTOMIZER
-         ========================================================= -->
-    <aside class="editor-panel">
-      <div class="editor-header">
-        <h2>🎨 GFX Studio Customizer</h2>
-        <label class="btn-mini" for="batch-upload" style="padding: 6px 12px;">
-          📂 Pilih 5 Foto
-        </label>
-        <input type="file" id="batch-upload" accept="image/*" multiple hidden />
-      </div>
-
-      <!-- Navigasi Tab -->
-      <div class="editor-tabs">
-        <button class="tab-btn active" data-tab="tab-warna">🎨 Warna</button>
-        <button class="tab-btn" data-tab="tab-teks">✏️ Teks</button>
-        <button class="tab-btn" data-tab="tab-foto">🖼️ Foto</button>
-        <button class="tab-btn" data-tab="tab-efek">✨ Efek & DLL</button>
-      </div>
-
-      <!-- TAB 1: WARNA -->
-      <div class="tab-content active" id="tab-warna">
-        <div class="field-group">
-          <label>Preset Tema Cepat (1-Klik)</label>
-          <div class="preset-grid">
-            <button class="preset-chip" type="button" onclick="applyThemePreset('blue')">
-              <span class="preset-dot" style="background:#1a66e5"></span>Biru Elaina
-            </button>
-            <button class="preset-chip" type="button" onclick="applyThemePreset('red')">
-              <span class="preset-dot" style="background:#e11d2a"></span>Merah Nino
-            </button>
-            <button class="preset-chip" type="button" onclick="applyThemePreset('purple')">
-              <span class="preset-dot" style="background:#7c3aed"></span>Ungu Witch
-            </button>
-            <button class="preset-chip" type="button" onclick="applyThemePreset('pink')">
-              <span class="preset-dot" style="background:#ec4899"></span>Pink Sakura
-            </button>
-            <button class="preset-chip" type="button" onclick="applyThemePreset('emerald')">
-              <span class="preset-dot" style="background:#059669"></span>Hijau Tosca
-            </button>
-            <button class="preset-chip" type="button" onclick="applyThemePreset('gold')">
-              <span class="preset-dot" style="background:#d97706"></span>Emas Royal
-            </button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label>Kustom Warna Detail</label>
-          <div class="color-grid">
-            <div class="color-item">
-              <span>Warna Utama</span>
-              <input type="color" id="pick-primary" value="#1a66e5" />
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Cyber-Editorial GFX</h2>
+                </div>
+                <p class="card-desc">Desain cyberpunk editorial dengan lingkaran HUD, bingkai arch, 3 kartu polaroid miring, stempel avatar, serta kartu statistik S-Rank.</p>
+                <div class="tag-list">
+                    <span class="tag">HUD Ring</span>
+                    <span class="tag">Kartu S-Rank</span>
+                    <span class="tag">Barcode</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
             </div>
-            <div class="color-item">
-              <span>Aksen Terang</span>
-              <input type="color" id="pick-secondary" value="#3b82f6" />
+        </a>
+
+        <!-- 2. gfx1.html -->
+        <a href="gfx1.html" class="template-card" data-ratio="9:16" data-keywords="zine streetwear brutalist manga obi screentone">
+            <div class="card-preview" style="background: linear-gradient(135deg, #7f1d1d, #991b1b);">
+                <span class="badge-top-left">9:16 • 540×960</span>
+                <span class="badge-top-right">gfx1.html</span>
+                <div class="preview-mockup" style="background: linear-gradient(135deg, #facc15 50%, #ef4444 50%); border: 2px solid #111;">
+                    <div style="background: #111; color: #facc15; font-size: 8px; font-weight: 900; padding: 2px 4px; text-align: center;">ZINE ISSUE</div>
+                    <div style="background: #fff; border: 1.5px solid #111; height: 58px; border-radius: 4px;"></div>
+                    <div style="background: #111; color: #fff; font-size: 7px; font-weight: 800; padding: 2px; text-align: center; transform: rotate(-4deg);">OBI STRIP</div>
+                </div>
             </div>
-            <div class="color-item">
-              <span>Gelombang Gelap</span>
-              <input type="color" id="pick-dark" value="#0b2863" />
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Zine Streetwear GFX</h2>
+                </div>
+                <p class="card-desc">Gaya majalah neo-brutalist zine dengan latar diagonal dua warna, efek titik komik screentone, 5 panel manga, dan pita Japanese OBI.</p>
+                <div class="tag-list">
+                    <span class="tag">Panel Manga</span>
+                    <span class="tag">Japanese OBI</span>
+                    <span class="tag">Screentone</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
             </div>
-            <div class="color-item">
-              <span>Kaca / Soft Tint</span>
-              <input type="color" id="pick-light" value="#dbeafe" />
+        </a>
+
+        <!-- 3. gfx2.html -->
+        <a href="gfx2.html" class="template-card" data-ratio="4:5" data-keywords="aesthetic grid pastel views likes kamera fokus">
+            <div class="card-preview" style="background: linear-gradient(135deg, #831843, #9d174d);">
+                <span class="badge-top-left">4:5 • 600×750</span>
+                <span class="badge-top-right">gfx2.html</span>
+                <div class="preview-mockup ratio-4-5" style="background: #fdf2f8; border: 1.5px solid #f472b6;">
+                    <div style="display: flex; gap: 3px;">
+                        <span style="flex:1; height: 8px; background: #f472b6; border-radius: 9px;"></span>
+                        <span style="flex:1; height: 8px; background: #fbcfe8; border-radius: 9px;"></span>
+                    </div>
+                    <div style="border: 1.5px dashed #db2777; height: 66px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #db2777; font-size: 9px; font-weight: 900;">[ FOCUS ]</div>
+                    <div style="background: #fce7f3; color: #9d174d; font-size: 7px; font-weight: 800; padding: 3px; border-radius: 4px; text-align: center;">♥ 99.4K LIKES</div>
+                </div>
             </div>
-            <div class="color-item">
-              <span>BG Atas</span>
-              <input type="color" id="pick-bg-top" value="#163d82" />
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Aesthetic Grid GFX</h2>
+                </div>
+                <p class="card-desc">Tema pastel grid dengan pil navigasi atas, kartu statistik Views & Likes, 6 slot foto, serta bingkai fokus kamera yang bisa digeser & diputar.</p>
+                <div class="tag-list">
+                    <span class="tag">Pastel Grid</span>
+                    <span class="tag">6 Slot Foto</span>
+                    <span class="tag">Kamera Drag</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
             </div>
-            <div class="color-item">
-              <span>BG Bawah</span>
-              <input type="color" id="pick-bg-bot" value="#a6bce0" />
+        </a>
+
+        <!-- 4. gfx3.html -->
+        <a href="gfx3.html" class="template-card" data-ratio="4:5" data-keywords="glass shard pecahan kaca bokeh alight motion photoshop">
+            <div class="card-preview" style="background: linear-gradient(135deg, #064e3b, #065f46);">
+                <span class="badge-top-left">4:5 • 600×750</span>
+                <span class="badge-top-right">gfx3.html</span>
+                <div class="preview-mockup ratio-4-5" style="background: radial-gradient(circle at top, #134e4a, #090d16); border: 1px solid #2dd4bf;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="background: #2dd4bf; color: #042f2e; font-size: 7px; font-weight: 900; padding: 2px 4px; border-radius: 4px;">AM</span>
+                        <span style="background: #38bdf8; color: #082f49; font-size: 7px; font-weight: 900; padding: 2px 4px; border-radius: 4px;">Ps</span>
+                    </div>
+                    <div style="height: 60px; background: rgba(45, 212, 191, 0.2); clip-path: polygon(15% 0%, 100% 10%, 85% 100%, 0% 85%);"></div>
+                    <div style="background: rgba(255,255,255,0.12); height: 14px; border-radius: 99px;"></div>
+                </div>
             </div>
-            <div class="color-item">
-              <span>Isi Teks 3D</span>
-              <input type="color" id="pick-3d-fill" value="#ffffff" />
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Glass Shard GFX</h2>
+                </div>
+                <p class="card-desc">Tema gelap elegan dengan 4 bingkai pecahan kaca, efek bokeh & kelopak cahaya, kapsul kaca bawah, serta ikon 3D melayang (AM & Ps).</p>
+                <div class="tag-list">
+                    <span class="tag">Glass Shard</span>
+                    <span class="tag">Efek Bokeh</span>
+                    <span class="tag">Ikon 3D Geser</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
             </div>
-            <div class="color-item">
-              <span>Outline Teks 3D</span>
-              <input type="color" id="pick-3d-stroke" value="#111318" />
+        </a>
+
+        <!-- 5. gfx4.html -->
+        <a href="gfx4.html" class="template-card" data-ratio="4:5" data-keywords="ui profile card kolase personality search bar stiker">
+            <div class="card-preview" style="background: linear-gradient(135deg, #1e3a8a, #1d4ed8);">
+                <span class="badge-top-left">4:5 • 600×750</span>
+                <span class="badge-top-right">gfx4.html</span>
+                <div class="preview-mockup ratio-4-5" style="background: #eff6ff; border: 1.5px solid #60a5fa;">
+                    <div style="background: #fff; border: 1px solid #bfdbfe; border-radius: 99px; font-size: 7px; color: #2563eb; padding: 2px 6px; font-weight: 700;">🔍 Profile UI</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 64px;">
+                        <div style="background: #93c5fd; border-radius: 4px;"></div>
+                        <div style="background: #60a5fa; border-radius: 4px;"></div>
+                        <div style="background: #3b82f6; border-radius: 4px;"></div>
+                        <div style="background: #bfdbfe; border-radius: 4px;"></div>
+                    </div>
+                    <div style="background: #2563eb; color: #fff; font-size: 7px; font-weight: 800; padding: 2px; border-radius: 4px; text-align: center;">CHARACTER CARD</div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">UI Profile Card GFX</h2>
+                </div>
+                <p class="card-desc">Antarmuka kartu profil modern dengan kolase foto 2×2, kartu personality, bilah pencarian, meteran palet warna, dan stiker nama geser.</p>
+                <div class="tag-list">
+                    <span class="tag">Kolase 2×2</span>
+                    <span class="tag">Personality Card</span>
+                    <span class="tag">Stiker Geser</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
+            </div>
+        </a>
 
-      <!-- TAB 2: TEKS -->
-      <div class="tab-content" id="tab-teks">
-        <div class="field-group">
-          <label>Nama Search Bar (Atas)</label>
-          <input type="text" class="field-input" id="in-search-text" value="Elaina" />
-        </div>
+        <!-- 6. gfx6.html -->
+        <a href="gfx6.html" class="template-card" data-ratio="4:5" data-keywords="royal poster gacha fantasi rarity bintang kaligrafi">
+            <div class="card-preview" style="background: linear-gradient(135deg, #4c1d95, #5b21b6);">
+                <span class="badge-top-left">4:5 • 600×750</span>
+                <span class="badge-top-right">gfx6.html</span>
+                <div class="preview-mockup ratio-4-5" style="background: linear-gradient(180deg, #1e1b4b, #3b0764); border: 1.5px solid #fbbf24;">
+                    <div style="color: #fbbf24; font-size: 8px; font-weight: 900; text-align: center;">✦ ★★★★★★ ✦</div>
+                    <div style="border: 1px solid rgba(251,191,36,0.5); height: 66px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fde68a; font-size: 9px; font-weight: 900;">ROYAL</div>
+                    <div style="background: #fbbf24; color: #1e1b4b; font-size: 7px; font-weight: 900; padding: 2px; border-radius: 3px; text-align: center;">SSR CHARACTER</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Royal Poster GFX</h2>
+                </div>
+                <p class="card-desc">Poster karakter bergaya gacha/fantasi dengan emblem seri atas, tipografi vertikal raksasa, kaligrafi sambung, dan indikator bintang rarity.</p>
+                <div class="tag-list">
+                    <span class="tag">Gacha Poster</span>
+                    <span class="tag">Bintang Rarity</span>
+                    <span class="tag">Eye Cutout</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
+            </div>
+        </a>
 
-        <div class="field-group">
-          <label>Nama Blok 3D (Kiri Bawah)</label>
-          <input type="text" class="field-input" id="in-3d-name" value="ELAINA" />
-        </div>
+        <!-- 7. gfx8.html (Moved from original index.html) -->
+        <a href="gfx8.html" class="template-card" data-ratio="9:16" data-keywords="search bar frosted wave 3d text tatsumaki galeri gelombang">
+            <div class="card-preview" style="background: linear-gradient(135deg, #9a3412, #c2410c);">
+                <span class="badge-top-left">9:16 • 540×960</span>
+                <span class="badge-top-right">gfx8.html</span>
+                <div class="preview-mockup" style="background: linear-gradient(180deg, #ffd573, #ff9c38); border: 1.5px solid #fff;">
+                    <div style="background: #26232b; color: #fff; font-size: 7px; padding: 2px 5px; border-radius: 99px; font-weight: 700;">🔍 Pencarian...</div>
+                    <div style="font-size: 11px; font-weight: 900; color: #fff; text-shadow: 1px 1px 0 #26232b; text-align: center;">3D TITLE</div>
+                    <div style="background: rgba(38,35,43,0.88); color: #fff; font-size: 7px; padding: 5px; border-radius: 6px;">Frosted Bio Card</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-row">
+                    <h2 class="card-title">Search Bar & Wave GFX</h2>
+                </div>
+                <p class="card-desc">Poster vertikal dengan bilah pencarian atas, tipografi nama 3D berlapis, galeri 3 foto bertumpuk, kartu biografi frosted glass, dan gelombang ganda.</p>
+                <div class="tag-list">
+                    <span class="tag">Teks 3D Berlapis</span>
+                    <span class="tag">Frosted Card</span>
+                    <span class="tag">5 Slot Foto</span>
+                </div>
+                <div class="open-btn">Buka Editor →</div>
+            </div>
+        </a>
 
-        <div class="field-group">
-          <label>Teks Vertikal Outline (Sisi Kanan)</label>
-          <input type="text" class="field-input" id="in-vertical-text" value="ELAINA" maxlength="10" />
-        </div>
-
-        <div class="field-group">
-          <label>Judul Kartu Atas (About)</label>
-          <input type="text" class="field-input" id="in-about-title" value="About" />
-        </div>
-
-        <div class="field-group">
-          <label>Deskripsi Kartu Atas</label>
-          <textarea class="field-textarea" id="in-about-desc">Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch</textarea>
-        </div>
-
-        <div class="field-group">
-          <label>Deskripsi Kartu Bio Bawah</label>
-          <textarea class="field-textarea" id="in-bottom-bio">Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch: The Journey of Elaina</textarea>
-        </div>
-
-        <div class="field-group">
-          <label>Judul Badge Kanan Bawah</label>
-          <input type="text" class="field-input" id="in-badge-title" value="CHARACTER" />
-        </div>
-
-        <div class="field-group">
-          <label>Subteks Badge Kanan Bawah</label>
-          <textarea class="field-textarea" id="in-badge-sub" style="min-height:46px;">The Ashen Witch who travels across the world recording her wondrous journeys</textarea>
-        </div>
-
-        <div class="field-group">
-          <label>Watermark / Credit Bawah</label>
-          <input type="text" class="field-input" id="in-credit-text" value="Edit By Kenzz" />
-        </div>
-      </div>
-
-      <!-- TAB 3: FOTO & RENDER -->
-      <div class="tab-content" id="tab-foto">
-        <label class="toggle-row">
-          <span>Auto Hapus Background Putih</span>
-          <input type="checkbox" id="chk-remove-bg" checked />
-        </label>
-
-        <div class="field-group">
-          <label>
-            <span>Toleransi Hapus Background</span>
-            <span id="val-bg-thresh">232</span>
-          </label>
-          <input type="range" id="rng-bg-thresh" min="190" max="252" value="232" />
-        </div>
-
-        <!-- Pengaturan Posisi & Zoom Foto Tengah (Foto 4) -->
-        <div class="photo-slot-card">
-          <div class="photo-slot-head">
-            <span>🎯 Atur Zoom & Posisi Foto Tengah (Foto 4)</span>
-          </div>
-          <div class="field-group">
-            <label><span>Zoom Karakter</span><span id="val-char-scale">1.06x</span></label>
-            <input type="range" id="rng-char-scale" min="0.7" max="1.6" step="0.02" value="1.06" />
-          </div>
-          <div class="field-group">
-            <label><span>Geser Atas / Bawah (Y)</span><span id="val-char-y">0px</span></label>
-            <input type="range" id="rng-char-y" min="-150" max="150" step="2" value="0" />
-          </div>
-          <div class="field-group">
-            <label><span>Geser Kiri / Kanan (X)</span><span id="val-char-x">0px</span></label>
-            <input type="range" id="rng-char-x" min="-120" max="120" step="2" value="0" />
-          </div>
+        <div class="empty-state" id="emptyState">
+            Tidak ada template yang cocok dengan kata kunci pencarianmu.
         </div>
 
-        <!-- 5 Slot Link / File Individu -->
-        <div id="individual-photo-slots"></div>
-      </div>
+    </main>
 
-      <!-- TAB 4: EFEK & DEKORASI -->
-      <div class="tab-content" id="tab-efek">
-        <div class="field-group">
-          <label>Gaya Font Judul Utama</label>
-          <select class="field-select" id="sel-font-style">
-            <option value="'Anton', sans-serif">Anton Bold (Default GFX)</option>
-            <option value="'Bebas Neue', sans-serif">Bebas Neue Tall</option>
-            <option value="'Fraunces', serif">Fraunces Serif Klasik</option>
-            <option value="'Poppins', sans-serif">Poppins ExtraBold Modern</option>
-          </select>
-        </div>
+    <footer class="footer">
+        <strong>gfx design anime</strong> — Koleksi Studio Editor Poster Anime Interaktif
+    </footer>
 
-        <label class="toggle-row">
-          <span>Efek Cahaya Bokeh & Rainbow Flare</span>
-          <input type="checkbox" class="deco-toggle" data-target=".deco-bokeh" checked />
-        </label>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.template-card');
+        const emptyState = document.getElementById('emptyState');
 
-        <label class="toggle-row">
-          <span>Lingkaran & Garis Arsir Diagonal</span>
-          <input type="checkbox" class="deco-toggle" data-target=".deco-stripes" checked />
-        </label>
+        let activeFilter = 'all';
 
-        <label class="toggle-row">
-          <span>Ikon Awan Putih & Stiker Silang (+)</span>
-          <input type="checkbox" class="deco-toggle" data-target=".deco-stickers" checked />
-        </label>
+        function applyFilters() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
 
-        <label class="toggle-row">
-          <span>Teks Vertikal Outline Kanan</span>
-          <input type="checkbox" class="deco-toggle" data-target=".deco-vertical" checked />
-        </label>
+            cards.forEach(card => {
+                const ratio = card.getAttribute('data-ratio');
+                const title = card.querySelector('.card-title').innerText.toLowerCase();
+                const desc = card.querySelector('.card-desc').innerText.toLowerCase();
+                const keywords = card.getAttribute('data-keywords').toLowerCase();
 
-        <label class="toggle-row">
-          <span>Galeri Mini & Palet Kotak Kiri</span>
-          <input type="checkbox" class="deco-toggle" data-target=".deco-gallery" checked />
-        </label>
-      </div>
+                const matchesRatio = activeFilter === 'all' || ratio === activeFilter;
+                const matchesSearch = !query || title.includes(query) || desc.includes(query) || keywords.includes(query);
 
-      <!-- Tombol Export & Reset -->
-      <div class="editor-actions">
-        <button class="btn-action btn-reset" id="btn-reset-all" type="button">↺ Reset</button>
-        <button class="btn-action btn-download" id="download-btn" type="button">⬇️ Download PNG (HD)</button>
-      </div>
-      <p class="status-banner" id="status-text">
-        Siap dikustomisasi! Ubah warna, teks, atau unggah 5 fotomu.
-      </p>
-    </aside>
-  </div>
-
-  <script>
-    /* =====================================================================
-       1. LINK FOTO DEFAULT (BISA DITEMPEL LANGSUNG DI KODE ATAU VIA UI)
-       ===================================================================== */
-    const FOTO_LINKS = {
-      foto1: "",
-      foto2: "",
-      foto3: "",
-      foto4: "", // Foto ke-4 -> Karakter Utama Tengah
-      foto5: ""  // Foto ke-5 -> Avatar Bulat Navbar
-    };
-
-    // Simpan raw image sebelum dihapus background agar slider toleransi bekerja real-time
-    const rawImages = { ...FOTO_LINKS };
-
-    /* =====================================================================
-       2. PRESET TEMA WARNA LENGKAP
-       ===================================================================== */
-    const THEME_PRESETS = {
-      blue: {
-        primary: "#1a66e5",
-        secondary: "#3b82f6",
-        dark: "#0b2863",
-        light: "#dbeafe",
-        bgTop: "#163d82",
-        bgBot: "#a6bce0",
-        fill3d: "#ffffff",
-        stroke3d: "#111318"
-      },
-      red: {
-        primary: "#e11d2a",
-        secondary: "#f43f5e",
-        dark: "#7f1019",
-        light: "#ffe4e6",
-        bgTop: "#88131d",
-        bgBot: "#d6a8ae",
-        fill3d: "#ffffff",
-        stroke3d: "#111318"
-      },
-      purple: {
-        primary: "#7c3aed",
-        secondary: "#a855f7",
-        dark: "#3b0764",
-        light: "#f3e8ff",
-        bgTop: "#4c1d95",
-        bgBot: "#c4b5fd",
-        fill3d: "#ffffff",
-        stroke3d: "#140b24"
-      },
-      pink: {
-        primary: "#db2777",
-        secondary: "#f472b6",
-        dark: "#831843",
-        light: "#fce7f3",
-        bgTop: "#9d174d",
-        bgBot: "#f5b8d5",
-        fill3d: "#ffffff",
-        stroke3d: "#1f0914"
-      },
-      emerald: {
-        primary: "#059669",
-        secondary: "#10b981",
-        dark: "#064e3b",
-        light: "#d1fae5",
-        bgTop: "#065f46",
-        bgBot: "#9fd6c2",
-        fill3d: "#ffffff",
-        stroke3d: "#071c16"
-      },
-      gold: {
-        primary: "#d97706",
-        secondary: "#f59e0b",
-        dark: "#78350f",
-        light: "#fef3c7",
-        bgTop: "#92400e",
-        bgBot: "#e6cba5",
-        fill3d: "#ffffff",
-        stroke3d: "#1c1207"
-      }
-    };
-
-    const rootStyle = document.documentElement.style;
-
-    function setCssColor(varName, inputId, hex) {
-      rootStyle.setProperty(varName, hex);
-      const el = document.getElementById(inputId);
-      if (el) el.value = hex;
-    }
-
-    function applyThemePreset(name) {
-      const t = THEME_PRESETS[name];
-      if (!t) return;
-      setCssColor("--c-primary", "pick-primary", t.primary);
-      setCssColor("--c-secondary", "pick-secondary", t.secondary);
-      setCssColor("--c-dark", "pick-dark", t.dark);
-      setCssColor("--c-light", "pick-light", t.light);
-      setCssColor("--c-bg-top", "pick-bg-top", t.bgTop);
-      setCssColor("--c-bg-bot", "pick-bg-bot", t.bgBot);
-      setCssColor("--c-3d-fill", "pick-3d-fill", t.fill3d);
-      setCssColor("--c-3d-stroke", "pick-3d-stroke", t.stroke3d);
-    }
-
-    // Bind Color Pickers
-    const colorBindings = [
-      ["pick-primary", "--c-primary"],
-      ["pick-secondary", "--c-secondary"],
-      ["pick-dark", "--c-dark"],
-      ["pick-light", "--c-light"],
-      ["pick-bg-top", "--c-bg-top"],
-      ["pick-bg-bot", "--c-bg-bot"],
-      ["pick-3d-fill", "--c-3d-fill"],
-      ["pick-3d-stroke", "--c-3d-stroke"]
-    ];
-
-    colorBindings.forEach(([id, cssVar]) => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        rootStyle.setProperty(cssVar, e.target.value);
-      });
-    });
-
-    /* =====================================================================
-       3. BINDING EDITOR TEKS REAL-TIME
-       ===================================================================== */
-    function bindTextInput(inputId, viewId, transformFn) {
-      const input = document.getElementById(inputId);
-      const view = document.getElementById(viewId);
-      input.addEventListener("input", () => {
-        const val = input.value;
-        if (transformFn) {
-          transformFn(view, val);
-        } else {
-          view.textContent = val;
-        }
-      });
-    }
-
-    bindTextInput("in-search-text", "view-search-text");
-    bindTextInput("in-3d-name", "view-3d-name");
-    bindTextInput("in-about-title", "view-about-title");
-    bindTextInput("in-about-desc", "view-about-desc");
-    bindTextInput("in-bottom-bio", "view-bottom-bio");
-    bindTextInput("in-badge-title", "view-badge-title");
-    bindTextInput("in-badge-sub", "view-badge-sub");
-    bindTextInput("in-credit-text", "view-credit-text");
-
-    bindTextInput("in-vertical-text", "view-vertical-text", (view, val) => {
-      const chars = val.toUpperCase().replace(/\s+/g, "").split("");
-      view.innerHTML = chars.map((ch) => `<span>${ch}</span>`).join("");
-    });
-
-    /* =====================================================================
-       4. PENGHAPUS BACKGROUND OTOMATIS (FLOOD-FILL + FEATHER)
-       ===================================================================== */
-    function hapusBackgroundPutih(imageSrc, threshold = 232) {
-      return new Promise((resolve) => {
-        if (!document.getElementById("chk-remove-bg").checked) {
-          resolve(imageSrc);
-          return;
-        }
-
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-
-        img.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            const w = img.naturalWidth || img.width;
-            const h = img.naturalHeight || img.height;
-            canvas.width = w;
-            canvas.height = h;
-
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const totalPixels = w * h;
-            const visited = new Uint8Array(totalPixels);
-            const isBg = new Uint8Array(totalPixels);
-
-            function isWhiteBgPixel(idx) {
-              const p = idx * 4;
-              const r = data[p];
-              const g = data[p + 1];
-              const b = data[p + 2];
-              const maxC = Math.max(r, g, b);
-              const minC = Math.min(r, g, b);
-              return r > threshold && g > threshold && b > threshold && (maxC - minC) < 24;
-            }
-
-            const queue = new Int32Array(totalPixels);
-            let head = 0;
-            let tail = 0;
-
-            for (let x = 0; x < w; x++) {
-              const topIdx = x;
-              const botIdx = (h - 1) * w + x;
-              if (!visited[topIdx] && isWhiteBgPixel(topIdx)) {
-                visited[topIdx] = 1; isBg[topIdx] = 1; queue[tail++] = topIdx;
-              }
-              if (!visited[botIdx] && isWhiteBgPixel(botIdx)) {
-                visited[botIdx] = 1; isBg[botIdx] = 1; queue[tail++] = botIdx;
-              }
-            }
-
-            for (let y = 0; y < h; y++) {
-              const leftIdx = y * w;
-              const rightIdx = y * w + (w - 1);
-              if (!visited[leftIdx] && isWhiteBgPixel(leftIdx)) {
-                visited[leftIdx] = 1; isBg[leftIdx] = 1; queue[tail++] = leftIdx;
-              }
-              if (!visited[rightIdx] && isWhiteBgPixel(rightIdx)) {
-                visited[rightIdx] = 1; isBg[rightIdx] = 1; queue[tail++] = rightIdx;
-              }
-            }
-
-            while (head < tail) {
-              const curr = queue[head++];
-              const cx = curr % w;
-              const cy = (curr - cx) / w;
-
-              if (cx > 0) {
-                const n = curr - 1;
-                if (!visited[n] && isWhiteBgPixel(n)) { visited[n] = 1; isBg[n] = 1; queue[tail++] = n; }
-              }
-              if (cx < w - 1) {
-                const n = curr + 1;
-                if (!visited[n] && isWhiteBgPixel(n)) { visited[n] = 1; isBg[n] = 1; queue[tail++] = n; }
-              }
-              if (cy > 0) {
-                const n = curr - w;
-                if (!visited[n] && isWhiteBgPixel(n)) { visited[n] = 1; isBg[n] = 1; queue[tail++] = n; }
-              }
-              if (cy < h - 1) {
-                const n = curr + w;
-                if (!visited[n] && isWhiteBgPixel(n)) { visited[n] = 1; isBg[n] = 1; queue[tail++] = n; }
-              }
-            }
-
-            for (let i = 0; i < totalPixels; i++) {
-              const p = i * 4;
-              if (isBg[i]) {
-                data[p + 3] = 0;
-              } else {
-                const x = i % w;
-                const y = (i - x) / w;
-                const touchesBg =
-                  (x > 0 && isBg[i - 1]) ||
-                  (x < w - 1 && isBg[i + 1]) ||
-                  (y > 0 && isBg[i - w]) ||
-                  (y < h - 1 && isBg[i + w]);
-
-                if (touchesBg) {
-                  const brightness = (data[p] + data[p + 1] + data[p + 2]) / 3;
-                  if (brightness > threshold - 22) {
-                    const alphaFactor = Math.max(0.15, 1 - (brightness - (threshold - 22)) / 42);
-                    data[p + 3] = Math.round(255 * alphaFactor);
-                  }
+                if (matchesRatio && matchesSearch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
                 }
-              }
-            }
+            });
 
-            ctx.putImageData(imgData, 0, 0);
-            resolve(canvas.toDataURL("image/png"));
-          } catch (err) {
-            resolve(imageSrc);
-          }
-        };
-
-        img.onerror = () => resolve(null);
-        img.src = imageSrc;
-      });
-    }
-
-    /* =====================================================================
-       5. RENDER & UPDATE KE-5 SLOT FOTO
-       ===================================================================== */
-    async function renderSingleSlot(slotKey, src) {
-      if (!src) return;
-      rawImages[slotKey] = src;
-
-      const urlInput = document.getElementById(`url-${slotKey}`);
-      if (urlInput && !src.startsWith("data:")) {
-        urlInput.value = src;
-      }
-
-      const threshold = parseInt(document.getElementById("rng-bg-thresh").value, 10);
-      const processed = await hapusBackgroundPutih(src, threshold);
-      if (!processed) return;
-
-      const container = document.getElementById(`slot-${slotKey.replace("foto", "foto-")}`);
-      if (slotKey === "foto4") {
-        container.innerHTML = `<img class="main-photo-render" id="main-render-img" src="${processed}" alt="Karakter Tengah" />`;
-        document.getElementById("bg-blur-slot").innerHTML = `<img src="${processed}" alt="Background Blur" />`;
-        updateMainCharTransform();
-      } else {
-        container.innerHTML = `<img src="${processed}" alt="${slotKey}" />`;
-      }
-    }
-
-    async function refreshAllPhotos() {
-      const statusEl = document.getElementById("status-text");
-      statusEl.textContent = "⏳ Memproses foto...";
-      for (const key of ["foto1", "foto2", "foto3", "foto4", "foto5"]) {
-        if (rawImages[key]) {
-          await renderSingleSlot(key, rawImages[key]);
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
         }
-      }
-      statusEl.textContent = "✅ Foto & pengaturan berhasil diperbarui!";
-    }
 
-    // Build 5 slot input URL + upload file di Tab Foto
-    const slotLabels = [
-      { key: "foto4", title: "Foto 4 — Karakter Utama (Tengah)" },
-      { key: "foto1", title: "Foto 1 — Galeri Kiri #1" },
-      { key: "foto2", title: "Foto 2 — Galeri Kiri #2" },
-      { key: "foto3", title: "Foto 3 — Galeri Kiri #3" },
-      { key: "foto5", title: "Foto 5 — Avatar Bulat Navbar" }
-    ];
-
-    const slotsContainer = document.getElementById("individual-photo-slots");
-    slotLabels.forEach(({ key, title }) => {
-      const card = document.createElement("div");
-      card.className = "photo-slot-card";
-      card.innerHTML = `
-        <div class="photo-slot-head"><span>${title}</span></div>
-        <div class="photo-slot-row">
-          <input type="text" class="field-input" id="url-${key}" placeholder="Tempel link gambar (https://...)" />
-          <label class="btn-mini" for="file-${key}">📁 File</label>
-          <input type="file" id="file-${key}" accept="image/*" hidden />
-        </div>
-      `;
-      slotsContainer.appendChild(card);
-
-      card.querySelector(`#url-${key}`).addEventListener("change", (e) => {
-        const val = e.target.value.trim();
-        if (val) renderSingleSlot(key, val);
-      });
-
-      card.querySelector(`#file-${key}`).addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => renderSingleSlot(key, ev.target.result);
-        reader.readAsDataURL(file);
-      });
-    });
-
-    // Batch Upload 5 Foto Sekaligus
-    document.getElementById("batch-upload").addEventListener("change", (e) => {
-      const files = Array.from(e.target.files).slice(0, 5);
-      if (!files.length) return;
-
-      Promise.all(
-        files.map(
-          (f) =>
-            new Promise((res) => {
-              const r = new FileReader();
-              r.onload = (ev) => res(ev.target.result);
-              r.readAsDataURL(f);
-            })
-        )
-      ).then(async (imgs) => {
-        rawImages.foto1 = imgs[0] || "";
-        rawImages.foto2 = imgs[1] || imgs[0] || "";
-        rawImages.foto3 = imgs[2] || imgs[0] || "";
-        rawImages.foto4 = imgs[3] || imgs[0] || ""; // Foto ke-4 ke tengah
-        rawImages.foto5 = imgs[4] || imgs[0] || "";
-        await refreshAllPhotos();
-      });
-    });
-
-    // Slider Hapus BG & Posisi Karakter Utama
-    document.getElementById("chk-remove-bg").addEventListener("change", refreshAllPhotos);
-    const rngThresh = document.getElementById("rng-bg-thresh");
-    rngThresh.addEventListener("input", () => {
-      document.getElementById("val-bg-thresh").textContent = rngThresh.value;
-    });
-    rngThresh.addEventListener("change", refreshAllPhotos);
-
-    function updateMainCharTransform() {
-      const img = document.getElementById("main-render-img");
-      if (!img) return;
-      const scale = document.getElementById("rng-char-scale").value;
-      const y = document.getElementById("rng-char-y").value;
-      const x = document.getElementById("rng-char-x").value;
-      document.getElementById("val-char-scale").textContent = `${scale}x`;
-      document.getElementById("val-char-y").textContent = `${y}px`;
-      document.getElementById("val-char-x").textContent = `${x}px`;
-      img.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-    }
-
-    ["rng-char-scale", "rng-char-y", "rng-char-x"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", updateMainCharTransform);
-    });
-
-    /* =====================================================================
-       6. TAB NAVIGASI, TOGGLE EFEK, FONT & DOWNLOAD PNG
-       ===================================================================== */
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.getElementById("sel-font-style").addEventListener("change", (e) => {
-      rootStyle.setProperty("--font-display", e.target.value);
-    });
-
-    document.querySelectorAll(".deco-toggle").forEach((chk) => {
-      chk.addEventListener("change", () => {
-        const targets = document.querySelectorAll(chk.dataset.target);
-        targets.forEach((el) => {
-          el.style.display = chk.checked ? "" : "none";
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.getAttribute('data-filter');
+                applyFilters();
+            });
         });
-      });
-    });
 
-    document.getElementById("btn-reset-all").addEventListener("click", () => {
-      applyThemePreset("blue");
-      document.getElementById("in-search-text").value = "Elaina";
-      document.getElementById("in-3d-name").value = "ELAINA";
-      document.getElementById("in-vertical-text").value = "ELAINA";
-      document.getElementById("in-about-title").value = "About";
-      document.getElementById("in-about-desc").value = "Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch";
-      document.getElementById("in-bottom-bio").value = "Elaina adalah protagonis perempuan pada anime Majo no Tabitabi / Wandering Witch: The Journey of Elaina";
-      document.getElementById("in-badge-title").value = "CHARACTER";
-      document.getElementById("in-badge-sub").value = "The Ashen Witch who travels across the world recording her wondrous journeys";
-      document.getElementById("in-credit-text").value = "Edit By Kenzz";
-
-      ["in-search-text", "in-3d-name", "in-vertical-text", "in-about-title", "in-about-desc", "in-bottom-bio", "in-badge-title", "in-badge-sub", "in-credit-text"]
-        .forEach((id) => document.getElementById(id).dispatchEvent(new Event("input")));
-
-      document.getElementById("rng-char-scale").value = 1.06;
-      document.getElementById("rng-char-y").value = 0;
-      document.getElementById("rng-char-x").value = 0;
-      updateMainCharTransform();
-    });
-
-    document.getElementById("download-btn").addEventListener("click", async () => {
-      const target = document.getElementById("gfx-capture-area");
-      const btn = document.getElementById("download-btn");
-      const prevTransform = target.style.transform;
-      target.style.transform = "none";
-
-      btn.textContent = "⏳ Rendering PNG...";
-      try {
-        if (window.html2canvas) {
-          const canvas = await html2canvas(target, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: null
-          });
-          const link = document.createElement("a");
-          const fileName = (document.getElementById("in-3d-name").value || "GFX").trim().replace(/\s+/g, "-");
-          link.download = `${fileName}-GFX-Kenzz.png`;
-          link.href = canvas.toDataURL("image/png");
-          link.click();
-        }
-      } finally {
-        target.style.transform = prevTransform;
-        btn.textContent = "⬇️ Download PNG (HD)";
-      }
-    });
-
-    // Muat foto dari FOTO_LINKS jika sudah diisi di dalam kode
-    window.addEventListener("DOMContentLoaded", refreshAllPhotos);
-  </script>
+        searchInput.addEventListener('input', applyFilters);
+    </script>
 </body>
 </html>
