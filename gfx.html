@@ -3,273 +3,1590 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HTML5 Canvas Interactive GFX</title>
+  <title>Elaina Cyber-Editorial GFX - Edit By Kenzz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
   <style>
+    :root {
+      --c-accent: #0ea5e9;
+      --c-accent-2: #38bdf8;
+      --c-deep: #071329;
+      --c-surface: #0d1f3d;
+      --c-bg-1: #0b1933;
+      --c-bg-2: #16376b;
+      --c-text-main: #ffffff;
+      --c-text-sub: #bae6fd;
+      --font-hero: 'Orbitron', sans-serif;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #0f1c33 0%, #060911 100%);
+      color: #f8fafc;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 48px;
+    }
+
+    .workspace {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 1140px;
+      width: 100%;
+    }
+
+    /* =========================================================
+       KANVAS UTAMA GFX (540 x 960 - RASIO 9:16)
+       ========================================================= */
+    .canvas-holder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .gfx-poster {
+      position: relative;
+      width: 540px;
+      height: 960px;
       overflow: hidden;
-      background: #05070f;
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #ffffff;
+      background: linear-gradient(165deg, var(--c-bg-1) 0%, var(--c-bg-2) 52%, var(--c-deep) 100%);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      user-select: none;
     }
 
-    canvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
+    @media (max-width: 575px) {
+      .gfx-poster {
+        transform-origin: top center;
+        transform: scale(calc((100vw - 32px) / 540));
+        margin-bottom: calc((960px * ((100vw - 32px) / 540)) - 960px);
+      }
     }
 
-    .hud {
-      position: fixed;
-      bottom: 24px;
+    /* 1. Background Grid, Halftone & Aura Blur */
+    .bg-grid-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .bg-halftone {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 55%, rgba(0,0,0,0.7) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 55%, rgba(0,0,0,0.7) 100%);
+      pointer-events: none;
+    }
+
+    .bg-aura-blur {
+      position: absolute;
+      inset: -30px;
+      z-index: 3;
+      filter: blur(24px) saturate(1.4);
+      opacity: 0.42;
+      transform: scale(1.15);
+      pointer-events: none;
+    }
+
+    .bg-aura-blur img,
+    .bg-aura-blur svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    /* Giant Watermark Teks di Belakang */
+    .bg-giant-word {
+      position: absolute;
+      top: 120px;
+      left: -18px;
+      z-index: 4;
+      font-family: 'Anton', sans-serif;
+      font-size: 175px;
+      line-height: 0.85;
+      letter-spacing: 6px;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.11);
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* 2. Lingkaran HUD / Magic Halo di Belakang Karakter */
+    .hud-ring-wrap {
+      position: absolute;
+      top: 128px;
       left: 50%;
       transform: translateX(-50%);
+      width: 410px;
+      height: 410px;
+      z-index: 5;
+      pointer-events: none;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      background: rgba(15, 20, 38, 0.65);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      z-index: 10;
+      justify-content: center;
     }
 
-    .hud button {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .hud-ring-glow {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--c-accent) 0%, transparent 70%);
+      opacity: 0.45;
+      filter: blur(18px);
     }
 
-    .hud button:hover,
-    .hud button.active {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.4);
+    .hud-ring-svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--c-accent-2);
     }
 
-    .hint {
-      position: fixed;
-      top: 20px;
+    /* Bingkai Arch Kaca di Belakang Karakter */
+    .center-arch-frame {
+      position: absolute;
+      top: 155px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.5);
+      width: 330px;
+      height: 540px;
+      z-index: 6;
+      border-radius: 170px 170px 18px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.06);
       pointer-events: none;
+    }
+
+    /* 3. Top Editorial Header Bar */
+    .editorial-header {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      right: 22px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px solid var(--c-accent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 4px;
+      background: rgba(7, 19, 41, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .header-tag-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .header-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--c-accent-2);
+      text-transform: uppercase;
+    }
+
+    .header-jp {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+
+    .header-pill-badge {
+      background: var(--c-accent);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px var(--c-accent);
+    }
+
+    /* 4. Stempel Avatar Bulat Kiri Atas (Foto ke-5) */
+    .emblem-stamp-box {
+      position: absolute;
+      top: 84px;
+      left: 22px;
+      width: 98px;
+      height: 98px;
+      z-index: 18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stamp-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stamp-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--c-accent-2);
+      background: var(--c-surface);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .stamp-avatar img,
+    .stamp-avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+    }
+
+    /* 5. Kartu Filmstrip / Polaroid Miring (Foto 1, 2, 3) */
+    .film-card {
+      position: absolute;
+      width: 84px;
+      background: #ffffff;
+      padding: 5px 5px 16px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      z-index: 17;
+      transition: transform 0.2s;
+    }
+
+    .film-card-img {
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(135deg, var(--c-surface), var(--c-accent));
+      overflow: hidden;
+    }
+
+    .film-card-img img,
+    .film-card-img svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+
+    .film-card-label {
+      position: absolute;
+      bottom: 2px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .film-1 {
+      top: 92px;
+      right: 22px;
+      transform: rotate(6deg);
+    }
+
+    .film-2 {
+      top: 204px;
+      right: 16px;
+      transform: rotate(-5deg);
+    }
+
+    .film-3 {
+      top: 316px;
+      right: 24px;
+      transform: rotate(4deg);
+    }
+
+    /* Strip Vertikal Koordinat di Sisi Kiri */
+    .left-coord-strip {
+      position: absolute;
+      top: 210px;
+      left: 20px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .coord-line {
+      width: 2px;
+      height: 76px;
+      background: linear-gradient(180deg, var(--c-accent-2), transparent);
+    }
+
+    .coord-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--c-text-sub);
+      opacity: 0.85;
+    }
+
+    .palette-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .palette-pills span {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1.5px solid #ffffff;
+    }
+
+    /* 6. Karakter Utama di Tengah (Foto ke-4) */
+    .hero-character-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-character-box {
+      width: 540px;
+      height: 850px;
+      margin-bottom: 34px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .hero-character-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    .hero-character-box img.main-photo-render {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 8%;
+      transform: translate(0px, 0px) scale(1.06);
+      transform-origin: top center;
+    }
+
+    /* 7. Tipografi Nama Berlapis (Split Offset Typography) */
+    .hero-title-block {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 238px;
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--c-accent);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      clip-path: polygon(0 0, 95% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-name-stack {
+      position: relative;
+      line-height: 0.92;
+    }
+
+    .hero-name-shadow {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-family: var(--font-hero);
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--c-accent-2);
+      opacity: 0.85;
+    }
+
+    .hero-name-front {
+      position: relative;
+      font-family: var(--font-hero);
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--c-text-main);
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 8. Dua Kartu Info Bawah (Bio Lore + Tech Spec Stats) */
+    .bottom-cards-grid {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 76px;
+      z-index: 19;
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 12px;
+    }
+
+    .glass-tech-card {
+      background: rgba(7, 19, 41, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 3.5px solid var(--c-accent);
+      border-radius: 8px;
+      padding: 11px 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--c-accent-2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card-bio-text {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #f1f5f9;
+    }
+
+    /* Stat Bars di Kartu Kanan */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .stat-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--c-accent), var(--c-accent-2));
+      border-radius: 2px;
+    }
+
+    /* 9. Footer Plate Bawah + Barcode + Edit By Kenzz */
+    .cyber-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      z-index: 22;
+      background: linear-gradient(90deg, var(--c-deep) 0%, var(--c-surface) 50%, var(--c-deep) 100%);
+      border-top: 2.5px solid var(--c-accent);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .barcode-bars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 24px;
+      opacity: 0.85;
+    }
+
+    .barcode-bars span {
+      display: block;
+      height: 100%;
+      background: #ffffff;
+    }
+
+    .credit-center-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--c-accent);
+      color: #ffffff;
+      padding: 5px 16px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.55);
+    }
+
+    .serial-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--c-accent-2);
+      letter-spacing: 1px;
+    }
+
+    /* Partikel Cahaya Melayang */
+    .spark-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px 3px var(--c-accent-2);
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       PANEL STUDIO EDITOR (KANAN / BAWAH)
+       ========================================================= */
+    .studio-panel {
+      flex: 1;
+      min-width: 320px;
+      max-width: 500px;
+      background: rgba(13, 21, 38, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .studio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .studio-top h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(6, 10, 19, 0.7);
+      padding: 5px;
+      border-radius: 11px;
+      margin-bottom: 15px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--c-accent);
+      color: #ffffff;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 670px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .inp, .txt, .sel {
+      width: 100%;
+      background: rgba(6, 10, 19, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .inp:focus, .txt:focus, .sel:focus {
+      border-color: var(--c-accent-2);
+    }
+
+    .txt {
+      min-height: 56px;
+      resize: vertical;
+    }
+
+    .preset-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(6, 10, 19, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: #ffffff;
+    }
+
+    .dot-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      flex-shrink: 0;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .picker-box {
+      background: rgba(6, 10, 19, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .picker-box input[type="color"] {
+      width: 32px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .slot-box {
+      background: rgba(6, 10, 19, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slot-box-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--c-accent-2);
+    }
+
+    .slot-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .btn-sm:hover {
+      background: var(--c-accent);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6, 10, 19, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--c-accent);
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--c-accent);
+    }
+
+    .studio-footer {
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-big {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-dl {
+      background: var(--c-accent);
+      color: #ffffff;
+    }
+
+    .btn-rst {
+      flex: 0.45;
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+
+    .info-status {
+      margin-top: 9px;
+      font-size: 11px;
+      color: var(--c-accent-2);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="hint">Gerakkan kursor untuk menarik partikel &bull; Klik untuk ledakan energi</div>
-  <canvas id="gfxCanvas"></canvas>
 
-  <div class="hud">
-    <button class="active" data-theme="cyber">Neon Cyber</button>
-    <button data-theme="plasma">Sunset Plasma</button>
-    <button data-theme="matrix">Emerald Pulse</button>
+  <!-- FALLBACK VECTOR ELAINA -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="hair-silv" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8faff" />
+        <stop offset="55%" stop-color="#dfe6f7" />
+        <stop offset="100%" stop-color="#a2b0d8" />
+      </linearGradient>
+      <linearGradient id="skin-tone" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4ee" />
+        <stop offset="100%" stop-color="#f5c6b3" />
+      </linearGradient>
+      <linearGradient id="iris-purple" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#1e1b4b" />
+        <stop offset="55%" stop-color="#4f46e5" />
+        <stop offset="100%" stop-color="#38bdf8" />
+      </linearGradient>
+      <g id="elaina-vector-default">
+        <path d="M170,200 C125,270 115,415 138,575 C150,645 175,715 210,770 L330,770 C365,715 390,645 402,575 C425,415 415,270 370,200 Z" fill="url(#hair-silv)" />
+        <path d="M92,222 C135,172 395,155 445,205 C462,222 425,255 270,262 C115,268 72,244 92,222 Z" fill="#121629" />
+        <path d="M178,192 C192,115 235,52 292,26 C305,20 314,32 304,48 C288,75 318,125 358,182 Z" fill="#232b47" />
+        <path d="M180,184 Q268,168 356,178 L361,195 Q268,185 176,201 Z" fill="var(--c-accent)" />
+        <path d="M168,425 C195,392 230,386 268,388 C312,390 355,405 385,442 C412,475 422,565 415,785 L155,785 Z" fill="url(#skin-tone)" />
+        <path d="M148,468 C195,495 295,495 398,452 C418,525 424,655 418,795 L152,795 Z" fill="#ffffff" stroke="#b8c9eb" stroke-width="2" />
+        <path d="M196,238 C196,192 334,192 334,238 C334,295 312,338 262,352 C214,338 196,295 196,238 Z" fill="url(#skin-tone)" />
+        <ellipse cx="229" cy="284" rx="13" ry="15" fill="url(#iris-purple)" />
+        <circle cx="224" cy="278" r="4.5" fill="#ffffff" />
+        <ellipse cx="295" cy="284" rx="13" ry="15" fill="url(#iris-purple)" />
+        <circle cx="290" cy="278" r="4.5" fill="#ffffff" />
+        <path d="M248,321 Q260,330 272,320" fill="none" stroke="#c97a6b" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M174,216 C168,275 174,355 194,425 C202,360 198,295 206,252 L218,284 C222,256 226,238 234,226 L246,278 C252,252 256,232 264,222 L276,280 C282,252 286,234 294,226 L308,276 C314,252 318,236 322,228 C328,278 326,352 316,422 C345,355 356,272 348,214 C315,186 210,186 174,216 Z" fill="url(#hair-silv)" stroke="#9aa6cf" stroke-width="1.5" />
+      </g>
+    </defs>
+  </svg>
+
+  <div class="workspace">
+    <!-- =========================================================
+         KANVAS POSTER GFX
+         ========================================================= -->
+    <div class="canvas-holder">
+      <div class="gfx-poster" id="gfx-capture-area">
+
+        <!-- 1. Background Grid, Halftone, Aura & Watermark -->
+        <div class="bg-grid-pattern layer-grid"></div>
+        <div class="bg-halftone layer-grid"></div>
+        <div class="bg-aura-blur" id="bg-blur-slot">
+          <svg viewBox="100 120 340 540" preserveAspectRatio="xMidYMid slice">
+            <use href="#elaina-vector-default" />
+          </svg>
+        </div>
+        <div class="bg-giant-word" id="view-bg-word">WITCH</div>
+
+        <!-- 2. HUD Ring & Arch di Belakang Karakter -->
+        <div class="hud-ring-wrap layer-hud">
+          <div class="hud-ring-glow"></div>
+          <svg class="hud-ring-svg" viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="185" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.7" />
+            <circle cx="200" cy="200" r="162" stroke-width="3" stroke-dasharray="95 25 18 25" />
+            <circle cx="200" cy="200" r="136" stroke-width="1" opacity="0.55" />
+            <line x1="200" y1="4" x2="200" y2="28" stroke-width="2.5" />
+            <line x1="200" y1="372" x2="200" y2="396" stroke-width="2.5" />
+            <line x1="4" y1="200" x2="28" y2="200" stroke-width="2.5" />
+            <line x1="372" y1="200" x2="396" y2="200" stroke-width="2.5" />
+          </svg>
+        </div>
+        <div class="center-arch-frame layer-hud"></div>
+
+        <!-- 3. Top Editorial Bar -->
+        <header class="editorial-header">
+          <div class="header-tag-left">
+            <span class="header-code" id="view-top-code">ARCHIVE // NO. 04</span>
+            <span class="header-jp" id="view-top-jp">魔女の旅々 • THE ASHEN WITCH</span>
+          </div>
+          <div class="header-pill-badge" id="view-top-badge">VERIFIED</div>
+        </header>
+
+        <!-- 4. Stempel Bulat Kiri Atas (Foto 5) -->
+        <div class="emblem-stamp-box layer-stamp">
+          <svg class="stamp-ring-svg" viewBox="0 0 100 100">
+            <defs>
+              <path id="circlePath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="rgba(7,19,41,0.65)" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+            <text fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="7.6" font-weight="800" letter-spacing="1.8">
+              <textPath href="#circlePath" startOffset="0%">★ WANDERING WITCH ★ ELAINA</textPath>
+            </text>
+          </svg>
+          <div class="stamp-avatar" id="slot-foto-5">
+            <svg viewBox="165 180 195 195">
+              <use href="#elaina-vector-default" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 5. Strip Koordinat & Swatch Kiri -->
+        <div class="left-coord-strip layer-hud">
+          <div class="palette-pills">
+            <span style="background: var(--c-accent);"></span>
+            <span style="background: var(--c-accent-2);"></span>
+            <span style="background: #ffffff;"></span>
+          </div>
+          <div class="coord-line"></div>
+          <span class="coord-text">35.6762° N // 139.6503° E</span>
+        </div>
+
+        <!-- 6. Kartu Filmstrip Polaroid Kanan (Foto 1, 2, 3) -->
+        <div class="film-card film-1 layer-polaroids">
+          <div class="film-card-img" id="slot-foto-1">
+            <svg viewBox="175 190 175 175">
+              <use href="#elaina-vector-default" />
+            </svg>
+          </div>
+          <div class="film-card-label"><span>FRM-01</span><span>★</span></div>
+        </div>
+
+        <div class="film-card film-2 layer-polaroids">
+          <div class="film-card-img" id="slot-foto-2">
+            <svg viewBox="155 160 215 215">
+              <use href="#elaina-vector-default" />
+            </svg>
+          </div>
+          <div class="film-card-label"><span>FRM-02</span><span>★</span></div>
+        </div>
+
+        <div class="film-card film-3 layer-polaroids">
+          <div class="film-card-img" id="slot-foto-3">
+            <svg viewBox="145 215 235 235">
+              <use href="#elaina-vector-default" />
+            </svg>
+          </div>
+          <div class="film-card-label"><span>FRM-03</span><span>★</span></div>
+        </div>
+
+        <!-- Partikel Cahaya -->
+        <div class="spark-dot layer-sparks" style="width:6px; height:6px; top:190px; left:135px;"></div>
+        <div class="spark-dot layer-sparks" style="width:4px; height:4px; top:360px; left:88px;"></div>
+        <div class="spark-dot layer-sparks" style="width:7px; height:7px; top:455px; right:62px;"></div>
+        <div class="spark-dot layer-sparks" style="width:5px; height:5px; bottom:330px; left:68px;"></div>
+
+        <!-- 7. Karakter Utama Tengah (Foto ke-4) -->
+        <main class="hero-character-stage">
+          <div class="hero-character-box" id="slot-foto-4">
+            <svg viewBox="75 15 390 780">
+              <use href="#elaina-vector-default" />
+            </svg>
+          </div>
+        </main>
+
+        <!-- 8. Tipografi Nama Berlapis Offset -->
+        <section class="hero-title-block">
+          <div class="hero-kicker" id="view-kicker">CHARACTER PROFILE // 04</div>
+          <div class="hero-name-stack">
+            <div class="hero-name-shadow" id="view-hero-shadow">ELAINA</div>
+            <h1 class="hero-name-front" id="view-hero-front">ELAINA</h1>
+          </div>
+        </section>
+
+        <!-- 9. Dua Kartu Info Bawah (Bio + Stats) -->
+        <section class="bottom-cards-grid">
+          <div class="glass-tech-card">
+            <div class="card-mini-header">
+              <span id="view-bio-title">BIOGRAPHY</span>
+              <span>[DATA]</span>
+            </div>
+            <p class="card-bio-text" id="view-bio-desc">
+              Elaina adalah penyihir muda berbakat dalam anime Majo no Tabitabi yang berkelana melintasi berbagai negeri untuk mencatat kisah perjalanannya.
+            </p>
+          </div>
+
+          <div class="glass-tech-card">
+            <div class="card-mini-header">
+              <span id="view-stat-title">ATTRIBUTES</span>
+              <span>S-RANK</span>
+            </div>
+            <div class="stat-list">
+              <div class="stat-row">
+                <div class="stat-label-row"><span id="view-st1-lbl">MAGIC</span><span>98%</span></div>
+                <div class="stat-track"><div class="stat-fill" style="width: 98%;"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label-row"><span id="view-st2-lbl">TRAVEL</span><span>95%</span></div>
+                <div class="stat-track"><div class="stat-fill" style="width: 95%;"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-label-row"><span id="view-st3-lbl">CHARM</span><span>100%</span></div>
+                <div class="stat-track"><div class="stat-fill" style="width: 100%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Cyber Footer + Barcode + Edit By Kenzz -->
+        <footer class="cyber-footer">
+          <div class="barcode-bars" aria-hidden="true">
+            <span style="width:3px"></span><span style="width:1px"></span><span style="width:4px"></span>
+            <span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span>
+            <span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span>
+            <span style="width:2px"></span>
+          </div>
+
+          <div class="credit-center-badge">
+            <span>✦</span>
+            <span id="view-credit">Edit By Kenzz</span>
+            <span>✦</span>
+          </div>
+
+          <span class="serial-tag" id="view-serial">KNZ-2026</span>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL STUDIO CUSTOMIZER
+         ========================================================= -->
+    <aside class="studio-panel">
+      <div class="studio-top">
+        <h2>⚡ Cyber GFX Studio</h2>
+        <label class="btn-sm" for="batch-upload">📂 Pilih 5 Foto</label>
+        <input type="file" id="batch-upload" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="pane-color">🎨 Warna</button>
+        <button class="tab-btn" data-tab="pane-text">✏️ Teks</button>
+        <button class="tab-btn" data-tab="pane-photo">🖼️ Foto</button>
+        <button class="tab-btn" data-tab="pane-fx">✨ Efek</button>
+      </div>
+
+      <!-- TAB WARNA -->
+      <div class="tab-pane active" id="pane-color">
+        <div class="field">
+          <label>Preset Warna Cepat</label>
+          <div class="preset-wrap">
+            <button class="preset-btn" type="button" onclick="setPreset('cyan')">
+              <span class="dot-swatch" style="background:#0ea5e9"></span>Cyber Blue
+            </button>
+            <button class="preset-btn" type="button" onclick="setPreset('crimson')">
+              <span class="dot-swatch" style="background:#f43f5e"></span>Crimson Red
+            </button>
+            <button class="preset-btn" type="button" onclick="setPreset('violet')">
+              <span class="dot-swatch" style="background:#8b5cf6"></span>Neon Violet
+            </button>
+            <button class="preset-btn" type="button" onclick="setPreset('sakura')">
+              <span class="dot-swatch" style="background:#ec4899"></span>Sakura Pink
+            </button>
+            <button class="preset-btn" type="button" onclick="setPreset('lime')">
+              <span class="dot-swatch" style="background:#10b981"></span>Cyber Emerald
+            </button>
+            <button class="preset-btn" type="button" onclick="setPreset('gold')">
+              <span class="dot-swatch" style="background:#f59e0b"></span>Gold Noir
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Atur Setiap Warna</label>
+          <div class="picker-grid">
+            <div class="picker-box">
+              <span>Aksen Utama</span>
+              <input type="color" id="c-accent" value="#0ea5e9" />
+            </div>
+            <div class="picker-box">
+              <span>Glow / Neon</span>
+              <input type="color" id="c-accent-2" value="#38bdf8" />
+            </div>
+            <div class="picker-box">
+              <span>BG Atas</span>
+              <input type="color" id="c-bg-1" value="#0b1933" />
+            </div>
+            <div class="picker-box">
+              <span>BG Tengah</span>
+              <input type="color" id="c-bg-2" value="#16376b" />
+            </div>
+            <div class="picker-box">
+              <span>Footer Gelap</span>
+              <input type="color" id="c-deep" value="#071329" />
+            </div>
+            <div class="picker-box">
+              <span>Teks Nama</span>
+              <input type="color" id="c-text-main" value="#ffffff" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB TEKS -->
+      <div class="tab-pane" id="pane-text">
+        <div class="field">
+          <label>Nama Karakter Utama</label>
+          <input type="text" class="inp" id="in-hero-name" value="ELAINA" />
+        </div>
+        <div class="field">
+          <label>Kicker Label (Atas Nama)</label>
+          <input type="text" class="inp" id="in-kicker" value="CHARACTER PROFILE // 04" />
+        </div>
+        <div class="field">
+          <label>Watermark Besar di Belakang</label>
+          <input type="text" class="inp" id="in-bg-word" value="WITCH" />
+        </div>
+        <div class="field">
+          <label>Kode Header Kiri Atas</label>
+          <input type="text" class="inp" id="in-top-code" value="ARCHIVE // NO. 04" />
+        </div>
+        <div class="field">
+          <label>Subjudul Jepang / Anime</label>
+          <input type="text" class="inp" id="in-top-jp" value="魔女の旅々 • THE ASHEN WITCH" />
+        </div>
+        <div class="field">
+          <label>Deskripsi Biografi (Kartu Kiri)</label>
+          <textarea class="txt" id="in-bio-desc">Elaina adalah penyihir muda berbakat dalam anime Majo no Tabitabi yang berkelana melintasi berbagai negeri untuk mencatat kisah perjalanannya.</textarea>
+        </div>
+        <div class="field">
+          <label>Credit / Watermark Bawah</label>
+          <input type="text" class="inp" id="in-credit" value="Edit By Kenzz" />
+        </div>
+      </div>
+
+      <!-- TAB FOTO -->
+      <div class="tab-pane" id="pane-photo">
+        <label class="switch-row">
+          <span>Auto Hapus Background Putih</span>
+          <input type="checkbox" id="chk-rm-bg" checked />
+        </label>
+
+        <div class="field">
+          <label><span>Toleransi Hapus Background</span><span id="lbl-thresh">232</span></label>
+          <input type="range" id="rng-thresh" min="190" max="252" value="232" />
+        </div>
+
+        <div class="slot-box">
+          <div class="slot-box-title">🎯 Posisi & Zoom Karakter Tengah (Foto 4)</div>
+          <div class="field">
+            <label><span>Zoom</span><span id="lbl-scale">1.06x</span></label>
+            <input type="range" id="rng-scale" min="0.7" max="1.6" step="0.02" value="1.06" />
+          </div>
+          <div class="field">
+            <label><span>Geser Atas / Bawah</span><span id="lbl-y">0px</span></label>
+            <input type="range" id="rng-y" min="-150" max="150" step="2" value="0" />
+          </div>
+          <div class="field">
+            <label><span>Geser Kiri / Kanan</span><span id="lbl-x">0px</span></label>
+            <input type="range" id="rng-x" min="-120" max="120" step="2" value="0" />
+          </div>
+        </div>
+
+        <div id="photo-slots-list"></div>
+      </div>
+
+      <!-- TAB EFEK -->
+      <div class="tab-pane" id="pane-fx">
+        <div class="field">
+          <label>Font Nama Karakter</label>
+          <select class="sel" id="sel-hero-font">
+            <option value="'Orbitron', sans-serif">Orbitron Cyber (Default)</option>
+            <option value="'Anton', sans-serif">Anton Impact Bold</option>
+            <option value="'Bebas Neue', sans-serif">Bebas Neue Tall</option>
+            <option value="'Cinzel', serif">Cinzel Fantasy Serif</option>
+          </select>
+        </div>
+
+        <label class="switch-row">
+          <span>Lingkaran HUD & Bingkai Arch</span>
+          <input type="checkbox" class="fx-toggle" data-target=".layer-hud" checked />
+        </label>
+
+        <label class="switch-row">
+          <span>3 Kartu Filmstrip Polaroid (Kanan)</span>
+          <input type="checkbox" class="fx-toggle" data-target=".layer-polaroids" checked />
+        </label>
+
+        <label class="switch-row">
+          <span>Stempel Bulat Avatar (Kiri Atas)</span>
+          <input type="checkbox" class="fx-toggle" data-target=".layer-stamp" checked />
+        </label>
+
+        <label class="switch-row">
+          <span>Grid & Pola Halftone Background</span>
+          <input type="checkbox" class="fx-toggle" data-target=".layer-grid" checked />
+        </label>
+
+        <label class="switch-row">
+          <span>Partikel Cahaya Melayang</span>
+          <input type="checkbox" class="fx-toggle" data-target=".layer-sparks" checked />
+        </label>
+      </div>
+
+      <div class="studio-footer">
+        <button class="btn-big btn-rst" id="btn-reset" type="button">↺ Reset</button>
+        <button class="btn-big btn-dl" id="btn-download" type="button">⬇️ Download PNG (HD)</button>
+      </div>
+      <p class="info-status" id="status-msg">Pilih 5 foto sekaligus atau tempel link di Tab Foto.</p>
+    </aside>
   </div>
 
   <script>
-    const canvas = document.getElementById("gfxCanvas");
-    const ctx = canvas.getContext("2d");
+    const rawPhotos = { foto1: "", foto2: "", foto3: "", foto4: "", foto5: "" };
+    const root = document.documentElement.style;
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const themes = {
-      cyber: {
-        bg: "rgba(5, 7, 15, 0.22)",
-        primary: "#00f5d4",
-        secondary: "#7b2cbf",
-        accent: "#3a86ff"
-      },
-      plasma: {
-        bg: "rgba(14, 5, 16, 0.22)",
-        primary: "#ff006e",
-        secondary: "#ffbe0b",
-        accent: "#fb5607"
-      },
-      matrix: {
-        bg: "rgba(4, 14, 10, 0.22)",
-        primary: "#00ff87",
-        secondary: "#00b4d8",
-        accent: "#60efff"
-      }
+    /* =========================================================
+       1. PRESET WARNA & COLOR PICKER
+       ========================================================= */
+    const PRESETS = {
+      cyan:    { accent: "#0ea5e9", accent2: "#38bdf8", bg1: "#0b1933", bg2: "#16376b", deep: "#071329", text: "#ffffff" },
+      crimson: { accent: "#e11d48", accent2: "#fb7185", bg1: "#240812", bg2: "#571227", deep: "#14040a", text: "#ffffff" },
+      violet:  { accent: "#8b5cf6", accent2: "#c084fc", bg1: "#190c33", bg2: "#3b1c73", deep: "#0e061f", text: "#ffffff" },
+      sakura:  { accent: "#ec4899", accent2: "#f9a8d4", bg1: "#290d1e", bg2: "#661d48", deep: "#170610", text: "#ffffff" },
+      lime:    { accent: "#10b981", accent2: "#34d399", bg1: "#062119", bg2: "#0f4d3b", deep: "#03120d", text: "#ffffff" },
+      gold:    { accent: "#d97706", accent2: "#fbbf24", bg1: "#1c1408", bg2: "#473211", deep: "#0f0a03", text: "#ffffff" }
     };
 
-    let currentTheme = themes.cyber;
-    let tick = 0;
+    function applyColor(id, cssVar, hex) {
+      root.setProperty(cssVar, hex);
+      const el = document.getElementById(id);
+      if (el) el.value = hex;
+    }
 
-    const pointer = { x: width / 2, y: height / 2, active: false };
+    function setPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      applyColor("c-accent", "--c-accent", p.accent);
+      applyColor("c-accent-2", "--c-accent-2", p.accent2);
+      applyColor("c-bg-1", "--c-bg-1", p.bg1);
+      applyColor("c-bg-2", "--c-bg-2", p.bg2);
+      applyColor("c-deep", "--c-deep", p.deep);
+      applyColor("c-text-main", "--c-text-main", p.text);
+    }
 
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
-    });
-
-    window.addEventListener("mouseleave", () => {
-      pointer.active = false;
-    });
-
-    window.addEventListener("click", (e) => {
-      for (let i = 0; i < 24; i++) {
-        const angle = (Math.PI * 2 * i) / 24;
-        const speed = 2 + Math.random() * 4;
-        particles.push(
-          new Particle(
-            e.clientX,
-            e.clientY,
-            Math.cos(angle) * speed,
-            Math.sin(angle) * speed,
-            true
-          )
-        );
-      }
-    });
-
-    document.querySelectorAll(".hud button").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.querySelectorAll(".hud button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTheme = themes[btn.dataset.theme];
+    [
+      ["c-accent", "--c-accent"],
+      ["c-accent-2", "--c-accent-2"],
+      ["c-bg-1", "--c-bg-1"],
+      ["c-bg-2", "--c-bg-2"],
+      ["c-deep", "--c-deep"],
+      ["c-text-main", "--c-text-main"]
+    ].forEach(([id, cssVar]) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        root.setProperty(cssVar, e.target.value);
       });
     });
 
-    class Particle {
-      constructor(x, y, vx, vy, isBurst = false) {
-        this.x = x ?? Math.random() * width;
-        this.y = y ?? Math.random() * height;
-        this.vx = vx ?? (Math.random() - 0.5) * 1.2;
-        this.vy = vy ?? (Math.random() - 0.5) * 1.2;
-        this.radius = isBurst ? 2.8 : 1.5 + Math.random() * 2;
-        this.isBurst = isBurst;
-        this.life = isBurst ? 70 : Infinity;
-      }
+    /* =========================================================
+       2. LIVE TEXT BINDINGS
+       ========================================================= */
+    document.getElementById("in-hero-name").addEventListener("input", (e) => {
+      const v = e.target.value;
+      document.getElementById("view-hero-front").textContent = v;
+      document.getElementById("view-hero-shadow").textContent = v;
+    });
 
-      update() {
-        if (pointer.active && !this.isBurst) {
-          const dx = pointer.x - this.x;
-          const dy = pointer.y - this.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 180 && dist > 1) {
-            this.vx += (dx / dist) * 0.04;
-            this.vy += (dy / dist) * 0.04;
+    [
+      ["in-kicker", "view-kicker"],
+      ["in-bg-word", "view-bg-word"],
+      ["in-top-code", "view-top-code"],
+      ["in-top-jp", "view-top-jp"],
+      ["in-bio-desc", "view-bio-desc"],
+      ["in-credit", "view-credit"]
+    ].forEach(([inId, viewId]) => {
+      document.getElementById(inId).addEventListener("input", (e) => {
+        document.getElementById(viewId).textContent = e.target.value;
+      });
+    });
+
+    /* =========================================================
+       3. AUTO HAPUS BACKGROUND PUTIH
+       ========================================================= */
+    function removeWhiteBg(src, threshold = 232) {
+      return new Promise((resolve) => {
+        if (!document.getElementById("chk-rm-bg").checked) {
+          resolve(src);
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            const total = w * h;
+            const vis = new Uint8Array(total);
+            const bg = new Uint8Array(total);
+
+            const isWhite = (idx) => {
+              const p = idx * 4;
+              const r = d[p], g = d[p + 1], b = d[p + 2];
+              return r > threshold && g > threshold && b > threshold && (Math.max(r, g, b) - Math.min(r, g, b)) < 24;
+            };
+
+            const q = new Int32Array(total);
+            let head = 0, tail = 0;
+
+            for (let x = 0; x < w; x++) {
+              const t = x, b = (h - 1) * w + x;
+              if (!vis[t] && isWhite(t)) { vis[t] = 1; bg[t] = 1; q[tail++] = t; }
+              if (!vis[b] && isWhite(b)) { vis[b] = 1; bg[b] = 1; q[tail++] = b; }
+            }
+            for (let y = 0; y < h; y++) {
+              const l = y * w, r = y * w + (w - 1);
+              if (!vis[l] && isWhite(l)) { vis[l] = 1; bg[l] = 1; q[tail++] = l; }
+              if (!vis[r] && isWhite(r)) { vis[r] = 1; bg[r] = 1; q[tail++] = r; }
+            }
+
+            while (head < tail) {
+              const cur = q[head++];
+              const cx = cur % w, cy = (cur - cx) / w;
+              if (cx > 0 && !vis[cur - 1] && isWhite(cur - 1)) { vis[cur - 1] = 1; bg[cur - 1] = 1; q[tail++] = cur - 1; }
+              if (cx < w - 1 && !vis[cur + 1] && isWhite(cur + 1)) { vis[cur + 1] = 1; bg[cur + 1] = 1; q[tail++] = cur + 1; }
+              if (cy > 0 && !vis[cur - w] && isWhite(cur - w)) { vis[cur - w] = 1; bg[cur - w] = 1; q[tail++] = cur - w; }
+              if (cy < h - 1 && !vis[cur + w] && isWhite(cur + w)) { vis[cur + w] = 1; bg[cur + w] = 1; q[tail++] = cur + w; }
+            }
+
+            for (let i = 0; i < total; i++) {
+              const p = i * 4;
+              if (bg[i]) {
+                d[p + 3] = 0;
+              } else {
+                const x = i % w, y = (i - x) / w;
+                const edge = (x > 0 && bg[i - 1]) || (x < w - 1 && bg[i + 1]) || (y > 0 && bg[i - w]) || (y < h - 1 && bg[i + w]);
+                if (edge) {
+                  const avg = (d[p] + d[p + 1] + d[p + 2]) / 3;
+                  if (avg > threshold - 22) {
+                    d[p + 3] = Math.round(255 * Math.max(0.15, 1 - (avg - (threshold - 22)) / 42));
+                  }
+                }
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            resolve(c.toDataURL("image/png"));
+          } catch (e) {
+            resolve(src);
           }
-        }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
 
-        this.vx *= 0.99;
-        this.vy *= 0.99;
-        this.x += this.vx;
-        this.y += this.vy;
+    /* =========================================================
+       4. SLOT FOTO & UPLOAD
+       ========================================================= */
+    async function applySlot(key, src) {
+      if (!src) return;
+      rawPhotos[key] = src;
+      const thresh = parseInt(document.getElementById("rng-thresh").value, 10);
+      const cleanPng = await removeWhiteBg(src, thresh);
+      if (!cleanPng) return;
 
-        if (!this.isBurst) {
-          if (this.x < 0 || this.x > width) this.vx *= -1;
-          if (this.y < 0 || this.y > height) this.vy *= -1;
-        } else {
-          this.life--;
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.isBurst ? currentTheme.accent : currentTheme.primary;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = currentTheme.primary;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+      const target = document.getElementById(`slot-${key.replace("foto", "foto-")}`);
+      if (key === "foto4") {
+        target.innerHTML = `<img class="main-photo-render" id="main-char-img" src="${cleanPng}" alt="Main" />`;
+        document.getElementById("bg-blur-slot").innerHTML = `<img src="${cleanPng}" alt="Aura" />`;
+        applyCharTransform();
+      } else {
+        target.innerHTML = `<img src="${cleanPng}" alt="${key}" />`;
       }
     }
 
-    const particles = Array.from({ length: 75 }, () => new Particle());
-
-    function drawWaves() {
-      const waveCount = 3;
-      for (let w = 0; w < waveCount; w++) {
-        ctx.beginPath();
-        const gradient = ctx.createLinearGradient(0, 0, width, 0);
-        gradient.addColorStop(0, currentTheme.secondary);
-        gradient.addColorStop(0.5, currentTheme.primary);
-        gradient.addColorStop(1, currentTheme.accent);
-
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 2;
-        ctx.globalAlpha = 0.45 - w * 0.1;
-
-        for (let x = 0; x <= width; x += 12) {
-          const y =
-            height * 0.5 +
-            Math.sin(x * 0.004 + tick * 0.03 + w * 1.4) * (70 + w * 25) +
-            Math.cos(x * 0.009 - tick * 0.02) * 30;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+    async function refreshPhotos() {
+      for (const k of ["foto1", "foto2", "foto3", "foto4", "foto5"]) {
+        if (rawPhotos[k]) await applySlot(k, rawPhotos[k]);
       }
-      ctx.globalAlpha = 1;
+      document.getElementById("status-msg").textContent = "✅ Semua foto berhasil diperbarui!";
     }
 
-    function drawConnections() {
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.strokeStyle = currentTheme.primary;
-            ctx.globalAlpha = (1 - dist / 120) * 0.35;
-            ctx.lineWidth = 1;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
-      ctx.globalAlpha = 1;
+    // Build 5 input slot di Tab Foto
+    const slotMeta = [
+      { key: "foto4", name: "Foto 4 — Karakter Utama (Tengah)" },
+      { key: "foto1", name: "Foto 1 — Polaroid Kanan #1" },
+      { key: "foto2", name: "Foto 2 — Polaroid Kanan #2" },
+      { key: "foto3", name: "Foto 3 — Polaroid Kanan #3" },
+      { key: "foto5", name: "Foto 5 — Stempel Bulat Kiri Atas" }
+    ];
+
+    const listEl = document.getElementById("photo-slots-list");
+    slotMeta.forEach(({ key, name }) => {
+      const box = document.createElement("div");
+      box.className = "slot-box";
+      box.innerHTML = `
+        <div class="slot-box-title">${name}</div>
+        <div class="slot-row">
+          <input type="text" class="inp" id="link-${key}" placeholder="Tempel URL gambar..." />
+          <label class="btn-sm" for="up-${key}">📁 File</label>
+          <input type="file" id="up-${key}" accept="image/*" hidden />
+        </div>
+      `;
+      listEl.appendChild(box);
+
+      box.querySelector(`#link-${key}`).addEventListener("change", (e) => {
+        if (e.target.value.trim()) applySlot(key, e.target.value.trim());
+      });
+      box.querySelector(`#up-${key}`).addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => applySlot(key, ev.target.result);
+        r.readAsDataURL(f);
+      });
+    });
+
+    document.getElementById("batch-upload").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 5);
+      if (!files.length) return;
+      Promise.all(files.map((f) => new Promise((res) => {
+        const r = new FileReader();
+        r.onload = (ev) => res(ev.target.result);
+        r.readAsDataURL(f);
+      }))).then(async (arr) => {
+        rawPhotos.foto1 = arr[0] || "";
+        rawPhotos.foto2 = arr[1] || arr[0] || "";
+        rawPhotos.foto3 = arr[2] || arr[0] || "";
+        rawPhotos.foto4 = arr[3] || arr[0] || "";
+        rawPhotos.foto5 = arr[4] || arr[0] || "";
+        await refreshPhotos();
+      });
+    });
+
+    document.getElementById("chk-rm-bg").addEventListener("change", refreshPhotos);
+    const rngThresh = document.getElementById("rng-thresh");
+    rngThresh.addEventListener("input", () => {
+      document.getElementById("lbl-thresh").textContent = rngThresh.value;
+    });
+    rngThresh.addEventListener("change", refreshPhotos);
+
+    function applyCharTransform() {
+      const img = document.getElementById("main-char-img");
+      if (!img) return;
+      const s = document.getElementById("rng-scale").value;
+      const y = document.getElementById("rng-y").value;
+      const x = document.getElementById("rng-x").value;
+      document.getElementById("lbl-scale").textContent = `${s}x`;
+      document.getElementById("lbl-y").textContent = `${y}px`;
+      document.getElementById("lbl-x").textContent = `${x}px`;
+      img.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
     }
 
-    function animate() {
-      tick++;
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = currentTheme.bg;
-      ctx.fillRect(0, 0, width, height);
+    ["rng-scale", "rng-y", "rng-x"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", applyCharTransform);
+    });
 
-      ctx.globalCompositeOperation = "lighter";
-      drawWaves();
+    /* =========================================================
+       5. TABS, TOGGLE FX, FONT & EXPORT PNG
+       ========================================================= */
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-      for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].update();
-        particles[i].draw();
-        if (particles[i].life <= 0) {
-          particles.splice(i, 1);
+    document.getElementById("sel-hero-font").addEventListener("change", (e) => {
+      root.setProperty("--font-hero", e.target.value);
+    });
+
+    document.querySelectorAll(".fx-toggle").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        document.querySelectorAll(chk.dataset.target).forEach((el) => {
+          el.style.display = chk.checked ? "" : "none";
+        });
+      });
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      setPreset("cyan");
+      document.getElementById("in-hero-name").value = "ELAINA";
+      document.getElementById("in-kicker").value = "CHARACTER PROFILE // 04";
+      document.getElementById("in-bg-word").value = "WITCH";
+      document.getElementById("in-top-code").value = "ARCHIVE // NO. 04";
+      document.getElementById("in-top-jp").value = "魔女の旅々 • THE ASHEN WITCH";
+      document.getElementById("in-bio-desc").value = "Elaina adalah penyihir muda berbakat dalam anime Majo no Tabitabi yang berkelana melintasi berbagai negeri untuk mencatat kisah perjalanannya.";
+      document.getElementById("in-credit").value = "Edit By Kenzz";
+      ["in-hero-name", "in-kicker", "in-bg-word", "in-top-code", "in-top-jp", "in-bio-desc", "in-credit"]
+        .forEach((id) => document.getElementById(id).dispatchEvent(new Event("input")));
+    });
+
+    document.getElementById("btn-download").addEventListener("click", async () => {
+      const area = document.getElementById("gfx-capture-area");
+      const btn = document.getElementById("btn-download");
+      const prev = area.style.transform;
+      area.style.transform = "none";
+      btn.textContent = "⏳ Rendering PNG...";
+      try {
+        if (window.html2canvas) {
+          const canvas = await html2canvas(area, { scale: 2, useCORS: true, backgroundColor: null });
+          const a = document.createElement("a");
+          const nm = (document.getElementById("in-hero-name").value || "GFX").trim().replace(/\s+/g, "-");
+          a.download = `${nm}-Cyber-GFX-Kenzz.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
         }
+      } finally {
+        area.style.transform = prev;
+        btn.textContent = "⬇️ Download PNG (HD)";
       }
-
-      drawConnections();
-      requestAnimationFrame(animate);
-    }
-
-    animate();
+    });
   </script>
 </body>
 </html>
